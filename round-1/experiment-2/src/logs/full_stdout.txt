@@ -1,0 +1,1248 @@
+2026-12-22 17:09:22,261 INFO articles=29445 halfA_words=41844739 halfB_words=41836586 (used A=41844739 B=41836586)
+2026-12-22 17:09:30,470 INFO types=198716 train=99357 test=99359 testT=98859
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797959371.595738   13042 sentencepiece_trainer.cc:149] Starts training with : 
+trainer_spec {
+  input: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+  input_format: 
+  model_prefix: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/bpe_4000
+  model_type: BPE
+  vocab_size: 4000
+  character_coverage: 1
+  input_sentence_size: 0
+  shuffle_input_sentence: 1
+  seed_sentencepiece_size: 1000000
+  shrinking_factor: 0.75
+  max_sentence_length: 65536
+  num_threads: 4
+  num_sub_iterations: 2
+  max_sentencepiece_length: 16
+  split_by_unicode_script: 1
+  split_by_number: 1
+  split_by_whitespace: 1
+  split_digits: 0
+  pretokenization_delimiter: 
+  treat_whitespace_as_suffix: 0
+  allow_whitespace_only_pieces: 0
+  required_chars: 
+  byte_fallback: 0
+  auto_character_coverage: 0
+  vocabulary_output_piece_score: 1
+  seed_sentencepieces_file: 
+  hard_vocab_limit: 0
+  use_all_vocab: 0
+  unk_id: 0
+  bos_id: 1
+  eos_id: 2
+  pad_id: -1
+  unk_piece: <unk>
+  bos_piece: <s>
+  eos_piece: </s>
+  pad_piece: <pad>
+  unk_surface:  ⁇ 
+}
+normalizer_spec {
+  name: identity
+  add_dummy_prefix: 1
+  remove_extra_whitespaces: 1
+  escape_whitespaces: 1
+  normalization_rule_tsv: 
+}
+denormalizer_spec {}
+I0000 00:00:1797959371.595783   13042 trainer_interface.cc:389] SentenceIterator is not specified. Using MultiFileSentenceIterator.
+I0000 00:00:1797959371.595808   13042 trainer_interface.cc:232] Loading corpus: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+I0000 00:00:1797959371.674175   13042 trainer_interface.cc:446] Loaded all 138805 sentences
+I0000 00:00:1797959371.674211   13042 trainer_interface.cc:461] Adding meta_piece: <unk>
+I0000 00:00:1797959371.674215   13042 trainer_interface.cc:461] Adding meta_piece: <s>
+I0000 00:00:1797959371.674219   13042 trainer_interface.cc:461] Adding meta_piece: </s>
+I0000 00:00:1797959371.674245   13042 trainer_interface.cc:466] Normalizing sentences...
+I0000 00:00:1797959372.886061   13042 trainer_interface.cc:575] all chars count=58642341
+I0000 00:00:1797959372.890954   13042 trainer_interface.cc:601] Alphabet size=27
+I0000 00:00:1797959372.892124   13042 trainer_interface.cc:602] Final character coverage=1
+I0000 00:00:1797959373.500665   13042 trainer_interface.cc:655] Done! preprocessed 138805 sentences.
+I0000 00:00:1797959373.500796   13042 trainer_interface.cc:661] Tokenizing input sentences with whitespace: 138805
+I0000 00:00:1797959374.239956   13042 trainer_interface.cc:692] Done! 172679
+I0000 00:00:1797959374.343710   13042 bpe_model_trainer.cc:421] Merged: freq=68260 merges=100 piece=ul
+I0000 00:00:1797959374.369228   13042 bpe_model_trainer.cc:421] Merged: freq=27155 merges=200 piece=oun
+I0000 00:00:1797959374.379622   13042 bpe_model_trainer.cc:421] Merged: freq=17975 merges=300 piece=ence
+I0000 00:00:1797959374.389904   13042 bpe_model_trainer.cc:421] Merged: freq=12598 merges=400 piece=▁rem
+I0000 00:00:1797959374.396852   13042 bpe_model_trainer.cc:421] Merged: freq=10133 merges=500 piece=▁ed
+I0000 00:00:1797959374.401577   13042 bpe_model_trainer.cc:421] Merged: freq=8051 merges=600 piece=ll
+I0000 00:00:1797959374.407344   13042 bpe_model_trainer.cc:421] Merged: freq=6756 merges=700 piece=til
+I0000 00:00:1797959374.412091   13042 bpe_model_trainer.cc:421] Merged: freq=5809 merges=800 piece=cept
+I0000 00:00:1797959374.418338   13042 bpe_model_trainer.cc:421] Merged: freq=5018 merges=900 piece=▁area
+I0000 00:00:1797959374.422278   13042 bpe_model_trainer.cc:421] Merged: freq=4438 merges=1000 piece=▁large
+I0000 00:00:1797959374.426490   13042 bpe_model_trainer.cc:421] Merged: freq=4032 merges=1100 piece=ball
+I0000 00:00:1797959374.429754   13042 bpe_model_trainer.cc:421] Merged: freq=3672 merges=1200 piece=▁sound
+I0000 00:00:1797959374.432733   13042 bpe_model_trainer.cc:421] Merged: freq=3283 merges=1300 piece=▁histor
+I0000 00:00:1797959374.436422   13042 bpe_model_trainer.cc:421] Merged: freq=2975 merges=1400 piece=▁forces
+I0000 00:00:1797959374.439547   13042 bpe_model_trainer.cc:421] Merged: freq=2733 merges=1500 piece=▁critic
+I0000 00:00:1797959374.442171   13042 bpe_model_trainer.cc:421] Merged: freq=2489 merges=1600 piece=▁full
+I0000 00:00:1797959374.444406   13042 bpe_model_trainer.cc:421] Merged: freq=2288 merges=1700 piece=▁meet
+I0000 00:00:1797959374.446984   13042 bpe_model_trainer.cc:421] Merged: freq=2131 merges=1800 piece=▁originally
+I0000 00:00:1797959374.449948   13042 bpe_model_trainer.cc:421] Merged: freq=2004 merges=1900 piece=cing
+I0000 00:00:1797959374.452819   13042 bpe_model_trainer.cc:421] Merged: freq=1880 merges=2000 piece=▁speed
+I0000 00:00:1797959374.454980   13042 bpe_model_trainer.cc:421] Merged: freq=1758 merges=2100 piece=▁mph
+I0000 00:00:1797959374.457446   13042 bpe_model_trainer.cc:421] Merged: freq=1645 merges=2200 piece=▁police
+I0000 00:00:1797959374.459936   13042 bpe_model_trainer.cc:421] Merged: freq=1542 merges=2300 piece=▁ze
+I0000 00:00:1797959374.462296   13042 bpe_model_trainer.cc:421] Merged: freq=1468 merges=2400 piece=▁market
+I0000 00:00:1797959374.464340   13042 bpe_model_trainer.cc:421] Merged: freq=1385 merges=2500 piece=▁occup
+I0000 00:00:1797959374.466339   13042 bpe_model_trainer.cc:421] Merged: freq=1319 merges=2600 piece=orial
+I0000 00:00:1797959374.468052   13042 bpe_model_trainer.cc:421] Merged: freq=1261 merges=2700 piece=selves
+I0000 00:00:1797959374.470149   13042 bpe_model_trainer.cc:421] Merged: freq=1206 merges=2800 piece=▁railway
+I0000 00:00:1797959374.471729   13042 bpe_model_trainer.cc:421] Merged: freq=1153 merges=2900 piece=light
+I0000 00:00:1797959374.476145   13042 bpe_model_trainer.cc:421] Merged: freq=1105 merges=3000 piece=▁train
+I0000 00:00:1797959374.478146   13042 bpe_model_trainer.cc:421] Merged: freq=1059 merges=3100 piece=▁fighting
+I0000 00:00:1797959374.479816   13042 bpe_model_trainer.cc:421] Merged: freq=1014 merges=3200 piece=▁kar
+I0000 00:00:1797959374.481566   13042 bpe_model_trainer.cc:421] Merged: freq=968 merges=3300 piece=▁rose
+I0000 00:00:1797959374.483089   13042 bpe_model_trainer.cc:421] Merged: freq=927 merges=3400 piece=▁dise
+I0000 00:00:1797959374.484798   13042 bpe_model_trainer.cc:421] Merged: freq=889 merges=3500 piece=▁strugg
+I0000 00:00:1797959374.486998   13042 bpe_model_trainer.cc:421] Merged: freq=852 merges=3600 piece=oe
+I0000 00:00:1797959374.488846   13042 bpe_model_trainer.cc:421] Merged: freq=824 merges=3700 piece=▁trail
+I0000 00:00:1797959374.490151   13042 bpe_model_trainer.cc:421] Merged: freq=798 merges=3800 piece=▁surre
+I0000 00:00:1797959374.491513   13042 bpe_model_trainer.cc:421] Merged: freq=771 merges=3900 piece=urb
+I0000 00:00:1797959374.493613   13042 bpe_model_trainer.cc:438] Completed 3970 merge steps.
+I0000 00:00:1797959374.508744   13042 trainer_interface.cc:755] Saving model: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/bpe_4000.model
+I0000 00:00:1797959374.509945   13042 trainer_interface.cc:767] Saving vocabs: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/bpe_4000.vocab
+2026-12-22 17:09:34,520 INFO trained bpe_4000 in 2.9s
+I0000 00:00:1797959374.521031   13042 sentencepiece_trainer.cc:149] Starts training with : 
+trainer_spec {
+  input: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+  input_format: 
+  model_prefix: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/bpe_8000
+  model_type: BPE
+  vocab_size: 8000
+  character_coverage: 1
+  input_sentence_size: 0
+  shuffle_input_sentence: 1
+  seed_sentencepiece_size: 1000000
+  shrinking_factor: 0.75
+  max_sentence_length: 65536
+  num_threads: 4
+  num_sub_iterations: 2
+  max_sentencepiece_length: 16
+  split_by_unicode_script: 1
+  split_by_number: 1
+  split_by_whitespace: 1
+  split_digits: 0
+  pretokenization_delimiter: 
+  treat_whitespace_as_suffix: 0
+  allow_whitespace_only_pieces: 0
+  required_chars: 
+  byte_fallback: 0
+  auto_character_coverage: 0
+  vocabulary_output_piece_score: 1
+  seed_sentencepieces_file: 
+  hard_vocab_limit: 0
+  use_all_vocab: 0
+  unk_id: 0
+  bos_id: 1
+  eos_id: 2
+  pad_id: -1
+  unk_piece: <unk>
+  bos_piece: <s>
+  eos_piece: </s>
+  pad_piece: <pad>
+  unk_surface:  ⁇ 
+}
+normalizer_spec {
+  name: identity
+  add_dummy_prefix: 1
+  remove_extra_whitespaces: 1
+  escape_whitespaces: 1
+  normalization_rule_tsv: 
+}
+denormalizer_spec {}
+I0000 00:00:1797959374.521046   13042 trainer_interface.cc:389] SentenceIterator is not specified. Using MultiFileSentenceIterator.
+I0000 00:00:1797959374.521069   13042 trainer_interface.cc:232] Loading corpus: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+I0000 00:00:1797959374.569341   13042 trainer_interface.cc:446] Loaded all 138805 sentences
+I0000 00:00:1797959374.569365   13042 trainer_interface.cc:461] Adding meta_piece: <unk>
+I0000 00:00:1797959374.569369   13042 trainer_interface.cc:461] Adding meta_piece: <s>
+I0000 00:00:1797959374.569371   13042 trainer_interface.cc:461] Adding meta_piece: </s>
+I0000 00:00:1797959374.569386   13042 trainer_interface.cc:466] Normalizing sentences...
+I0000 00:00:1797959375.849257   13042 trainer_interface.cc:575] all chars count=58642341
+I0000 00:00:1797959375.849308   13042 trainer_interface.cc:601] Alphabet size=27
+I0000 00:00:1797959375.849313   13042 trainer_interface.cc:602] Final character coverage=1
+I0000 00:00:1797959376.372517   13042 trainer_interface.cc:655] Done! preprocessed 138805 sentences.
+I0000 00:00:1797959376.372570   13042 trainer_interface.cc:661] Tokenizing input sentences with whitespace: 138805
+I0000 00:00:1797959377.022257   13042 trainer_interface.cc:692] Done! 172679
+I0000 00:00:1797959377.119963   13042 bpe_model_trainer.cc:421] Merged: freq=68260 merges=100 piece=ul
+I0000 00:00:1797959377.145610   13042 bpe_model_trainer.cc:421] Merged: freq=27155 merges=200 piece=oun
+I0000 00:00:1797959377.155996   13042 bpe_model_trainer.cc:421] Merged: freq=17975 merges=300 piece=ence
+I0000 00:00:1797959377.165867   13042 bpe_model_trainer.cc:421] Merged: freq=12598 merges=400 piece=▁rem
+I0000 00:00:1797959377.172626   13042 bpe_model_trainer.cc:421] Merged: freq=10133 merges=500 piece=▁ed
+I0000 00:00:1797959377.177209   13042 bpe_model_trainer.cc:421] Merged: freq=8051 merges=600 piece=ll
+I0000 00:00:1797959377.182832   13042 bpe_model_trainer.cc:421] Merged: freq=6756 merges=700 piece=til
+I0000 00:00:1797959377.187466   13042 bpe_model_trainer.cc:421] Merged: freq=5809 merges=800 piece=cept
+I0000 00:00:1797959377.192794   13042 bpe_model_trainer.cc:421] Merged: freq=5018 merges=900 piece=▁area
+I0000 00:00:1797959377.196631   13042 bpe_model_trainer.cc:421] Merged: freq=4438 merges=1000 piece=▁large
+I0000 00:00:1797959377.212290   13042 bpe_model_trainer.cc:421] Merged: freq=4032 merges=1100 piece=ball
+I0000 00:00:1797959377.219585   13042 bpe_model_trainer.cc:421] Merged: freq=3672 merges=1200 piece=▁sound
+I0000 00:00:1797959377.223881   13042 bpe_model_trainer.cc:421] Merged: freq=3283 merges=1300 piece=▁histor
+I0000 00:00:1797959377.228568   13042 bpe_model_trainer.cc:421] Merged: freq=2975 merges=1400 piece=▁forces
+I0000 00:00:1797959377.232185   13042 bpe_model_trainer.cc:421] Merged: freq=2733 merges=1500 piece=▁critic
+I0000 00:00:1797959377.235117   13042 bpe_model_trainer.cc:421] Merged: freq=2489 merges=1600 piece=▁full
+I0000 00:00:1797959377.237623   13042 bpe_model_trainer.cc:421] Merged: freq=2288 merges=1700 piece=▁meet
+I0000 00:00:1797959377.240417   13042 bpe_model_trainer.cc:421] Merged: freq=2131 merges=1800 piece=▁originally
+I0000 00:00:1797959377.243557   13042 bpe_model_trainer.cc:421] Merged: freq=2004 merges=1900 piece=cing
+I0000 00:00:1797959377.246646   13042 bpe_model_trainer.cc:421] Merged: freq=1880 merges=2000 piece=▁speed
+I0000 00:00:1797959377.249023   13042 bpe_model_trainer.cc:421] Merged: freq=1758 merges=2100 piece=▁mph
+I0000 00:00:1797959377.251770   13042 bpe_model_trainer.cc:421] Merged: freq=1645 merges=2200 piece=▁police
+I0000 00:00:1797959377.254548   13042 bpe_model_trainer.cc:421] Merged: freq=1542 merges=2300 piece=▁ze
+I0000 00:00:1797959377.257235   13042 bpe_model_trainer.cc:421] Merged: freq=1468 merges=2400 piece=▁market
+I0000 00:00:1797959377.259558   13042 bpe_model_trainer.cc:421] Merged: freq=1385 merges=2500 piece=▁occup
+I0000 00:00:1797959377.261862   13042 bpe_model_trainer.cc:421] Merged: freq=1319 merges=2600 piece=orial
+I0000 00:00:1797959377.263780   13042 bpe_model_trainer.cc:421] Merged: freq=1261 merges=2700 piece=selves
+I0000 00:00:1797959377.265632   13042 bpe_model_trainer.cc:421] Merged: freq=1206 merges=2800 piece=▁railway
+I0000 00:00:1797959377.267377   13042 bpe_model_trainer.cc:421] Merged: freq=1153 merges=2900 piece=light
+I0000 00:00:1797959377.271330   13042 bpe_model_trainer.cc:421] Merged: freq=1105 merges=3000 piece=▁train
+I0000 00:00:1797959377.273503   13042 bpe_model_trainer.cc:421] Merged: freq=1059 merges=3100 piece=▁fighting
+I0000 00:00:1797959377.275358   13042 bpe_model_trainer.cc:421] Merged: freq=1014 merges=3200 piece=▁kar
+I0000 00:00:1797959377.277289   13042 bpe_model_trainer.cc:421] Merged: freq=968 merges=3300 piece=▁rose
+I0000 00:00:1797959377.278944   13042 bpe_model_trainer.cc:421] Merged: freq=927 merges=3400 piece=▁dise
+I0000 00:00:1797959377.280778   13042 bpe_model_trainer.cc:421] Merged: freq=889 merges=3500 piece=▁strugg
+I0000 00:00:1797959377.283267   13042 bpe_model_trainer.cc:421] Merged: freq=852 merges=3600 piece=oe
+I0000 00:00:1797959377.285588   13042 bpe_model_trainer.cc:421] Merged: freq=824 merges=3700 piece=▁trail
+I0000 00:00:1797959377.286973   13042 bpe_model_trainer.cc:421] Merged: freq=798 merges=3800 piece=▁surre
+I0000 00:00:1797959377.288433   13042 bpe_model_trainer.cc:421] Merged: freq=771 merges=3900 piece=urb
+I0000 00:00:1797959377.290778   13042 bpe_model_trainer.cc:421] Merged: freq=747 merges=4000 piece=▁prominent
+I0000 00:00:1797959377.292061   13042 bpe_model_trainer.cc:421] Merged: freq=720 merges=4100 piece=ski
+I0000 00:00:1797959377.293491   13042 bpe_model_trainer.cc:421] Merged: freq=699 merges=4200 piece=▁fit
+I0000 00:00:1797959377.295027   13042 bpe_model_trainer.cc:421] Merged: freq=677 merges=4300 piece=▁nav
+I0000 00:00:1797959377.296456   13042 bpe_model_trainer.cc:421] Merged: freq=652 merges=4400 piece=lines
+I0000 00:00:1797959377.297894   13042 bpe_model_trainer.cc:421] Merged: freq=630 merges=4500 piece=▁nap
+I0000 00:00:1797959377.299002   13042 bpe_model_trainer.cc:421] Merged: freq=611 merges=4600 piece=▁freedom
+I0000 00:00:1797959377.300456   13042 bpe_model_trainer.cc:421] Merged: freq=592 merges=4700 piece=▁concer
+I0000 00:00:1797959377.301987   13042 bpe_model_trainer.cc:421] Merged: freq=572 merges=4800 piece=▁projects
+I0000 00:00:1797959377.303658   13042 bpe_model_trainer.cc:421] Merged: freq=552 merges=4900 piece=▁alt
+I0000 00:00:1797959377.304648   13042 bpe_model_trainer.cc:421] Merged: freq=536 merges=5000 piece=inn
+I0000 00:00:1797959377.306110   13042 bpe_model_trainer.cc:421] Merged: freq=520 merges=5100 piece=rec
+I0000 00:00:1797959377.307445   13042 bpe_model_trainer.cc:421] Merged: freq=507 merges=5200 piece=▁plac
+I0000 00:00:1797959377.308705   13042 bpe_model_trainer.cc:421] Merged: freq=492 merges=5300 piece=garian
+I0000 00:00:1797959377.309776   13042 bpe_model_trainer.cc:421] Merged: freq=481 merges=5400 piece=omy
+I0000 00:00:1797959377.310963   13042 bpe_model_trainer.cc:421] Merged: freq=469 merges=5500 piece=▁representative
+I0000 00:00:1797959377.312004   13042 bpe_model_trainer.cc:421] Merged: freq=456 merges=5600 piece=▁ancest
+I0000 00:00:1797959377.313047   13042 bpe_model_trainer.cc:421] Merged: freq=444 merges=5700 piece=▁segment
+I0000 00:00:1797959377.314368   13042 bpe_model_trainer.cc:421] Merged: freq=433 merges=5800 piece=▁decor
+I0000 00:00:1797959377.315487   13042 bpe_model_trainer.cc:421] Merged: freq=422 merges=5900 piece=iami
+I0000 00:00:1797959377.316226   13042 bpe_model_trainer.cc:421] Merged: freq=413 merges=6000 piece=▁fitted
+I0000 00:00:1797959377.317423   13042 bpe_model_trainer.cc:421] Merged: freq=402 merges=6100 piece=agre
+I0000 00:00:1797959377.318317   13042 bpe_model_trainer.cc:421] Merged: freq=391 merges=6200 piece=▁believes
+I0000 00:00:1797959377.319234   13042 bpe_model_trainer.cc:421] Merged: freq=381 merges=6300 piece=mble
+I0000 00:00:1797959377.320102   13042 bpe_model_trainer.cc:421] Merged: freq=373 merges=6400 piece=▁formerly
+I0000 00:00:1797959377.321062   13042 bpe_model_trainer.cc:421] Merged: freq=366 merges=6500 piece=▁moments
+I0000 00:00:1797959377.322037   13042 bpe_model_trainer.cc:421] Merged: freq=358 merges=6600 piece=▁guards
+I0000 00:00:1797959377.323058   13042 bpe_model_trainer.cc:421] Merged: freq=350 merges=6700 piece=▁kal
+I0000 00:00:1797959377.324184   13042 bpe_model_trainer.cc:421] Merged: freq=343 merges=6800 piece=▁signing
+I0000 00:00:1797959377.325078   13042 bpe_model_trainer.cc:421] Merged: freq=335 merges=6900 piece=▁initi
+I0000 00:00:1797959377.326174   13042 bpe_model_trainer.cc:421] Merged: freq=328 merges=7000 piece=▁approval
+I0000 00:00:1797959377.327027   13042 bpe_model_trainer.cc:421] Merged: freq=319 merges=7100 piece=▁subur
+I0000 00:00:1797959377.328293   13042 bpe_model_trainer.cc:421] Merged: freq=312 merges=7200 piece=▁hog
+I0000 00:00:1797959377.329194   13042 bpe_model_trainer.cc:421] Merged: freq=306 merges=7300 piece=▁guilty
+I0000 00:00:1797959377.330277   13042 bpe_model_trainer.cc:421] Merged: freq=299 merges=7400 piece=velt
+I0000 00:00:1797959377.331212   13042 bpe_model_trainer.cc:421] Merged: freq=293 merges=7500 piece=▁dressed
+I0000 00:00:1797959377.332175   13042 bpe_model_trainer.cc:421] Merged: freq=287 merges=7600 piece=▁dioc
+I0000 00:00:1797959377.332966   13042 bpe_model_trainer.cc:421] Merged: freq=281 merges=7700 piece=▁meetings
+I0000 00:00:1797959377.333812   13042 bpe_model_trainer.cc:421] Merged: freq=275 merges=7800 piece=▁preparations
+I0000 00:00:1797959377.334746   13042 bpe_model_trainer.cc:421] Merged: freq=269 merges=7900 piece=▁seed
+I0000 00:00:1797959377.335227   13042 bpe_model_trainer.cc:438] Completed 7970 merge steps.
+I0000 00:00:1797959377.355389   13042 trainer_interface.cc:755] Saving model: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/bpe_8000.model
+I0000 00:00:1797959377.357959   13042 trainer_interface.cc:767] Saving vocabs: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/bpe_8000.vocab
+2026-12-22 17:09:37,371 INFO trained bpe_8000 in 2.9s
+I0000 00:00:1797959377.372305   13042 sentencepiece_trainer.cc:149] Starts training with : 
+trainer_spec {
+  input: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+  input_format: 
+  model_prefix: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/bpe_16000
+  model_type: BPE
+  vocab_size: 16000
+  character_coverage: 1
+  input_sentence_size: 0
+  shuffle_input_sentence: 1
+  seed_sentencepiece_size: 1000000
+  shrinking_factor: 0.75
+  max_sentence_length: 65536
+  num_threads: 4
+  num_sub_iterations: 2
+  max_sentencepiece_length: 16
+  split_by_unicode_script: 1
+  split_by_number: 1
+  split_by_whitespace: 1
+  split_digits: 0
+  pretokenization_delimiter: 
+  treat_whitespace_as_suffix: 0
+  allow_whitespace_only_pieces: 0
+  required_chars: 
+  byte_fallback: 0
+  auto_character_coverage: 0
+  vocabulary_output_piece_score: 1
+  seed_sentencepieces_file: 
+  hard_vocab_limit: 0
+  use_all_vocab: 0
+  unk_id: 0
+  bos_id: 1
+  eos_id: 2
+  pad_id: -1
+  unk_piece: <unk>
+  bos_piece: <s>
+  eos_piece: </s>
+  pad_piece: <pad>
+  unk_surface:  ⁇ 
+}
+normalizer_spec {
+  name: identity
+  add_dummy_prefix: 1
+  remove_extra_whitespaces: 1
+  escape_whitespaces: 1
+  normalization_rule_tsv: 
+}
+denormalizer_spec {}
+I0000 00:00:1797959377.372323   13042 trainer_interface.cc:389] SentenceIterator is not specified. Using MultiFileSentenceIterator.
+I0000 00:00:1797959377.372345   13042 trainer_interface.cc:232] Loading corpus: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+I0000 00:00:1797959377.428196   13042 trainer_interface.cc:446] Loaded all 138805 sentences
+I0000 00:00:1797959377.428222   13042 trainer_interface.cc:461] Adding meta_piece: <unk>
+I0000 00:00:1797959377.428226   13042 trainer_interface.cc:461] Adding meta_piece: <s>
+I0000 00:00:1797959377.428229   13042 trainer_interface.cc:461] Adding meta_piece: </s>
+I0000 00:00:1797959377.428244   13042 trainer_interface.cc:466] Normalizing sentences...
+I0000 00:00:1797959378.617552   13042 trainer_interface.cc:575] all chars count=58642341
+I0000 00:00:1797959378.617602   13042 trainer_interface.cc:601] Alphabet size=27
+I0000 00:00:1797959378.617607   13042 trainer_interface.cc:602] Final character coverage=1
+I0000 00:00:1797959379.081079   13042 trainer_interface.cc:655] Done! preprocessed 138805 sentences.
+I0000 00:00:1797959379.081132   13042 trainer_interface.cc:661] Tokenizing input sentences with whitespace: 138805
+I0000 00:00:1797959379.707809   13042 trainer_interface.cc:692] Done! 172679
+I0000 00:00:1797959379.804126   13042 bpe_model_trainer.cc:421] Merged: freq=68260 merges=100 piece=ul
+I0000 00:00:1797959379.830905   13042 bpe_model_trainer.cc:421] Merged: freq=27155 merges=200 piece=oun
+I0000 00:00:1797959379.841790   13042 bpe_model_trainer.cc:421] Merged: freq=17975 merges=300 piece=ence
+I0000 00:00:1797959379.851730   13042 bpe_model_trainer.cc:421] Merged: freq=12598 merges=400 piece=▁rem
+I0000 00:00:1797959379.858598   13042 bpe_model_trainer.cc:421] Merged: freq=10133 merges=500 piece=▁ed
+I0000 00:00:1797959379.863359   13042 bpe_model_trainer.cc:421] Merged: freq=8051 merges=600 piece=ll
+I0000 00:00:1797959379.869121   13042 bpe_model_trainer.cc:421] Merged: freq=6756 merges=700 piece=til
+I0000 00:00:1797959379.873900   13042 bpe_model_trainer.cc:421] Merged: freq=5809 merges=800 piece=cept
+I0000 00:00:1797959379.879313   13042 bpe_model_trainer.cc:421] Merged: freq=5018 merges=900 piece=▁area
+I0000 00:00:1797959379.883231   13042 bpe_model_trainer.cc:421] Merged: freq=4438 merges=1000 piece=▁large
+I0000 00:00:1797959379.886949   13042 bpe_model_trainer.cc:421] Merged: freq=4032 merges=1100 piece=ball
+I0000 00:00:1797959379.890183   13042 bpe_model_trainer.cc:421] Merged: freq=3672 merges=1200 piece=▁sound
+I0000 00:00:1797959379.893094   13042 bpe_model_trainer.cc:421] Merged: freq=3283 merges=1300 piece=▁histor
+I0000 00:00:1797959379.896819   13042 bpe_model_trainer.cc:421] Merged: freq=2975 merges=1400 piece=▁forces
+I0000 00:00:1797959379.899935   13042 bpe_model_trainer.cc:421] Merged: freq=2733 merges=1500 piece=▁critic
+I0000 00:00:1797959379.902549   13042 bpe_model_trainer.cc:421] Merged: freq=2489 merges=1600 piece=▁full
+I0000 00:00:1797959379.904776   13042 bpe_model_trainer.cc:421] Merged: freq=2288 merges=1700 piece=▁meet
+I0000 00:00:1797959379.907312   13042 bpe_model_trainer.cc:421] Merged: freq=2131 merges=1800 piece=▁originally
+I0000 00:00:1797959379.910262   13042 bpe_model_trainer.cc:421] Merged: freq=2004 merges=1900 piece=cing
+I0000 00:00:1797959379.913154   13042 bpe_model_trainer.cc:421] Merged: freq=1880 merges=2000 piece=▁speed
+I0000 00:00:1797959379.915299   13042 bpe_model_trainer.cc:421] Merged: freq=1758 merges=2100 piece=▁mph
+I0000 00:00:1797959379.917746   13042 bpe_model_trainer.cc:421] Merged: freq=1645 merges=2200 piece=▁police
+I0000 00:00:1797959379.920212   13042 bpe_model_trainer.cc:421] Merged: freq=1542 merges=2300 piece=▁ze
+I0000 00:00:1797959379.922552   13042 bpe_model_trainer.cc:421] Merged: freq=1468 merges=2400 piece=▁market
+I0000 00:00:1797959379.924596   13042 bpe_model_trainer.cc:421] Merged: freq=1385 merges=2500 piece=▁occup
+I0000 00:00:1797959379.926594   13042 bpe_model_trainer.cc:421] Merged: freq=1319 merges=2600 piece=orial
+I0000 00:00:1797959379.928326   13042 bpe_model_trainer.cc:421] Merged: freq=1261 merges=2700 piece=selves
+I0000 00:00:1797959379.929943   13042 bpe_model_trainer.cc:421] Merged: freq=1206 merges=2800 piece=▁railway
+I0000 00:00:1797959379.931488   13042 bpe_model_trainer.cc:421] Merged: freq=1153 merges=2900 piece=light
+I0000 00:00:1797959379.935788   13042 bpe_model_trainer.cc:421] Merged: freq=1105 merges=3000 piece=▁train
+I0000 00:00:1797959379.937780   13042 bpe_model_trainer.cc:421] Merged: freq=1059 merges=3100 piece=▁fighting
+I0000 00:00:1797959379.939453   13042 bpe_model_trainer.cc:421] Merged: freq=1014 merges=3200 piece=▁kar
+I0000 00:00:1797959379.941199   13042 bpe_model_trainer.cc:421] Merged: freq=968 merges=3300 piece=▁rose
+I0000 00:00:1797959379.942756   13042 bpe_model_trainer.cc:421] Merged: freq=927 merges=3400 piece=▁dise
+I0000 00:00:1797959379.944489   13042 bpe_model_trainer.cc:421] Merged: freq=889 merges=3500 piece=▁strugg
+I0000 00:00:1797959379.946684   13042 bpe_model_trainer.cc:421] Merged: freq=852 merges=3600 piece=oe
+I0000 00:00:1797959379.948553   13042 bpe_model_trainer.cc:421] Merged: freq=824 merges=3700 piece=▁trail
+I0000 00:00:1797959379.949866   13042 bpe_model_trainer.cc:421] Merged: freq=798 merges=3800 piece=▁surre
+I0000 00:00:1797959379.951225   13042 bpe_model_trainer.cc:421] Merged: freq=771 merges=3900 piece=urb
+I0000 00:00:1797959379.953180   13042 bpe_model_trainer.cc:421] Merged: freq=747 merges=4000 piece=▁prominent
+I0000 00:00:1797959379.954376   13042 bpe_model_trainer.cc:421] Merged: freq=720 merges=4100 piece=ski
+I0000 00:00:1797959379.955754   13042 bpe_model_trainer.cc:421] Merged: freq=699 merges=4200 piece=▁fit
+I0000 00:00:1797959379.957234   13042 bpe_model_trainer.cc:421] Merged: freq=677 merges=4300 piece=▁nav
+I0000 00:00:1797959379.958617   13042 bpe_model_trainer.cc:421] Merged: freq=652 merges=4400 piece=lines
+I0000 00:00:1797959379.959988   13042 bpe_model_trainer.cc:421] Merged: freq=630 merges=4500 piece=▁nap
+I0000 00:00:1797959379.961028   13042 bpe_model_trainer.cc:421] Merged: freq=611 merges=4600 piece=▁freedom
+I0000 00:00:1797959379.962397   13042 bpe_model_trainer.cc:421] Merged: freq=592 merges=4700 piece=▁concer
+I0000 00:00:1797959379.963861   13042 bpe_model_trainer.cc:421] Merged: freq=572 merges=4800 piece=▁projects
+I0000 00:00:1797959379.965465   13042 bpe_model_trainer.cc:421] Merged: freq=552 merges=4900 piece=▁alt
+I0000 00:00:1797959379.966430   13042 bpe_model_trainer.cc:421] Merged: freq=536 merges=5000 piece=inn
+I0000 00:00:1797959379.967830   13042 bpe_model_trainer.cc:421] Merged: freq=520 merges=5100 piece=rec
+I0000 00:00:1797959379.969117   13042 bpe_model_trainer.cc:421] Merged: freq=507 merges=5200 piece=▁plac
+I0000 00:00:1797959379.970320   13042 bpe_model_trainer.cc:421] Merged: freq=492 merges=5300 piece=garian
+I0000 00:00:1797959379.971350   13042 bpe_model_trainer.cc:421] Merged: freq=481 merges=5400 piece=omy
+I0000 00:00:1797959379.972486   13042 bpe_model_trainer.cc:421] Merged: freq=469 merges=5500 piece=▁representative
+I0000 00:00:1797959379.973482   13042 bpe_model_trainer.cc:421] Merged: freq=456 merges=5600 piece=▁ancest
+I0000 00:00:1797959379.974480   13042 bpe_model_trainer.cc:421] Merged: freq=444 merges=5700 piece=▁segment
+I0000 00:00:1797959379.975751   13042 bpe_model_trainer.cc:421] Merged: freq=433 merges=5800 piece=▁decor
+I0000 00:00:1797959379.992930   13042 bpe_model_trainer.cc:421] Merged: freq=422 merges=5900 piece=iami
+I0000 00:00:1797959379.993764   13042 bpe_model_trainer.cc:421] Merged: freq=413 merges=6000 piece=▁fitted
+I0000 00:00:1797959379.995051   13042 bpe_model_trainer.cc:421] Merged: freq=402 merges=6100 piece=agre
+I0000 00:00:1797959379.996022   13042 bpe_model_trainer.cc:421] Merged: freq=391 merges=6200 piece=▁believes
+I0000 00:00:1797959379.996992   13042 bpe_model_trainer.cc:421] Merged: freq=381 merges=6300 piece=mble
+I0000 00:00:1797959379.997892   13042 bpe_model_trainer.cc:421] Merged: freq=373 merges=6400 piece=▁formerly
+I0000 00:00:1797959379.998915   13042 bpe_model_trainer.cc:421] Merged: freq=366 merges=6500 piece=▁moments
+I0000 00:00:1797959379.999920   13042 bpe_model_trainer.cc:421] Merged: freq=358 merges=6600 piece=▁guards
+I0000 00:00:1797959380.000974   13042 bpe_model_trainer.cc:421] Merged: freq=350 merges=6700 piece=▁kal
+I0000 00:00:1797959380.002160   13042 bpe_model_trainer.cc:421] Merged: freq=343 merges=6800 piece=▁signing
+I0000 00:00:1797959380.003081   13042 bpe_model_trainer.cc:421] Merged: freq=335 merges=6900 piece=▁initi
+I0000 00:00:1797959380.004169   13042 bpe_model_trainer.cc:421] Merged: freq=328 merges=7000 piece=▁approval
+I0000 00:00:1797959380.005035   13042 bpe_model_trainer.cc:421] Merged: freq=319 merges=7100 piece=▁subur
+I0000 00:00:1797959380.006207   13042 bpe_model_trainer.cc:421] Merged: freq=312 merges=7200 piece=▁hog
+I0000 00:00:1797959380.007156   13042 bpe_model_trainer.cc:421] Merged: freq=306 merges=7300 piece=▁guilty
+I0000 00:00:1797959380.008277   13042 bpe_model_trainer.cc:421] Merged: freq=299 merges=7400 piece=velt
+I0000 00:00:1797959380.009255   13042 bpe_model_trainer.cc:421] Merged: freq=293 merges=7500 piece=▁dressed
+I0000 00:00:1797959380.010259   13042 bpe_model_trainer.cc:421] Merged: freq=287 merges=7600 piece=▁dioc
+I0000 00:00:1797959380.011076   13042 bpe_model_trainer.cc:421] Merged: freq=281 merges=7700 piece=▁meetings
+I0000 00:00:1797959380.011962   13042 bpe_model_trainer.cc:421] Merged: freq=275 merges=7800 piece=▁preparations
+I0000 00:00:1797959380.012922   13042 bpe_model_trainer.cc:421] Merged: freq=269 merges=7900 piece=▁seed
+I0000 00:00:1797959380.013585   13042 bpe_model_trainer.cc:421] Merged: freq=265 merges=8000 piece=▁experimental
+I0000 00:00:1797959380.014399   13042 bpe_model_trainer.cc:421] Merged: freq=260 merges=8100 piece=▁panel
+I0000 00:00:1797959380.015404   13042 bpe_model_trainer.cc:421] Merged: freq=256 merges=8200 piece=▁preparing
+I0000 00:00:1797959380.016255   13042 bpe_model_trainer.cc:421] Merged: freq=251 merges=8300 piece=▁explicit
+I0000 00:00:1797959380.017134   13042 bpe_model_trainer.cc:421] Merged: freq=246 merges=8400 piece=osa
+I0000 00:00:1797959380.018115   13042 bpe_model_trainer.cc:421] Merged: freq=242 merges=8500 piece=▁signature
+I0000 00:00:1797959380.018987   13042 bpe_model_trainer.cc:421] Merged: freq=237 merges=8600 piece=ouver
+I0000 00:00:1797959380.019876   13042 bpe_model_trainer.cc:421] Merged: freq=234 merges=8700 piece=▁monthly
+I0000 00:00:1797959380.020676   13042 bpe_model_trainer.cc:421] Merged: freq=230 merges=8800 piece=▁rocky
+I0000 00:00:1797959380.021478   13042 bpe_model_trainer.cc:421] Merged: freq=226 merges=8900 piece=▁involves
+I0000 00:00:1797959380.022490   13042 bpe_model_trainer.cc:421] Merged: freq=221 merges=9000 piece=▁upl
+I0000 00:00:1797959380.023751   13042 bpe_model_trainer.cc:421] Merged: freq=217 merges=9100 piece=semble
+I0000 00:00:1797959380.024530   13042 bpe_model_trainer.cc:421] Merged: freq=213 merges=9200 piece=▁inhab
+I0000 00:00:1797959380.025306   13042 bpe_model_trainer.cc:421] Merged: freq=209 merges=9300 piece=▁nickel
+I0000 00:00:1797959380.026144   13042 bpe_model_trainer.cc:421] Merged: freq=205 merges=9400 piece=▁cbs
+I0000 00:00:1797959380.026792   13042 bpe_model_trainer.cc:421] Merged: freq=202 merges=9500 piece=▁enabled
+I0000 00:00:1797959380.027556   13042 bpe_model_trainer.cc:421] Merged: freq=198 merges=9600 piece=▁heath
+I0000 00:00:1797959380.028370   13042 bpe_model_trainer.cc:421] Merged: freq=194 merges=9700 piece=uez
+I0000 00:00:1797959380.029006   13042 bpe_model_trainer.cc:421] Merged: freq=191 merges=9800 piece=▁danny
+I0000 00:00:1797959380.029890   13042 bpe_model_trainer.cc:421] Merged: freq=188 merges=9900 piece=▁particles
+I0000 00:00:1797959380.030717   13042 bpe_model_trainer.cc:421] Merged: freq=184 merges=10000 piece=anto
+I0000 00:00:1797959380.031451   13042 bpe_model_trainer.cc:421] Merged: freq=182 merges=10100 piece=▁explosive
+I0000 00:00:1797959380.032136   13042 bpe_model_trainer.cc:421] Merged: freq=179 merges=10200 piece=▁architects
+I0000 00:00:1797959380.033835   13042 bpe_model_trainer.cc:421] Merged: freq=176 merges=10300 piece=▁coaching
+I0000 00:00:1797959380.034556   13042 bpe_model_trainer.cc:421] Merged: freq=173 merges=10400 piece=▁finland
+I0000 00:00:1797959380.035217   13042 bpe_model_trainer.cc:421] Merged: freq=170 merges=10500 piece=icus
+I0000 00:00:1797959380.036019   13042 bpe_model_trainer.cc:421] Merged: freq=168 merges=10600 piece=▁secular
+I0000 00:00:1797959380.036725   13042 bpe_model_trainer.cc:421] Merged: freq=165 merges=10700 piece=▁ernest
+I0000 00:00:1797959380.037359   13042 bpe_model_trainer.cc:421] Merged: freq=163 merges=10800 piece=▁millions
+I0000 00:00:1797959380.037969   13042 bpe_model_trainer.cc:421] Merged: freq=161 merges=10900 piece=▁successive
+I0000 00:00:1797959380.038754   13042 bpe_model_trainer.cc:421] Merged: freq=158 merges=11000 piece=rington
+I0000 00:00:1797959380.039512   13042 bpe_model_trainer.cc:421] Merged: freq=156 merges=11100 piece=▁vampire
+I0000 00:00:1797959380.040291   13042 bpe_model_trainer.cc:421] Merged: freq=153 merges=11200 piece=oult
+I0000 00:00:1797959380.040888   13042 bpe_model_trainer.cc:421] Merged: freq=152 merges=11300 piece=▁complaints
+I0000 00:00:1797959380.041860   13042 bpe_model_trainer.cc:421] Merged: freq=149 merges=11400 piece=isle
+I0000 00:00:1797959380.042503   13042 bpe_model_trainer.cc:421] Merged: freq=147 merges=11500 piece=▁garc
+I0000 00:00:1797959380.043099   13042 bpe_model_trainer.cc:421] Merged: freq=145 merges=11600 piece=▁ful
+I0000 00:00:1797959380.043840   13042 bpe_model_trainer.cc:421] Merged: freq=143 merges=11700 piece=▁kru
+I0000 00:00:1797959380.044478   13042 bpe_model_trainer.cc:421] Merged: freq=142 merges=11800 piece=▁minneapolis
+I0000 00:00:1797959380.051674   13042 bpe_model_trainer.cc:421] Merged: freq=140 merges=11900 piece=▁exhausted
+I0000 00:00:1797959380.052233   13042 bpe_model_trainer.cc:421] Merged: freq=138 merges=12000 piece=▁exhibited
+I0000 00:00:1797959380.053080   13042 bpe_model_trainer.cc:421] Merged: freq=136 merges=12100 piece=▁scenario
+I0000 00:00:1797959380.053933   13042 bpe_model_trainer.cc:421] Merged: freq=134 merges=12200 piece=ellers
+I0000 00:00:1797959380.054779   13042 bpe_model_trainer.cc:421] Merged: freq=132 merges=12300 piece=▁rao
+I0000 00:00:1797959380.055362   13042 bpe_model_trainer.cc:421] Merged: freq=130 merges=12400 piece=▁ci
+I0000 00:00:1797959380.056107   13042 bpe_model_trainer.cc:421] Merged: freq=129 merges=12500 piece=▁carlsen
+I0000 00:00:1797959380.056814   13042 bpe_model_trainer.cc:421] Merged: freq=127 merges=12600 piece=▁alpine
+I0000 00:00:1797959380.057449   13042 bpe_model_trainer.cc:421] Merged: freq=125 merges=12700 piece=▁climax
+I0000 00:00:1797959380.057942   13042 bpe_model_trainer.cc:421] Merged: freq=124 merges=12800 piece=▁accepting
+I0000 00:00:1797959380.058707   13042 bpe_model_trainer.cc:421] Merged: freq=122 merges=12900 piece=▁crowley
+I0000 00:00:1797959380.059385   13042 bpe_model_trainer.cc:421] Merged: freq=120 merges=13000 piece=asses
+I0000 00:00:1797959380.059970   13042 bpe_model_trainer.cc:421] Merged: freq=119 merges=13100 piece=▁doubled
+I0000 00:00:1797959380.060852   13042 bpe_model_trainer.cc:421] Merged: freq=117 merges=13200 piece=▁sv
+I0000 00:00:1797959380.061608   13042 bpe_model_trainer.cc:421] Merged: freq=116 merges=13300 piece=▁berger
+I0000 00:00:1797959380.063594   13042 bpe_model_trainer.cc:421] Merged: freq=115 merges=13400 piece=▁sparked
+I0000 00:00:1797959380.064261   13042 bpe_model_trainer.cc:421] Merged: freq=113 merges=13500 piece=elyn
+I0000 00:00:1797959380.065014   13042 bpe_model_trainer.cc:421] Merged: freq=112 merges=13600 piece=▁rebe
+I0000 00:00:1797959380.065589   13042 bpe_model_trainer.cc:421] Merged: freq=111 merges=13700 piece=▁seeks
+I0000 00:00:1797959380.066003   13042 bpe_model_trainer.cc:421] Merged: freq=110 merges=13800 piece=▁leipzig
+I0000 00:00:1797959380.066583   13042 bpe_model_trainer.cc:421] Merged: freq=108 merges=13900 piece=nant
+I0000 00:00:1797959380.067187   13042 bpe_model_trainer.cc:421] Merged: freq=107 merges=14000 piece=▁natal
+I0000 00:00:1797959380.067714   13042 bpe_model_trainer.cc:421] Merged: freq=106 merges=14100 piece=▁bicycle
+I0000 00:00:1797959380.068388   13042 bpe_model_trainer.cc:421] Merged: freq=105 merges=14200 piece=▁promises
+I0000 00:00:1797959380.068949   13042 bpe_model_trainer.cc:421] Merged: freq=104 merges=14300 piece=▁individually
+I0000 00:00:1797959380.070195   13042 bpe_model_trainer.cc:421] Merged: freq=102 merges=14400 piece=drich
+I0000 00:00:1797959380.070791   13042 bpe_model_trainer.cc:421] Merged: freq=101 merges=14500 piece=▁traces
+I0000 00:00:1797959380.071230   13042 bpe_model_trainer.cc:421] Merged: freq=100 merges=14600 piece=▁orlando
+I0000 00:00:1797959380.071669   13042 bpe_model_trainer.cc:421] Merged: freq=98 merges=14700 piece=cin
+I0000 00:00:1797959380.072430   13042 bpe_model_trainer.cc:421] Merged: freq=97 merges=14800 piece=▁olga
+I0000 00:00:1797959380.072936   13042 bpe_model_trainer.cc:421] Merged: freq=96 merges=14900 piece=▁candy
+I0000 00:00:1797959380.073524   13042 bpe_model_trainer.cc:421] Merged: freq=95 merges=15000 piece=illand
+I0000 00:00:1797959380.074100   13042 bpe_model_trainer.cc:421] Merged: freq=94 merges=15100 piece=anthrop
+I0000 00:00:1797959380.074500   13042 bpe_model_trainer.cc:421] Merged: freq=93 merges=15200 piece=▁infra
+I0000 00:00:1797959380.075155   13042 bpe_model_trainer.cc:421] Merged: freq=92 merges=15300 piece=▁denis
+I0000 00:00:1797959380.075764   13042 bpe_model_trainer.cc:421] Merged: freq=91 merges=15400 piece=▁malm
+I0000 00:00:1797959380.076275   13042 bpe_model_trainer.cc:421] Merged: freq=90 merges=15500 piece=▁brent
+I0000 00:00:1797959380.076826   13042 bpe_model_trainer.cc:421] Merged: freq=89 merges=15600 piece=▁minaj
+I0000 00:00:1797959380.078536   13042 bpe_model_trainer.cc:421] Merged: freq=88 merges=15700 piece=ported
+I0000 00:00:1797959380.079511   13042 bpe_model_trainer.cc:421] Merged: freq=87 merges=15800 piece=▁lasts
+I0000 00:00:1797959380.079964   13042 bpe_model_trainer.cc:421] Merged: freq=86 merges=15900 piece=▁fence
+I0000 00:00:1797959380.080148   13042 bpe_model_trainer.cc:438] Completed 15970 merge steps.
+I0000 00:00:1797959380.106747   13042 trainer_interface.cc:755] Saving model: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/bpe_16000.model
+I0000 00:00:1797959380.165470   13042 trainer_interface.cc:767] Saving vocabs: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/bpe_16000.vocab
+2026-12-22 17:09:40,182 INFO trained bpe_16000 in 2.8s
+I0000 00:00:1797959380.182709   13042 sentencepiece_trainer.cc:149] Starts training with : 
+trainer_spec {
+  input: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+  input_format: 
+  model_prefix: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/bpe_32000
+  model_type: BPE
+  vocab_size: 32000
+  character_coverage: 1
+  input_sentence_size: 0
+  shuffle_input_sentence: 1
+  seed_sentencepiece_size: 1000000
+  shrinking_factor: 0.75
+  max_sentence_length: 65536
+  num_threads: 4
+  num_sub_iterations: 2
+  max_sentencepiece_length: 16
+  split_by_unicode_script: 1
+  split_by_number: 1
+  split_by_whitespace: 1
+  split_digits: 0
+  pretokenization_delimiter: 
+  treat_whitespace_as_suffix: 0
+  allow_whitespace_only_pieces: 0
+  required_chars: 
+  byte_fallback: 0
+  auto_character_coverage: 0
+  vocabulary_output_piece_score: 1
+  seed_sentencepieces_file: 
+  hard_vocab_limit: 0
+  use_all_vocab: 0
+  unk_id: 0
+  bos_id: 1
+  eos_id: 2
+  pad_id: -1
+  unk_piece: <unk>
+  bos_piece: <s>
+  eos_piece: </s>
+  pad_piece: <pad>
+  unk_surface:  ⁇ 
+}
+normalizer_spec {
+  name: identity
+  add_dummy_prefix: 1
+  remove_extra_whitespaces: 1
+  escape_whitespaces: 1
+  normalization_rule_tsv: 
+}
+denormalizer_spec {}
+I0000 00:00:1797959380.182725   13042 trainer_interface.cc:389] SentenceIterator is not specified. Using MultiFileSentenceIterator.
+I0000 00:00:1797959380.182758   13042 trainer_interface.cc:232] Loading corpus: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+I0000 00:00:1797959380.233247   13042 trainer_interface.cc:446] Loaded all 138805 sentences
+I0000 00:00:1797959380.233272   13042 trainer_interface.cc:461] Adding meta_piece: <unk>
+I0000 00:00:1797959380.233276   13042 trainer_interface.cc:461] Adding meta_piece: <s>
+I0000 00:00:1797959380.233279   13042 trainer_interface.cc:461] Adding meta_piece: </s>
+I0000 00:00:1797959380.233294   13042 trainer_interface.cc:466] Normalizing sentences...
+I0000 00:00:1797959381.377735   13042 trainer_interface.cc:575] all chars count=58642341
+I0000 00:00:1797959381.377817   13042 trainer_interface.cc:601] Alphabet size=27
+I0000 00:00:1797959381.377829   13042 trainer_interface.cc:602] Final character coverage=1
+I0000 00:00:1797959381.881228   13042 trainer_interface.cc:655] Done! preprocessed 138805 sentences.
+I0000 00:00:1797959381.881349   13042 trainer_interface.cc:661] Tokenizing input sentences with whitespace: 138805
+I0000 00:00:1797959382.611941   13042 trainer_interface.cc:692] Done! 172679
+I0000 00:00:1797959382.729451   13042 bpe_model_trainer.cc:421] Merged: freq=68260 merges=100 piece=ul
+I0000 00:00:1797959382.755699   13042 bpe_model_trainer.cc:421] Merged: freq=27155 merges=200 piece=oun
+I0000 00:00:1797959382.766485   13042 bpe_model_trainer.cc:421] Merged: freq=17975 merges=300 piece=ence
+I0000 00:00:1797959382.776536   13042 bpe_model_trainer.cc:421] Merged: freq=12598 merges=400 piece=▁rem
+I0000 00:00:1797959382.783297   13042 bpe_model_trainer.cc:421] Merged: freq=10133 merges=500 piece=▁ed
+I0000 00:00:1797959382.787869   13042 bpe_model_trainer.cc:421] Merged: freq=8051 merges=600 piece=ll
+I0000 00:00:1797959382.793400   13042 bpe_model_trainer.cc:421] Merged: freq=6756 merges=700 piece=til
+I0000 00:00:1797959382.797944   13042 bpe_model_trainer.cc:421] Merged: freq=5809 merges=800 piece=cept
+I0000 00:00:1797959382.803166   13042 bpe_model_trainer.cc:421] Merged: freq=5018 merges=900 piece=▁area
+I0000 00:00:1797959382.806932   13042 bpe_model_trainer.cc:421] Merged: freq=4438 merges=1000 piece=▁large
+I0000 00:00:1797959382.810536   13042 bpe_model_trainer.cc:421] Merged: freq=4032 merges=1100 piece=ball
+I0000 00:00:1797959382.813682   13042 bpe_model_trainer.cc:421] Merged: freq=3672 merges=1200 piece=▁sound
+I0000 00:00:1797959382.816575   13042 bpe_model_trainer.cc:421] Merged: freq=3283 merges=1300 piece=▁histor
+I0000 00:00:1797959382.820205   13042 bpe_model_trainer.cc:421] Merged: freq=2975 merges=1400 piece=▁forces
+I0000 00:00:1797959382.823270   13042 bpe_model_trainer.cc:421] Merged: freq=2733 merges=1500 piece=▁critic
+I0000 00:00:1797959382.825808   13042 bpe_model_trainer.cc:421] Merged: freq=2489 merges=1600 piece=▁full
+I0000 00:00:1797959382.828001   13042 bpe_model_trainer.cc:421] Merged: freq=2288 merges=1700 piece=▁meet
+I0000 00:00:1797959382.830492   13042 bpe_model_trainer.cc:421] Merged: freq=2131 merges=1800 piece=▁originally
+I0000 00:00:1797959382.833339   13042 bpe_model_trainer.cc:421] Merged: freq=2004 merges=1900 piece=cing
+I0000 00:00:1797959382.836130   13042 bpe_model_trainer.cc:421] Merged: freq=1880 merges=2000 piece=▁speed
+I0000 00:00:1797959382.838204   13042 bpe_model_trainer.cc:421] Merged: freq=1758 merges=2100 piece=▁mph
+I0000 00:00:1797959382.840609   13042 bpe_model_trainer.cc:421] Merged: freq=1645 merges=2200 piece=▁police
+I0000 00:00:1797959382.843409   13042 bpe_model_trainer.cc:421] Merged: freq=1542 merges=2300 piece=▁ze
+I0000 00:00:1797959382.845745   13042 bpe_model_trainer.cc:421] Merged: freq=1468 merges=2400 piece=▁market
+I0000 00:00:1797959382.847781   13042 bpe_model_trainer.cc:421] Merged: freq=1385 merges=2500 piece=▁occup
+I0000 00:00:1797959382.849739   13042 bpe_model_trainer.cc:421] Merged: freq=1319 merges=2600 piece=orial
+I0000 00:00:1797959382.851451   13042 bpe_model_trainer.cc:421] Merged: freq=1261 merges=2700 piece=selves
+I0000 00:00:1797959382.853090   13042 bpe_model_trainer.cc:421] Merged: freq=1206 merges=2800 piece=▁railway
+I0000 00:00:1797959382.856214   13042 bpe_model_trainer.cc:421] Merged: freq=1153 merges=2900 piece=light
+I0000 00:00:1797959382.862957   13042 bpe_model_trainer.cc:421] Merged: freq=1105 merges=3000 piece=▁train
+I0000 00:00:1797959382.867177   13042 bpe_model_trainer.cc:421] Merged: freq=1059 merges=3100 piece=▁fighting
+I0000 00:00:1797959382.869800   13042 bpe_model_trainer.cc:421] Merged: freq=1014 merges=3200 piece=▁kar
+I0000 00:00:1797959382.871845   13042 bpe_model_trainer.cc:421] Merged: freq=968 merges=3300 piece=▁rose
+I0000 00:00:1797959382.873618   13042 bpe_model_trainer.cc:421] Merged: freq=927 merges=3400 piece=▁dise
+I0000 00:00:1797959382.875555   13042 bpe_model_trainer.cc:421] Merged: freq=889 merges=3500 piece=▁strugg
+I0000 00:00:1797959382.878036   13042 bpe_model_trainer.cc:421] Merged: freq=852 merges=3600 piece=oe
+I0000 00:00:1797959382.880065   13042 bpe_model_trainer.cc:421] Merged: freq=824 merges=3700 piece=▁trail
+I0000 00:00:1797959382.881536   13042 bpe_model_trainer.cc:421] Merged: freq=798 merges=3800 piece=▁surre
+I0000 00:00:1797959382.883079   13042 bpe_model_trainer.cc:421] Merged: freq=771 merges=3900 piece=urb
+I0000 00:00:1797959382.885915   13042 bpe_model_trainer.cc:421] Merged: freq=747 merges=4000 piece=▁prominent
+I0000 00:00:1797959382.887279   13042 bpe_model_trainer.cc:421] Merged: freq=720 merges=4100 piece=ski
+I0000 00:00:1797959382.888819   13042 bpe_model_trainer.cc:421] Merged: freq=699 merges=4200 piece=▁fit
+I0000 00:00:1797959382.890457   13042 bpe_model_trainer.cc:421] Merged: freq=677 merges=4300 piece=▁nav
+I0000 00:00:1797959382.892009   13042 bpe_model_trainer.cc:421] Merged: freq=652 merges=4400 piece=lines
+I0000 00:00:1797959382.893542   13042 bpe_model_trainer.cc:421] Merged: freq=630 merges=4500 piece=▁nap
+I0000 00:00:1797959382.894705   13042 bpe_model_trainer.cc:421] Merged: freq=611 merges=4600 piece=▁freedom
+I0000 00:00:1797959382.896195   13042 bpe_model_trainer.cc:421] Merged: freq=592 merges=4700 piece=▁concer
+I0000 00:00:1797959382.897777   13042 bpe_model_trainer.cc:421] Merged: freq=572 merges=4800 piece=▁projects
+I0000 00:00:1797959382.899940   13042 bpe_model_trainer.cc:421] Merged: freq=552 merges=4900 piece=▁alt
+I0000 00:00:1797959382.900961   13042 bpe_model_trainer.cc:421] Merged: freq=536 merges=5000 piece=inn
+I0000 00:00:1797959382.902428   13042 bpe_model_trainer.cc:421] Merged: freq=520 merges=5100 piece=rec
+I0000 00:00:1797959382.903790   13042 bpe_model_trainer.cc:421] Merged: freq=507 merges=5200 piece=▁plac
+I0000 00:00:1797959382.905078   13042 bpe_model_trainer.cc:421] Merged: freq=492 merges=5300 piece=garian
+I0000 00:00:1797959382.906164   13042 bpe_model_trainer.cc:421] Merged: freq=481 merges=5400 piece=omy
+I0000 00:00:1797959382.907389   13042 bpe_model_trainer.cc:421] Merged: freq=469 merges=5500 piece=▁representative
+I0000 00:00:1797959382.908450   13042 bpe_model_trainer.cc:421] Merged: freq=456 merges=5600 piece=▁ancest
+I0000 00:00:1797959382.909507   13042 bpe_model_trainer.cc:421] Merged: freq=444 merges=5700 piece=▁segment
+I0000 00:00:1797959382.910859   13042 bpe_model_trainer.cc:421] Merged: freq=433 merges=5800 piece=▁decor
+I0000 00:00:1797959382.911991   13042 bpe_model_trainer.cc:421] Merged: freq=422 merges=5900 piece=iami
+I0000 00:00:1797959382.912746   13042 bpe_model_trainer.cc:421] Merged: freq=413 merges=6000 piece=▁fitted
+I0000 00:00:1797959382.913958   13042 bpe_model_trainer.cc:421] Merged: freq=402 merges=6100 piece=agre
+I0000 00:00:1797959382.914900   13042 bpe_model_trainer.cc:421] Merged: freq=391 merges=6200 piece=▁believes
+I0000 00:00:1797959382.915816   13042 bpe_model_trainer.cc:421] Merged: freq=381 merges=6300 piece=mble
+I0000 00:00:1797959382.916657   13042 bpe_model_trainer.cc:421] Merged: freq=373 merges=6400 piece=▁formerly
+I0000 00:00:1797959382.917600   13042 bpe_model_trainer.cc:421] Merged: freq=366 merges=6500 piece=▁moments
+I0000 00:00:1797959382.918562   13042 bpe_model_trainer.cc:421] Merged: freq=358 merges=6600 piece=▁guards
+I0000 00:00:1797959382.919565   13042 bpe_model_trainer.cc:421] Merged: freq=350 merges=6700 piece=▁kal
+I0000 00:00:1797959382.920656   13042 bpe_model_trainer.cc:421] Merged: freq=343 merges=6800 piece=▁signing
+I0000 00:00:1797959382.921519   13042 bpe_model_trainer.cc:421] Merged: freq=335 merges=6900 piece=▁initi
+I0000 00:00:1797959382.922548   13042 bpe_model_trainer.cc:421] Merged: freq=328 merges=7000 piece=▁approval
+I0000 00:00:1797959382.923359   13042 bpe_model_trainer.cc:421] Merged: freq=319 merges=7100 piece=▁subur
+I0000 00:00:1797959382.924465   13042 bpe_model_trainer.cc:421] Merged: freq=312 merges=7200 piece=▁hog
+I0000 00:00:1797959382.925347   13042 bpe_model_trainer.cc:421] Merged: freq=306 merges=7300 piece=▁guilty
+I0000 00:00:1797959382.926398   13042 bpe_model_trainer.cc:421] Merged: freq=299 merges=7400 piece=velt
+I0000 00:00:1797959382.927326   13042 bpe_model_trainer.cc:421] Merged: freq=293 merges=7500 piece=▁dressed
+I0000 00:00:1797959382.928275   13042 bpe_model_trainer.cc:421] Merged: freq=287 merges=7600 piece=▁dioc
+I0000 00:00:1797959382.929058   13042 bpe_model_trainer.cc:421] Merged: freq=281 merges=7700 piece=▁meetings
+I0000 00:00:1797959382.929915   13042 bpe_model_trainer.cc:421] Merged: freq=275 merges=7800 piece=▁preparations
+I0000 00:00:1797959382.930823   13042 bpe_model_trainer.cc:421] Merged: freq=269 merges=7900 piece=▁seed
+I0000 00:00:1797959382.931463   13042 bpe_model_trainer.cc:421] Merged: freq=265 merges=8000 piece=▁experimental
+I0000 00:00:1797959382.932240   13042 bpe_model_trainer.cc:421] Merged: freq=260 merges=8100 piece=▁panel
+I0000 00:00:1797959382.933224   13042 bpe_model_trainer.cc:421] Merged: freq=256 merges=8200 piece=▁preparing
+I0000 00:00:1797959382.934059   13042 bpe_model_trainer.cc:421] Merged: freq=251 merges=8300 piece=▁explicit
+I0000 00:00:1797959382.934938   13042 bpe_model_trainer.cc:421] Merged: freq=246 merges=8400 piece=osa
+I0000 00:00:1797959382.935945   13042 bpe_model_trainer.cc:421] Merged: freq=242 merges=8500 piece=▁signature
+I0000 00:00:1797959382.936837   13042 bpe_model_trainer.cc:421] Merged: freq=237 merges=8600 piece=ouver
+I0000 00:00:1797959382.937751   13042 bpe_model_trainer.cc:421] Merged: freq=234 merges=8700 piece=▁monthly
+I0000 00:00:1797959382.938576   13042 bpe_model_trainer.cc:421] Merged: freq=230 merges=8800 piece=▁rocky
+I0000 00:00:1797959382.939397   13042 bpe_model_trainer.cc:421] Merged: freq=226 merges=8900 piece=▁involves
+I0000 00:00:1797959382.940454   13042 bpe_model_trainer.cc:421] Merged: freq=221 merges=9000 piece=▁upl
+I0000 00:00:1797959382.941807   13042 bpe_model_trainer.cc:421] Merged: freq=217 merges=9100 piece=semble
+I0000 00:00:1797959382.942646   13042 bpe_model_trainer.cc:421] Merged: freq=213 merges=9200 piece=▁inhab
+I0000 00:00:1797959382.943491   13042 bpe_model_trainer.cc:421] Merged: freq=209 merges=9300 piece=▁nickel
+I0000 00:00:1797959382.944382   13042 bpe_model_trainer.cc:421] Merged: freq=205 merges=9400 piece=▁cbs
+I0000 00:00:1797959382.945065   13042 bpe_model_trainer.cc:421] Merged: freq=202 merges=9500 piece=▁enabled
+I0000 00:00:1797959382.945875   13042 bpe_model_trainer.cc:421] Merged: freq=198 merges=9600 piece=▁heath
+I0000 00:00:1797959382.946738   13042 bpe_model_trainer.cc:421] Merged: freq=194 merges=9700 piece=uez
+I0000 00:00:1797959382.947386   13042 bpe_model_trainer.cc:421] Merged: freq=191 merges=9800 piece=▁danny
+I0000 00:00:1797959382.948294   13042 bpe_model_trainer.cc:421] Merged: freq=188 merges=9900 piece=▁particles
+I0000 00:00:1797959382.949166   13042 bpe_model_trainer.cc:421] Merged: freq=184 merges=10000 piece=anto
+I0000 00:00:1797959382.949935   13042 bpe_model_trainer.cc:421] Merged: freq=182 merges=10100 piece=▁explosive
+I0000 00:00:1797959382.950637   13042 bpe_model_trainer.cc:421] Merged: freq=179 merges=10200 piece=▁architects
+I0000 00:00:1797959382.951678   13042 bpe_model_trainer.cc:421] Merged: freq=176 merges=10300 piece=▁coaching
+I0000 00:00:1797959382.952410   13042 bpe_model_trainer.cc:421] Merged: freq=173 merges=10400 piece=▁finland
+I0000 00:00:1797959382.953099   13042 bpe_model_trainer.cc:421] Merged: freq=170 merges=10500 piece=icus
+I0000 00:00:1797959382.953931   13042 bpe_model_trainer.cc:421] Merged: freq=168 merges=10600 piece=▁secular
+I0000 00:00:1797959382.954652   13042 bpe_model_trainer.cc:421] Merged: freq=165 merges=10700 piece=▁ernest
+I0000 00:00:1797959382.955312   13042 bpe_model_trainer.cc:421] Merged: freq=163 merges=10800 piece=▁millions
+I0000 00:00:1797959382.955943   13042 bpe_model_trainer.cc:421] Merged: freq=161 merges=10900 piece=▁successive
+I0000 00:00:1797959382.956746   13042 bpe_model_trainer.cc:421] Merged: freq=158 merges=11000 piece=rington
+I0000 00:00:1797959382.957519   13042 bpe_model_trainer.cc:421] Merged: freq=156 merges=11100 piece=▁vampire
+I0000 00:00:1797959382.958322   13042 bpe_model_trainer.cc:421] Merged: freq=153 merges=11200 piece=oult
+I0000 00:00:1797959382.958936   13042 bpe_model_trainer.cc:421] Merged: freq=152 merges=11300 piece=▁complaints
+I0000 00:00:1797959382.959937   13042 bpe_model_trainer.cc:421] Merged: freq=149 merges=11400 piece=isle
+I0000 00:00:1797959382.960574   13042 bpe_model_trainer.cc:421] Merged: freq=147 merges=11500 piece=▁garc
+I0000 00:00:1797959382.961169   13042 bpe_model_trainer.cc:421] Merged: freq=145 merges=11600 piece=▁ful
+I0000 00:00:1797959382.961910   13042 bpe_model_trainer.cc:421] Merged: freq=143 merges=11700 piece=▁kru
+I0000 00:00:1797959382.962535   13042 bpe_model_trainer.cc:421] Merged: freq=142 merges=11800 piece=▁minneapolis
+I0000 00:00:1797959382.963139   13042 bpe_model_trainer.cc:421] Merged: freq=140 merges=11900 piece=▁exhausted
+I0000 00:00:1797959382.963646   13042 bpe_model_trainer.cc:421] Merged: freq=138 merges=12000 piece=▁exhibited
+I0000 00:00:1797959382.964440   13042 bpe_model_trainer.cc:421] Merged: freq=136 merges=12100 piece=▁scenario
+I0000 00:00:1797959382.965252   13042 bpe_model_trainer.cc:421] Merged: freq=134 merges=12200 piece=ellers
+I0000 00:00:1797959382.966075   13042 bpe_model_trainer.cc:421] Merged: freq=132 merges=12300 piece=▁rao
+I0000 00:00:1797959382.966647   13042 bpe_model_trainer.cc:421] Merged: freq=130 merges=12400 piece=▁ci
+I0000 00:00:1797959382.967362   13042 bpe_model_trainer.cc:421] Merged: freq=129 merges=12500 piece=▁carlsen
+I0000 00:00:1797959382.968047   13042 bpe_model_trainer.cc:421] Merged: freq=127 merges=12600 piece=▁alpine
+I0000 00:00:1797959382.968666   13042 bpe_model_trainer.cc:421] Merged: freq=125 merges=12700 piece=▁climax
+I0000 00:00:1797959382.969147   13042 bpe_model_trainer.cc:421] Merged: freq=124 merges=12800 piece=▁accepting
+I0000 00:00:1797959382.969900   13042 bpe_model_trainer.cc:421] Merged: freq=122 merges=12900 piece=▁crowley
+I0000 00:00:1797959382.970563   13042 bpe_model_trainer.cc:421] Merged: freq=120 merges=13000 piece=asses
+I0000 00:00:1797959382.971125   13042 bpe_model_trainer.cc:421] Merged: freq=119 merges=13100 piece=▁doubled
+I0000 00:00:1797959382.971547   13042 bpe_model_trainer.cc:421] Merged: freq=117 merges=13200 piece=▁sv
+I0000 00:00:1797959382.972286   13042 bpe_model_trainer.cc:421] Merged: freq=116 merges=13300 piece=▁berger
+I0000 00:00:1797959382.972863   13042 bpe_model_trainer.cc:421] Merged: freq=115 merges=13400 piece=▁sparked
+I0000 00:00:1797959382.973508   13042 bpe_model_trainer.cc:421] Merged: freq=113 merges=13500 piece=elyn
+I0000 00:00:1797959382.974261   13042 bpe_model_trainer.cc:421] Merged: freq=112 merges=13600 piece=▁rebe
+I0000 00:00:1797959382.974829   13042 bpe_model_trainer.cc:421] Merged: freq=111 merges=13700 piece=▁seeks
+I0000 00:00:1797959382.975231   13042 bpe_model_trainer.cc:421] Merged: freq=110 merges=13800 piece=▁leipzig
+I0000 00:00:1797959382.975798   13042 bpe_model_trainer.cc:421] Merged: freq=108 merges=13900 piece=nant
+I0000 00:00:1797959382.976375   13042 bpe_model_trainer.cc:421] Merged: freq=107 merges=14000 piece=▁natal
+I0000 00:00:1797959382.976891   13042 bpe_model_trainer.cc:421] Merged: freq=106 merges=14100 piece=▁bicycle
+I0000 00:00:1797959382.977561   13042 bpe_model_trainer.cc:421] Merged: freq=105 merges=14200 piece=▁promises
+I0000 00:00:1797959382.978116   13042 bpe_model_trainer.cc:421] Merged: freq=104 merges=14300 piece=▁individually
+I0000 00:00:1797959382.979360   13042 bpe_model_trainer.cc:421] Merged: freq=102 merges=14400 piece=drich
+I0000 00:00:1797959382.979946   13042 bpe_model_trainer.cc:421] Merged: freq=101 merges=14500 piece=▁traces
+I0000 00:00:1797959382.980375   13042 bpe_model_trainer.cc:421] Merged: freq=100 merges=14600 piece=▁orlando
+I0000 00:00:1797959382.980815   13042 bpe_model_trainer.cc:421] Merged: freq=98 merges=14700 piece=cin
+I0000 00:00:1797959382.981538   13042 bpe_model_trainer.cc:421] Merged: freq=97 merges=14800 piece=▁olga
+I0000 00:00:1797959382.982027   13042 bpe_model_trainer.cc:421] Merged: freq=96 merges=14900 piece=▁candy
+I0000 00:00:1797959382.982608   13042 bpe_model_trainer.cc:421] Merged: freq=95 merges=15000 piece=illand
+I0000 00:00:1797959382.983166   13042 bpe_model_trainer.cc:421] Merged: freq=94 merges=15100 piece=anthrop
+I0000 00:00:1797959382.983554   13042 bpe_model_trainer.cc:421] Merged: freq=93 merges=15200 piece=▁infra
+I0000 00:00:1797959382.984191   13042 bpe_model_trainer.cc:421] Merged: freq=92 merges=15300 piece=▁denis
+I0000 00:00:1797959382.984779   13042 bpe_model_trainer.cc:421] Merged: freq=91 merges=15400 piece=▁malm
+I0000 00:00:1797959382.985279   13042 bpe_model_trainer.cc:421] Merged: freq=90 merges=15500 piece=▁brent
+I0000 00:00:1797959382.985825   13042 bpe_model_trainer.cc:421] Merged: freq=89 merges=15600 piece=▁minaj
+I0000 00:00:1797959382.986497   13042 bpe_model_trainer.cc:421] Merged: freq=88 merges=15700 piece=ported
+I0000 00:00:1797959382.987018   13042 bpe_model_trainer.cc:421] Merged: freq=87 merges=15800 piece=▁lasts
+I0000 00:00:1797959382.987441   13042 bpe_model_trainer.cc:421] Merged: freq=86 merges=15900 piece=▁fence
+I0000 00:00:1797959382.987844   13042 bpe_model_trainer.cc:421] Merged: freq=85 merges=16000 piece=▁toul
+I0000 00:00:1797959382.988344   13042 bpe_model_trainer.cc:421] Merged: freq=84 merges=16100 piece=andra
+I0000 00:00:1797959382.988786   13042 bpe_model_trainer.cc:421] Merged: freq=83 merges=16200 piece=esco
+I0000 00:00:1797959382.989260   13042 bpe_model_trainer.cc:421] Merged: freq=83 merges=16300 piece=▁schneider
+I0000 00:00:1797959382.990079   13042 bpe_model_trainer.cc:421] Merged: freq=82 merges=16400 piece=▁rhythms
+I0000 00:00:1797959382.990590   13042 bpe_model_trainer.cc:421] Merged: freq=81 merges=16500 piece=▁module
+I0000 00:00:1797959382.991134   13042 bpe_model_trainer.cc:421] Merged: freq=80 merges=16600 piece=brities
+I0000 00:00:1797959382.991671   13042 bpe_model_trainer.cc:421] Merged: freq=79 merges=16700 piece=▁hmas
+I0000 00:00:1797959382.992070   13042 bpe_model_trainer.cc:421] Merged: freq=78 merges=16800 piece=oufl
+I0000 00:00:1797959382.992604   13042 bpe_model_trainer.cc:421] Merged: freq=78 merges=16900 piece=▁landslides
+I0000 00:00:1797959382.993228   13042 bpe_model_trainer.cc:421] Merged: freq=77 merges=17000 piece=▁justify
+I0000 00:00:1797959382.993882   13042 bpe_model_trainer.cc:421] Merged: freq=76 merges=17100 piece=▁ambush
+I0000 00:00:1797959382.994367   13042 bpe_model_trainer.cc:421] Merged: freq=75 merges=17200 piece=▁vat
+I0000 00:00:1797959382.994776   13042 bpe_model_trainer.cc:421] Merged: freq=75 merges=17300 piece=▁rotating
+I0000 00:00:1797959382.995440   13042 bpe_model_trainer.cc:421] Merged: freq=74 merges=17400 piece=▁camden
+I0000 00:00:1797959382.995943   13042 bpe_model_trainer.cc:421] Merged: freq=73 merges=17500 piece=▁toby
+I0000 00:00:1797959382.996195   13042 bpe_model_trainer.cc:421] Merged: freq=73 merges=17600 piece=▁shrewsbury
+I0000 00:00:1797959382.996769   13042 bpe_model_trainer.cc:421] Merged: freq=72 merges=17700 piece=▁reiter
+I0000 00:00:1797959382.997214   13042 bpe_model_trainer.cc:421] Merged: freq=71 merges=17800 piece=▁bum
+I0000 00:00:1797959382.997708   13042 bpe_model_trainer.cc:421] Merged: freq=71 merges=17900 piece=▁unsigned
+I0000 00:00:1797959382.998337   13042 bpe_model_trainer.cc:421] Merged: freq=70 merges=18000 piece=▁kooten
+I0000 00:00:1797959382.998912   13042 bpe_model_trainer.cc:421] Merged: freq=69 merges=18100 piece=ogist
+I0000 00:00:1797959382.999282   13042 bpe_model_trainer.cc:421] Merged: freq=69 merges=18200 piece=▁philharmon
+I0000 00:00:1797959382.999964   13042 bpe_model_trainer.cc:421] Merged: freq=68 merges=18300 piece=▁anymore
+I0000 00:00:1797959383.000482   13042 bpe_model_trainer.cc:421] Merged: freq=67 merges=18400 piece=opper
+I0000 00:00:1797959383.000911   13042 bpe_model_trainer.cc:421] Merged: freq=67 merges=18500 piece=▁samantha
+I0000 00:00:1797959383.001628   13042 bpe_model_trainer.cc:421] Merged: freq=66 merges=18600 piece=▁brend
+I0000 00:00:1797959383.001865   13042 bpe_model_trainer.cc:421] Merged: freq=66 merges=18700 piece=▁intending
+I0000 00:00:1797959383.002457   13042 bpe_model_trainer.cc:421] Merged: freq=65 merges=18800 piece=umbling
+I0000 00:00:1797959383.002831   13042 bpe_model_trainer.cc:421] Merged: freq=64 merges=18900 piece=ulin
+I0000 00:00:1797959383.003276   13042 bpe_model_trainer.cc:421] Merged: freq=64 merges=19000 piece=▁strains
+I0000 00:00:1797959383.003828   13042 bpe_model_trainer.cc:421] Merged: freq=63 merges=19100 piece=▁coma
+I0000 00:00:1797959383.004194   13042 bpe_model_trainer.cc:421] Merged: freq=63 merges=19200 piece=▁hartford
+I0000 00:00:1797959383.004883   13042 bpe_model_trainer.cc:421] Merged: freq=62 merges=19300 piece=▁lobb
+I0000 00:00:1797959383.005273   13042 bpe_model_trainer.cc:421] Merged: freq=62 merges=19400 piece=▁albanian
+I0000 00:00:1797959383.005847   13042 bpe_model_trainer.cc:421] Merged: freq=61 merges=19500 piece=▁bugs
+I0000 00:00:1797959383.006203   13042 bpe_model_trainer.cc:421] Merged: freq=61 merges=19600 piece=gradation
+I0000 00:00:1797959383.006727   13042 bpe_model_trainer.cc:421] Merged: freq=60 merges=19700 piece=▁toug
+I0000 00:00:1797959383.007042   13042 bpe_model_trainer.cc:421] Merged: freq=60 merges=19800 piece=▁ethiopia
+I0000 00:00:1797959383.007653   13042 bpe_model_trainer.cc:421] Merged: freq=59 merges=19900 piece=▁nile
+I0000 00:00:1797959383.007915   13042 bpe_model_trainer.cc:421] Merged: freq=59 merges=20000 piece=▁cartoonist
+I0000 00:00:1797959383.008501   13042 bpe_model_trainer.cc:421] Merged: freq=58 merges=20100 piece=▁skate
+I0000 00:00:1797959383.008722   13042 bpe_model_trainer.cc:421] Merged: freq=58 merges=20200 piece=▁contrasts
+I0000 00:00:1797959383.009438   13042 bpe_model_trainer.cc:421] Merged: freq=57 merges=20300 piece=ominal
+I0000 00:00:1797959383.009709   13042 bpe_model_trainer.cc:421] Merged: freq=57 merges=20400 piece=▁mussolini
+I0000 00:00:1797959383.010268   13042 bpe_model_trainer.cc:421] Merged: freq=56 merges=20500 piece=▁faust
+I0000 00:00:1797959383.010498   13042 bpe_model_trainer.cc:421] Merged: freq=56 merges=20600 piece=▁shortstop
+I0000 00:00:1797959383.011200   13042 bpe_model_trainer.cc:421] Merged: freq=55 merges=20700 piece=mobile
+I0000 00:00:1797959383.011474   13042 bpe_model_trainer.cc:421] Merged: freq=55 merges=20800 piece=▁accretion
+I0000 00:00:1797959383.012031   13042 bpe_model_trainer.cc:421] Merged: freq=54 merges=20900 piece=▁mana
+I0000 00:00:1797959383.012388   13042 bpe_model_trainer.cc:421] Merged: freq=54 merges=21000 piece=heasterly
+I0000 00:00:1797959383.012814   13042 bpe_model_trainer.cc:421] Merged: freq=53 merges=21100 piece=▁aac
+I0000 00:00:1797959383.013325   13042 bpe_model_trainer.cc:421] Merged: freq=53 merges=21200 piece=▁rooted
+I0000 00:00:1797959383.013495   13042 bpe_model_trainer.cc:421] Merged: freq=53 merges=21300 piece=▁mythological
+I0000 00:00:1797959383.014268   13042 bpe_model_trainer.cc:421] Merged: freq=52 merges=21400 piece=▁absorb
+I0000 00:00:1797959383.014454   13042 bpe_model_trainer.cc:421] Merged: freq=52 merges=21500 piece=▁traverse
+I0000 00:00:1797959383.015143   13042 bpe_model_trainer.cc:421] Merged: freq=51 merges=21600 piece=▁abre
+I0000 00:00:1797959383.015550   13042 bpe_model_trainer.cc:421] Merged: freq=51 merges=21700 piece=▁winged
+I0000 00:00:1797959383.015687   13042 bpe_model_trainer.cc:421] Merged: freq=51 merges=21800 piece=▁recognizing
+I0000 00:00:1797959383.016513   13042 bpe_model_trainer.cc:421] Merged: freq=50 merges=21900 piece=▁prank
+I0000 00:00:1797959383.016760   13042 bpe_model_trainer.cc:421] Merged: freq=50 merges=22000 piece=▁elisabeth
+I0000 00:00:1797959383.017480   13042 bpe_model_trainer.cc:421] Merged: freq=49 merges=22100 piece=▁wary
+I0000 00:00:1797959383.017773   13042 bpe_model_trainer.cc:421] Merged: freq=49 merges=22200 piece=▁immature
+I0000 00:00:1797959383.018341   13042 bpe_model_trainer.cc:421] Merged: freq=48 merges=22300 piece=riot
+I0000 00:00:1797959383.018858   13042 bpe_model_trainer.cc:421] Merged: freq=48 merges=22400 piece=▁boiled
+I0000 00:00:1797959383.019067   13042 bpe_model_trainer.cc:421] Merged: freq=48 merges=22500 piece=▁conqueror
+I0000 00:00:1797959383.019671   13042 bpe_model_trainer.cc:421] Merged: freq=47 merges=22600 piece=uates
+I0000 00:00:1797959383.020152   13042 bpe_model_trainer.cc:421] Merged: freq=47 merges=22700 piece=▁swamin
+I0000 00:00:1797959383.020323   13042 bpe_model_trainer.cc:421] Merged: freq=47 merges=22800 piece=▁condemning
+I0000 00:00:1797959383.022582   13042 bpe_model_trainer.cc:421] Merged: freq=46 merges=22900 piece=▁swif
+I0000 00:00:1797959383.023799   13042 bpe_model_trainer.cc:421] Merged: freq=46 merges=23000 piece=▁sigurd
+I0000 00:00:1797959383.023981   13042 bpe_model_trainer.cc:421] Merged: freq=46 merges=23100 piece=▁schindler
+I0000 00:00:1797959383.024857   13042 bpe_model_trainer.cc:421] Merged: freq=45 merges=23200 piece=▁elph
+I0000 00:00:1797959383.025291   13042 bpe_model_trainer.cc:421] Merged: freq=45 merges=23300 piece=▁waffen
+I0000 00:00:1797959383.025473   13042 bpe_model_trainer.cc:421] Merged: freq=45 merges=23400 piece=▁compounded
+I0000 00:00:1797959383.026194   13042 bpe_model_trainer.cc:421] Merged: freq=44 merges=23500 piece=perse
+I0000 00:00:1797959383.026877   13042 bpe_model_trainer.cc:421] Merged: freq=44 merges=23600 piece=▁housew
+I0000 00:00:1797959383.027117   13042 bpe_model_trainer.cc:421] Merged: freq=44 merges=23700 piece=▁iroquois
+I0000 00:00:1797959383.027545   13042 bpe_model_trainer.cc:421] Merged: freq=43 merges=23800 piece=oebe
+I0000 00:00:1797959383.028164   13042 bpe_model_trainer.cc:421] Merged: freq=43 merges=23900 piece=ellular
+I0000 00:00:1797959383.028403   13042 bpe_model_trainer.cc:421] Merged: freq=43 merges=24000 piece=▁outfield
+I0000 00:00:1797959383.028808   13042 bpe_model_trainer.cc:421] Merged: freq=42 merges=24100 piece=isco
+I0000 00:00:1797959383.029440   13042 bpe_model_trainer.cc:421] Merged: freq=42 merges=24200 piece=▁shiro
+I0000 00:00:1797959383.029683   13042 bpe_model_trainer.cc:421] Merged: freq=42 merges=24300 piece=▁demolish
+I0000 00:00:1797959383.030131   13042 bpe_model_trainer.cc:421] Merged: freq=41 merges=24400 piece=izal
+I0000 00:00:1797959383.030806   13042 bpe_model_trainer.cc:421] Merged: freq=41 merges=24500 piece=▁indec
+I0000 00:00:1797959383.031108   13042 bpe_model_trainer.cc:421] Merged: freq=41 merges=24600 piece=▁signage
+I0000 00:00:1797959383.031229   13042 bpe_model_trainer.cc:421] Merged: freq=41 merges=24700 piece=▁confidential
+I0000 00:00:1797959383.032103   13042 bpe_model_trainer.cc:421] Merged: freq=40 merges=24800 piece=▁hasn
+I0000 00:00:1797959383.032556   13042 bpe_model_trainer.cc:421] Merged: freq=40 merges=24900 piece=▁uganda
+I0000 00:00:1797959383.035844   13042 bpe_model_trainer.cc:421] Merged: freq=40 merges=25000 piece=▁solicitor
+I0000 00:00:1797959383.036532   13042 bpe_model_trainer.cc:421] Merged: freq=39 merges=25100 piece=▁nis
+I0000 00:00:1797959383.037157   13042 bpe_model_trainer.cc:421] Merged: freq=39 merges=25200 piece=▁unins
+I0000 00:00:1797959383.037429   13042 bpe_model_trainer.cc:421] Merged: freq=39 merges=25300 piece=▁trivial
+I0000 00:00:1797959383.037585   13042 bpe_model_trainer.cc:421] Merged: freq=39 merges=25400 piece=▁calculation
+I0000 00:00:1797959383.038387   13042 bpe_model_trainer.cc:421] Merged: freq=38 merges=25500 piece=▁gigs
+I0000 00:00:1797959383.039107   13042 bpe_model_trainer.cc:421] Merged: freq=38 merges=25600 piece=▁laguna
+I0000 00:00:1797959383.039359   13042 bpe_model_trainer.cc:421] Merged: freq=38 merges=25700 piece=▁footpath
+I0000 00:00:1797959383.039507   13042 bpe_model_trainer.cc:421] Merged: freq=38 merges=25800 piece=▁sedimentary
+I0000 00:00:1797959383.040276   13042 bpe_model_trainer.cc:421] Merged: freq=37 merges=25900 piece=▁pops
+I0000 00:00:1797959383.040785   13042 bpe_model_trainer.cc:421] Merged: freq=37 merges=26000 piece=▁jammed
+I0000 00:00:1797959383.040985   13042 bpe_model_trainer.cc:421] Merged: freq=37 merges=26100 piece=▁funerary
+I0000 00:00:1797959383.041131   13042 bpe_model_trainer.cc:421] Merged: freq=37 merges=26200 piece=▁amalgamated
+I0000 00:00:1797959383.041856   13042 bpe_model_trainer.cc:421] Merged: freq=36 merges=26300 piece=incts
+I0000 00:00:1797959383.042503   13042 bpe_model_trainer.cc:421] Merged: freq=36 merges=26400 piece=▁tonga
+I0000 00:00:1797959383.042901   13042 bpe_model_trainer.cc:421] Merged: freq=36 merges=26500 piece=▁nomadic
+I0000 00:00:1797959383.043150   13042 bpe_model_trainer.cc:421] Merged: freq=36 merges=26600 piece=▁miserable
+I0000 00:00:1797959383.043777   13042 bpe_model_trainer.cc:421] Merged: freq=35 merges=26700 piece=nium
+I0000 00:00:1797959383.044502   13042 bpe_model_trainer.cc:421] Merged: freq=35 merges=26800 piece=▁goldf
+I0000 00:00:1797959383.044837   13042 bpe_model_trainer.cc:421] Merged: freq=35 merges=26900 piece=▁theirs
+I0000 00:00:1797959383.045050   13042 bpe_model_trainer.cc:421] Merged: freq=35 merges=27000 piece=▁narrowed
+I0000 00:00:1797959383.045192   13042 bpe_model_trainer.cc:421] Merged: freq=35 merges=27100 piece=▁contentious
+I0000 00:00:1797959383.046094   13042 bpe_model_trainer.cc:421] Merged: freq=34 merges=27200 piece=anski
+I0000 00:00:1797959383.046728   13042 bpe_model_trainer.cc:421] Merged: freq=34 merges=27300 piece=▁mirac
+I0000 00:00:1797959383.047063   13042 bpe_model_trainer.cc:421] Merged: freq=34 merges=27400 piece=▁foreman
+I0000 00:00:1797959383.047241   13042 bpe_model_trainer.cc:421] Merged: freq=34 merges=27500 piece=▁generates
+I0000 00:00:1797959383.047433   13042 bpe_model_trainer.cc:421] Merged: freq=33 merges=27600 piece=wee
+I0000 00:00:1797959383.048288   13042 bpe_model_trainer.cc:421] Merged: freq=33 merges=27700 piece=▁luca
+I0000 00:00:1797959383.048756   13042 bpe_model_trainer.cc:421] Merged: freq=33 merges=27800 piece=▁eunuch
+I0000 00:00:1797959383.048977   13042 bpe_model_trainer.cc:421] Merged: freq=33 merges=27900 piece=▁complain
+I0000 00:00:1797959383.049115   13042 bpe_model_trainer.cc:421] Merged: freq=33 merges=28000 piece=▁deinonychus
+I0000 00:00:1797959383.049895   13042 bpe_model_trainer.cc:421] Merged: freq=32 merges=28100 piece=▁roa
+I0000 00:00:1797959383.050522   13042 bpe_model_trainer.cc:421] Merged: freq=32 merges=28200 piece=▁exams
+I0000 00:00:1797959383.051143   13042 bpe_model_trainer.cc:421] Merged: freq=32 merges=28300 piece=▁scotch
+I0000 00:00:1797959383.051368   13042 bpe_model_trainer.cc:421] Merged: freq=32 merges=28400 piece=▁mcmurray
+I0000 00:00:1797959383.051502   13042 bpe_model_trainer.cc:421] Merged: freq=32 merges=28500 piece=▁balachander
+I0000 00:00:1797959383.052384   13042 bpe_model_trainer.cc:421] Merged: freq=31 merges=28600 piece=otive
+I0000 00:00:1797959383.053403   13042 bpe_model_trainer.cc:421] Merged: freq=31 merges=28700 piece=▁merri
+I0000 00:00:1797959383.053726   13042 bpe_model_trainer.cc:421] Merged: freq=31 merges=28800 piece=▁tuning
+I0000 00:00:1797959383.053908   13042 bpe_model_trainer.cc:421] Merged: freq=31 merges=28900 piece=▁gestures
+I0000 00:00:1797959383.054058   13042 bpe_model_trainer.cc:421] Merged: freq=31 merges=29000 piece=▁persuading
+I0000 00:00:1797959383.054755   13042 bpe_model_trainer.cc:421] Merged: freq=30 merges=29100 piece=algar
+I0000 00:00:1797959383.055421   13042 bpe_model_trainer.cc:421] Merged: freq=30 merges=29200 piece=▁bembo
+I0000 00:00:1797959383.055762   13042 bpe_model_trainer.cc:421] Merged: freq=30 merges=29300 piece=▁kaycee
+I0000 00:00:1797959383.055995   13042 bpe_model_trainer.cc:421] Merged: freq=30 merges=29400 piece=▁sensors
+I0000 00:00:1797959383.056140   13042 bpe_model_trainer.cc:421] Merged: freq=30 merges=29500 piece=▁hydroxide
+I0000 00:00:1797959383.056453   13042 bpe_model_trainer.cc:421] Merged: freq=29 merges=29600 piece=agal
+I0000 00:00:1797959383.057240   13042 bpe_model_trainer.cc:421] Merged: freq=29 merges=29700 piece=▁hool
+I0000 00:00:1797959383.057955   13042 bpe_model_trainer.cc:421] Merged: freq=29 merges=29800 piece=▁vents
+I0000 00:00:1797959383.058282   13042 bpe_model_trainer.cc:421] Merged: freq=29 merges=29900 piece=▁elegans
+I0000 00:00:1797959383.058450   13042 bpe_model_trainer.cc:421] Merged: freq=29 merges=30000 piece=▁precinct
+I0000 00:00:1797959383.058580   13042 bpe_model_trainer.cc:421] Merged: freq=29 merges=30100 piece=▁lepidoptera
+I0000 00:00:1797959383.059309   13042 bpe_model_trainer.cc:421] Merged: freq=28 merges=30200 piece=▁taj
+I0000 00:00:1797959383.059989   13042 bpe_model_trainer.cc:421] Merged: freq=28 merges=30300 piece=▁assad
+I0000 00:00:1797959383.060316   13042 bpe_model_trainer.cc:421] Merged: freq=28 merges=30400 piece=▁swifts
+I0000 00:00:1797959383.060542   13042 bpe_model_trainer.cc:421] Merged: freq=28 merges=30500 piece=▁eloquent
+I0000 00:00:1797959383.060684   13042 bpe_model_trainer.cc:421] Merged: freq=28 merges=30600 piece=▁reappears
+I0000 00:00:1797959383.060961   13042 bpe_model_trainer.cc:421] Merged: freq=27 merges=30700 piece=enb
+I0000 00:00:1797959383.061769   13042 bpe_model_trainer.cc:421] Merged: freq=27 merges=30800 piece=▁brux
+I0000 00:00:1797959383.064138   13042 bpe_model_trainer.cc:421] Merged: freq=27 merges=30900 piece=▁maury
+I0000 00:00:1797959383.064475   13042 bpe_model_trainer.cc:421] Merged: freq=27 merges=31000 piece=▁taboos
+I0000 00:00:1797959383.064723   13042 bpe_model_trainer.cc:421] Merged: freq=27 merges=31100 piece=▁existent
+I0000 00:00:1797959383.064857   13042 bpe_model_trainer.cc:421] Merged: freq=27 merges=31200 piece=▁rttemberg
+I0000 00:00:1797959383.065011   13042 bpe_model_trainer.cc:421] Merged: freq=26 merges=31300 piece=rb
+I0000 00:00:1797959383.066514   13042 bpe_model_trainer.cc:421] Merged: freq=26 merges=31400 piece=reted
+I0000 00:00:1797959383.067081   13042 bpe_model_trainer.cc:421] Merged: freq=26 merges=31500 piece=▁diets
+I0000 00:00:1797959383.067428   13042 bpe_model_trainer.cc:421] Merged: freq=26 merges=31600 piece=▁graeme
+I0000 00:00:1797959383.067651   13042 bpe_model_trainer.cc:421] Merged: freq=26 merges=31700 piece=▁equated
+I0000 00:00:1797959383.067859   13042 bpe_model_trainer.cc:421] Merged: freq=26 merges=31800 piece=▁murasaki
+I0000 00:00:1797959383.067996   13042 bpe_model_trainer.cc:421] Merged: freq=26 merges=31900 piece=▁enormously
+I0000 00:00:1797959383.068087   13042 bpe_model_trainer.cc:438] Completed 31970 merge steps.
+I0000 00:00:1797959383.103041   13042 trainer_interface.cc:755] Saving model: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/bpe_32000.model
+I0000 00:00:1797959383.111999   13042 trainer_interface.cc:767] Saving vocabs: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/bpe_32000.vocab
+2026-12-22 17:09:43,134 INFO trained bpe_32000 in 3.0s
+I0000 00:00:1797959383.134868   13042 sentencepiece_trainer.cc:149] Starts training with : 
+trainer_spec {
+  input: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+  input_format: 
+  model_prefix: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/unigram_4000
+  model_type: UNIGRAM
+  vocab_size: 4000
+  character_coverage: 1
+  input_sentence_size: 0
+  shuffle_input_sentence: 1
+  seed_sentencepiece_size: 1000000
+  shrinking_factor: 0.75
+  max_sentence_length: 65536
+  num_threads: 4
+  num_sub_iterations: 2
+  max_sentencepiece_length: 16
+  split_by_unicode_script: 1
+  split_by_number: 1
+  split_by_whitespace: 1
+  split_digits: 0
+  pretokenization_delimiter: 
+  treat_whitespace_as_suffix: 0
+  allow_whitespace_only_pieces: 0
+  required_chars: 
+  byte_fallback: 0
+  auto_character_coverage: 0
+  vocabulary_output_piece_score: 1
+  seed_sentencepieces_file: 
+  hard_vocab_limit: 0
+  use_all_vocab: 0
+  unk_id: 0
+  bos_id: 1
+  eos_id: 2
+  pad_id: -1
+  unk_piece: <unk>
+  bos_piece: <s>
+  eos_piece: </s>
+  pad_piece: <pad>
+  unk_surface:  ⁇ 
+}
+normalizer_spec {
+  name: identity
+  add_dummy_prefix: 1
+  remove_extra_whitespaces: 1
+  escape_whitespaces: 1
+  normalization_rule_tsv: 
+}
+denormalizer_spec {}
+I0000 00:00:1797959383.134890   13042 trainer_interface.cc:389] SentenceIterator is not specified. Using MultiFileSentenceIterator.
+I0000 00:00:1797959383.134916   13042 trainer_interface.cc:232] Loading corpus: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+I0000 00:00:1797959383.184670   13042 trainer_interface.cc:446] Loaded all 138805 sentences
+I0000 00:00:1797959383.184691   13042 trainer_interface.cc:461] Adding meta_piece: <unk>
+I0000 00:00:1797959383.184698   13042 trainer_interface.cc:461] Adding meta_piece: <s>
+I0000 00:00:1797959383.184702   13042 trainer_interface.cc:461] Adding meta_piece: </s>
+I0000 00:00:1797959383.184718   13042 trainer_interface.cc:466] Normalizing sentences...
+I0000 00:00:1797959384.394001   13042 trainer_interface.cc:575] all chars count=58642341
+I0000 00:00:1797959384.394049   13042 trainer_interface.cc:601] Alphabet size=27
+I0000 00:00:1797959384.394055   13042 trainer_interface.cc:602] Final character coverage=1
+I0000 00:00:1797959384.894160   13042 trainer_interface.cc:655] Done! preprocessed 138805 sentences.
+I0000 00:00:1797959386.372801   13042 unigram_model_trainer.cc:319] Using explicit seed_sentencepiece_size=1000000
+I0000 00:00:1797959386.372852   13042 unigram_model_trainer.cc:327] Extracting seed sentencepieces (libsais_omp, 4 threads)
+I0000 00:00:1797959386.488276   13042 unigram_model_trainer.cc:373] [Chunk #1] Start processing 78781666 bytes (base_min_freq=2)...
+I0000 00:00:1797959403.661832   13042 unigram_model_trainer.cc:498] [Chunk #1] Finished: Traversed 40037336 LCP nodes -> total unique candidates in heap=342142
+I0000 00:00:1797959403.713927   13042 unigram_model_trainer.cc:503] Finished processing all 1 chunks. Filtering and sorting top candidates into seed pieces...
+I0000 00:00:1797959403.831079   13042 unigram_model_trainer.cc:514] Initialized 342169 seed pieces
+I0000 00:00:1797959404.050758   13042 trainer_interface.cc:661] Tokenizing input sentences with whitespace: 138805
+I0000 00:00:1797959404.733457   13042 trainer_interface.cc:692] Done! 172679
+I0000 00:00:1797959404.735546   13042 unigram_model_trainer.cc:854] Using 172679 sentences for EM training
+I0000 00:00:1797959406.058668   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=125330 obj=10.0553 num_tokens=10768663 bytes/tok=7.30294
+I0000 00:00:1797959407.033642   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=97066 obj=8.13657 num_tokens=10741625 bytes/tok=7.32132
+I0000 00:00:1797959408.841145   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=72792 obj=8.07789 num_tokens=10753902 bytes/tok=7.31296
+I0000 00:00:1797959409.579910   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=72736 obj=8.06331 num_tokens=10755235 bytes/tok=7.31205
+I0000 00:00:1797959411.084920   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=54551 obj=8.08982 num_tokens=10806432 bytes/tok=7.27741
+I0000 00:00:1797959411.770195   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=54550 obj=8.08152 num_tokens=10807006 bytes/tok=7.27703
+I0000 00:00:1797959413.118626   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=40911 obj=8.13346 num_tokens=10896445 bytes/tok=7.2173
+I0000 00:00:1797959413.736726   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=40911 obj=8.12096 num_tokens=10896434 bytes/tok=7.2173
+I0000 00:00:1797959414.951344   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=30683 obj=8.20138 num_tokens=11035752 bytes/tok=7.12619
+I0000 00:00:1797959415.564113   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=30683 obj=8.18325 num_tokens=11035637 bytes/tok=7.12626
+I0000 00:00:1797959416.628820   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=23012 obj=8.29384 num_tokens=11234037 bytes/tok=7.00041
+I0000 00:00:1797959417.208147   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=23012 obj=8.26969 num_tokens=11234057 bytes/tok=7.0004
+I0000 00:00:1797959418.297072   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=17259 obj=8.41767 num_tokens=11501609 bytes/tok=6.83755
+I0000 00:00:1797959418.820931   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=17259 obj=8.38569 num_tokens=11501805 bytes/tok=6.83744
+I0000 00:00:1797959419.704794   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=12944 obj=8.56965 num_tokens=11853151 bytes/tok=6.63476
+I0000 00:00:1797959420.268065   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=12944 obj=8.52977 num_tokens=11853489 bytes/tok=6.63458
+I0000 00:00:1797959421.223690   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=9708 obj=8.75505 num_tokens=12294138 bytes/tok=6.39678
+I0000 00:00:1797959421.722995   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=9708 obj=8.70718 num_tokens=12294710 bytes/tok=6.39648
+I0000 00:00:1797959422.508021   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=7281 obj=8.97347 num_tokens=12838475 bytes/tok=6.12556
+I0000 00:00:1797959423.006635   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=7281 obj=8.9157 num_tokens=12839590 bytes/tok=6.12503
+I0000 00:00:1797959423.786043   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=5460 obj=9.21851 num_tokens=13468512 bytes/tok=5.83902
+I0000 00:00:1797959424.220249   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=5460 obj=9.15478 num_tokens=13469340 bytes/tok=5.83866
+I0000 00:00:1797959424.612661   13042 unigram_model_trainer.cc:775] PruneUnreachableSentencePieces pruned 0 unreachable pieces out of 4400
+I0000 00:00:1797959424.626268   13042 trainer_interface.cc:755] Saving model: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/unigram_4000.model
+I0000 00:00:1797959424.629062   13042 trainer_interface.cc:767] Saving vocabs: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/unigram_4000.vocab
+2026-12-22 17:10:24,700 INFO trained unigram_4000 in 41.6s
+I0000 00:00:1797959424.701341   13042 sentencepiece_trainer.cc:149] Starts training with : 
+trainer_spec {
+  input: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+  input_format: 
+  model_prefix: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/unigram_8000
+  model_type: UNIGRAM
+  vocab_size: 8000
+  character_coverage: 1
+  input_sentence_size: 0
+  shuffle_input_sentence: 1
+  seed_sentencepiece_size: 1000000
+  shrinking_factor: 0.75
+  max_sentence_length: 65536
+  num_threads: 4
+  num_sub_iterations: 2
+  max_sentencepiece_length: 16
+  split_by_unicode_script: 1
+  split_by_number: 1
+  split_by_whitespace: 1
+  split_digits: 0
+  pretokenization_delimiter: 
+  treat_whitespace_as_suffix: 0
+  allow_whitespace_only_pieces: 0
+  required_chars: 
+  byte_fallback: 0
+  auto_character_coverage: 0
+  vocabulary_output_piece_score: 1
+  seed_sentencepieces_file: 
+  hard_vocab_limit: 0
+  use_all_vocab: 0
+  unk_id: 0
+  bos_id: 1
+  eos_id: 2
+  pad_id: -1
+  unk_piece: <unk>
+  bos_piece: <s>
+  eos_piece: </s>
+  pad_piece: <pad>
+  unk_surface:  ⁇ 
+}
+normalizer_spec {
+  name: identity
+  add_dummy_prefix: 1
+  remove_extra_whitespaces: 1
+  escape_whitespaces: 1
+  normalization_rule_tsv: 
+}
+denormalizer_spec {}
+I0000 00:00:1797959424.701358   13042 trainer_interface.cc:389] SentenceIterator is not specified. Using MultiFileSentenceIterator.
+I0000 00:00:1797959424.701392   13042 trainer_interface.cc:232] Loading corpus: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+I0000 00:00:1797959424.756298   13042 trainer_interface.cc:446] Loaded all 138805 sentences
+I0000 00:00:1797959424.756324   13042 trainer_interface.cc:461] Adding meta_piece: <unk>
+I0000 00:00:1797959424.756328   13042 trainer_interface.cc:461] Adding meta_piece: <s>
+I0000 00:00:1797959424.756330   13042 trainer_interface.cc:461] Adding meta_piece: </s>
+I0000 00:00:1797959424.756346   13042 trainer_interface.cc:466] Normalizing sentences...
+I0000 00:00:1797959425.804303   13042 trainer_interface.cc:575] all chars count=58642341
+I0000 00:00:1797959425.804388   13042 trainer_interface.cc:601] Alphabet size=27
+I0000 00:00:1797959425.804403   13042 trainer_interface.cc:602] Final character coverage=1
+I0000 00:00:1797959426.374726   13042 trainer_interface.cc:655] Done! preprocessed 138805 sentences.
+I0000 00:00:1797959427.923035   13042 unigram_model_trainer.cc:319] Using explicit seed_sentencepiece_size=1000000
+I0000 00:00:1797959427.923077   13042 unigram_model_trainer.cc:327] Extracting seed sentencepieces (libsais_omp, 4 threads)
+I0000 00:00:1797959428.023786   13042 unigram_model_trainer.cc:373] [Chunk #1] Start processing 78781666 bytes (base_min_freq=2)...
+I0000 00:00:1797959444.220915   13042 unigram_model_trainer.cc:498] [Chunk #1] Finished: Traversed 40037336 LCP nodes -> total unique candidates in heap=342142
+I0000 00:00:1797959444.267700   13042 unigram_model_trainer.cc:503] Finished processing all 1 chunks. Filtering and sorting top candidates into seed pieces...
+I0000 00:00:1797959444.378169   13042 unigram_model_trainer.cc:514] Initialized 342169 seed pieces
+I0000 00:00:1797959444.588520   13042 trainer_interface.cc:661] Tokenizing input sentences with whitespace: 138805
+I0000 00:00:1797959445.202109   13042 trainer_interface.cc:692] Done! 172679
+I0000 00:00:1797959445.204038   13042 unigram_model_trainer.cc:854] Using 172679 sentences for EM training
+I0000 00:00:1797959446.483013   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=125330 obj=10.0553 num_tokens=10768663 bytes/tok=7.30294
+I0000 00:00:1797959447.463147   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=97066 obj=8.13657 num_tokens=10741625 bytes/tok=7.32132
+I0000 00:00:1797959449.057533   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=72792 obj=8.07789 num_tokens=10753902 bytes/tok=7.31296
+I0000 00:00:1797959449.808126   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=72736 obj=8.06331 num_tokens=10755235 bytes/tok=7.31205
+I0000 00:00:1797959451.367875   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=54551 obj=8.08982 num_tokens=10806432 bytes/tok=7.27741
+I0000 00:00:1797959452.056553   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=54550 obj=8.08152 num_tokens=10807006 bytes/tok=7.27703
+I0000 00:00:1797959453.348556   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=40911 obj=8.13346 num_tokens=10896445 bytes/tok=7.2173
+I0000 00:00:1797959453.968394   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=40911 obj=8.12096 num_tokens=10896434 bytes/tok=7.2173
+I0000 00:00:1797959455.133387   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=30683 obj=8.20138 num_tokens=11035752 bytes/tok=7.12619
+I0000 00:00:1797959455.731674   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=30683 obj=8.18325 num_tokens=11035637 bytes/tok=7.12626
+I0000 00:00:1797959456.819302   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=23012 obj=8.29384 num_tokens=11234037 bytes/tok=7.00041
+I0000 00:00:1797959457.414840   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=23012 obj=8.26969 num_tokens=11234057 bytes/tok=7.0004
+I0000 00:00:1797959458.529742   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=17259 obj=8.41767 num_tokens=11501609 bytes/tok=6.83755
+I0000 00:00:1797959459.108703   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=17259 obj=8.38569 num_tokens=11501805 bytes/tok=6.83744
+I0000 00:00:1797959460.011864   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=12944 obj=8.56965 num_tokens=11853151 bytes/tok=6.63476
+I0000 00:00:1797959460.533895   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=12944 obj=8.52977 num_tokens=11853489 bytes/tok=6.63458
+I0000 00:00:1797959461.416394   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=9708 obj=8.75505 num_tokens=12294138 bytes/tok=6.39678
+I0000 00:00:1797959461.952303   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=9708 obj=8.70718 num_tokens=12294710 bytes/tok=6.39648
+I0000 00:00:1797959462.348147   13042 unigram_model_trainer.cc:775] PruneUnreachableSentencePieces pruned 0 unreachable pieces out of 8800
+I0000 00:00:1797959462.362907   13042 trainer_interface.cc:755] Saving model: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/unigram_8000.model
+I0000 00:00:1797959462.366421   13042 trainer_interface.cc:767] Saving vocabs: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/unigram_8000.vocab
+2026-12-22 17:11:02,414 INFO trained unigram_8000 in 37.7s
+I0000 00:00:1797959462.414714   13042 sentencepiece_trainer.cc:149] Starts training with : 
+trainer_spec {
+  input: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+  input_format: 
+  model_prefix: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/unigram_16000
+  model_type: UNIGRAM
+  vocab_size: 16000
+  character_coverage: 1
+  input_sentence_size: 0
+  shuffle_input_sentence: 1
+  seed_sentencepiece_size: 1000000
+  shrinking_factor: 0.75
+  max_sentence_length: 65536
+  num_threads: 4
+  num_sub_iterations: 2
+  max_sentencepiece_length: 16
+  split_by_unicode_script: 1
+  split_by_number: 1
+  split_by_whitespace: 1
+  split_digits: 0
+  pretokenization_delimiter: 
+  treat_whitespace_as_suffix: 0
+  allow_whitespace_only_pieces: 0
+  required_chars: 
+  byte_fallback: 0
+  auto_character_coverage: 0
+  vocabulary_output_piece_score: 1
+  seed_sentencepieces_file: 
+  hard_vocab_limit: 0
+  use_all_vocab: 0
+  unk_id: 0
+  bos_id: 1
+  eos_id: 2
+  pad_id: -1
+  unk_piece: <unk>
+  bos_piece: <s>
+  eos_piece: </s>
+  pad_piece: <pad>
+  unk_surface:  ⁇ 
+}
+normalizer_spec {
+  name: identity
+  add_dummy_prefix: 1
+  remove_extra_whitespaces: 1
+  escape_whitespaces: 1
+  normalization_rule_tsv: 
+}
+denormalizer_spec {}
+I0000 00:00:1797959462.414733   13042 trainer_interface.cc:389] SentenceIterator is not specified. Using MultiFileSentenceIterator.
+I0000 00:00:1797959462.414763   13042 trainer_interface.cc:232] Loading corpus: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+I0000 00:00:1797959462.467586   13042 trainer_interface.cc:446] Loaded all 138805 sentences
+I0000 00:00:1797959462.467613   13042 trainer_interface.cc:461] Adding meta_piece: <unk>
+I0000 00:00:1797959462.467617   13042 trainer_interface.cc:461] Adding meta_piece: <s>
+I0000 00:00:1797959462.467620   13042 trainer_interface.cc:461] Adding meta_piece: </s>
+I0000 00:00:1797959462.467638   13042 trainer_interface.cc:466] Normalizing sentences...
+I0000 00:00:1797959463.712643   13042 trainer_interface.cc:575] all chars count=58642341
+I0000 00:00:1797959463.712773   13042 trainer_interface.cc:601] Alphabet size=27
+I0000 00:00:1797959463.712795   13042 trainer_interface.cc:602] Final character coverage=1
+I0000 00:00:1797959464.202742   13042 trainer_interface.cc:655] Done! preprocessed 138805 sentences.
+I0000 00:00:1797959465.762456   13042 unigram_model_trainer.cc:319] Using explicit seed_sentencepiece_size=1000000
+I0000 00:00:1797959465.762493   13042 unigram_model_trainer.cc:327] Extracting seed sentencepieces (libsais_omp, 4 threads)
+I0000 00:00:1797959465.862798   13042 unigram_model_trainer.cc:373] [Chunk #1] Start processing 78781666 bytes (base_min_freq=2)...
+I0000 00:00:1797959482.794511   13042 unigram_model_trainer.cc:498] [Chunk #1] Finished: Traversed 40037336 LCP nodes -> total unique candidates in heap=342142
+I0000 00:00:1797959482.846378   13042 unigram_model_trainer.cc:503] Finished processing all 1 chunks. Filtering and sorting top candidates into seed pieces...
+I0000 00:00:1797959482.965581   13042 unigram_model_trainer.cc:514] Initialized 342169 seed pieces
+I0000 00:00:1797959483.178971   13042 trainer_interface.cc:661] Tokenizing input sentences with whitespace: 138805
+I0000 00:00:1797959484.008760   13042 trainer_interface.cc:692] Done! 172679
+I0000 00:00:1797959484.010634   13042 unigram_model_trainer.cc:854] Using 172679 sentences for EM training
+I0000 00:00:1797959485.307574   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=125330 obj=10.0553 num_tokens=10768663 bytes/tok=7.30294
+I0000 00:00:1797959486.248009   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=97066 obj=8.13657 num_tokens=10741625 bytes/tok=7.32132
+I0000 00:00:1797959487.846462   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=72792 obj=8.07789 num_tokens=10753902 bytes/tok=7.31296
+I0000 00:00:1797959488.558773   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=72736 obj=8.06331 num_tokens=10755235 bytes/tok=7.31205
+I0000 00:00:1797959489.995209   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=54551 obj=8.08982 num_tokens=10806432 bytes/tok=7.27741
+I0000 00:00:1797959490.666350   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=54550 obj=8.08152 num_tokens=10807006 bytes/tok=7.27703
+I0000 00:00:1797959491.929875   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=40911 obj=8.13346 num_tokens=10896445 bytes/tok=7.2173
+I0000 00:00:1797959492.562602   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=40911 obj=8.12096 num_tokens=10896434 bytes/tok=7.2173
+I0000 00:00:1797959493.787004   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=30683 obj=8.20138 num_tokens=11035752 bytes/tok=7.12619
+I0000 00:00:1797959494.390829   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=30683 obj=8.18325 num_tokens=11035637 bytes/tok=7.12626
+I0000 00:00:1797959495.534529   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=23012 obj=8.29384 num_tokens=11234037 bytes/tok=7.00041
+I0000 00:00:1797959496.114757   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=23012 obj=8.26969 num_tokens=11234057 bytes/tok=7.0004
+I0000 00:00:1797959496.671620   13042 unigram_model_trainer.cc:775] PruneUnreachableSentencePieces pruned 0 unreachable pieces out of 17600
+I0000 00:00:1797959496.696466   13042 trainer_interface.cc:755] Saving model: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/unigram_16000.model
+I0000 00:00:1797959496.702402   13042 trainer_interface.cc:767] Saving vocabs: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/unigram_16000.vocab
+2026-12-22 17:11:36,752 INFO trained unigram_16000 in 34.3s
+I0000 00:00:1797959496.753261   13042 sentencepiece_trainer.cc:149] Starts training with : 
+trainer_spec {
+  input: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+  input_format: 
+  model_prefix: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/unigram_32000
+  model_type: UNIGRAM
+  vocab_size: 32000
+  character_coverage: 1
+  input_sentence_size: 0
+  shuffle_input_sentence: 1
+  seed_sentencepiece_size: 1000000
+  shrinking_factor: 0.75
+  max_sentence_length: 65536
+  num_threads: 4
+  num_sub_iterations: 2
+  max_sentencepiece_length: 16
+  split_by_unicode_script: 1
+  split_by_number: 1
+  split_by_whitespace: 1
+  split_digits: 0
+  pretokenization_delimiter: 
+  treat_whitespace_as_suffix: 0
+  allow_whitespace_only_pieces: 0
+  required_chars: 
+  byte_fallback: 0
+  auto_character_coverage: 0
+  vocabulary_output_piece_score: 1
+  seed_sentencepieces_file: 
+  hard_vocab_limit: 0
+  use_all_vocab: 0
+  unk_id: 0
+  bos_id: 1
+  eos_id: 2
+  pad_id: -1
+  unk_piece: <unk>
+  bos_piece: <s>
+  eos_piece: </s>
+  pad_piece: <pad>
+  unk_surface:  ⁇ 
+}
+normalizer_spec {
+  name: identity
+  add_dummy_prefix: 1
+  remove_extra_whitespaces: 1
+  escape_whitespaces: 1
+  normalization_rule_tsv: 
+}
+denormalizer_spec {}
+I0000 00:00:1797959496.753287   13042 trainer_interface.cc:389] SentenceIterator is not specified. Using MultiFileSentenceIterator.
+I0000 00:00:1797959496.753315   13042 trainer_interface.cc:232] Loading corpus: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+I0000 00:00:1797959496.803781   13042 trainer_interface.cc:446] Loaded all 138805 sentences
+I0000 00:00:1797959496.803809   13042 trainer_interface.cc:461] Adding meta_piece: <unk>
+I0000 00:00:1797959496.803813   13042 trainer_interface.cc:461] Adding meta_piece: <s>
+I0000 00:00:1797959496.803816   13042 trainer_interface.cc:461] Adding meta_piece: </s>
+I0000 00:00:1797959496.803831   13042 trainer_interface.cc:466] Normalizing sentences...
+I0000 00:00:1797959497.921039   13042 trainer_interface.cc:575] all chars count=58642341
+I0000 00:00:1797959497.921087   13042 trainer_interface.cc:601] Alphabet size=27
+I0000 00:00:1797959497.921092   13042 trainer_interface.cc:602] Final character coverage=1
+I0000 00:00:1797959498.568705   13042 trainer_interface.cc:655] Done! preprocessed 138805 sentences.
+I0000 00:00:1797959500.133942   13042 unigram_model_trainer.cc:319] Using explicit seed_sentencepiece_size=1000000
+I0000 00:00:1797959500.134011   13042 unigram_model_trainer.cc:327] Extracting seed sentencepieces (libsais_omp, 4 threads)
+I0000 00:00:1797959500.282745   13042 unigram_model_trainer.cc:373] [Chunk #1] Start processing 78781666 bytes (base_min_freq=2)...
+I0000 00:00:1797959516.688978   13042 unigram_model_trainer.cc:498] [Chunk #1] Finished: Traversed 40037336 LCP nodes -> total unique candidates in heap=342142
+I0000 00:00:1797959516.731904   13042 unigram_model_trainer.cc:503] Finished processing all 1 chunks. Filtering and sorting top candidates into seed pieces...
+I0000 00:00:1797959516.839985   13042 unigram_model_trainer.cc:514] Initialized 342169 seed pieces
+I0000 00:00:1797959517.042760   13042 trainer_interface.cc:661] Tokenizing input sentences with whitespace: 138805
+I0000 00:00:1797959517.656943   13042 trainer_interface.cc:692] Done! 172679
+I0000 00:00:1797959517.658785   13042 unigram_model_trainer.cc:854] Using 172679 sentences for EM training
+I0000 00:00:1797959518.962650   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=125330 obj=10.0553 num_tokens=10768663 bytes/tok=7.30294
+I0000 00:00:1797959519.938539   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=97066 obj=8.13657 num_tokens=10741625 bytes/tok=7.32132
+I0000 00:00:1797959521.515048   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=72792 obj=8.07789 num_tokens=10753902 bytes/tok=7.31296
+I0000 00:00:1797959522.252155   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=72736 obj=8.06331 num_tokens=10755235 bytes/tok=7.31205
+I0000 00:00:1797959523.696130   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=54551 obj=8.08982 num_tokens=10806432 bytes/tok=7.27741
+I0000 00:00:1797959524.342723   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=54550 obj=8.08152 num_tokens=10807006 bytes/tok=7.27703
+I0000 00:00:1797959525.624987   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=40911 obj=8.13346 num_tokens=10896445 bytes/tok=7.2173
+I0000 00:00:1797959526.227149   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=40911 obj=8.12096 num_tokens=10896434 bytes/tok=7.2173
+I0000 00:00:1797959526.922158   13042 unigram_model_trainer.cc:775] PruneUnreachableSentencePieces pruned 0 unreachable pieces out of 35200
+I0000 00:00:1797959526.971967   13042 trainer_interface.cc:755] Saving model: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/unigram_32000.model
+I0000 00:00:1797959526.982361   13042 trainer_interface.cc:767] Saving vocabs: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/unigram_32000.vocab
+2026-12-22 17:12:07,039 INFO trained unigram_32000 in 30.3s
+2026-12-22 17:12:08,812 INFO KN tune order=3 D=0.50 dev ppl=11.725
+2026-12-22 17:12:09,824 INFO KN tune order=3 D=0.75 dev ppl=11.721
+2026-12-22 17:12:10,828 INFO KN tune order=3 D=0.90 dev ppl=11.720
+2026-12-22 17:12:12,267 INFO KN tune order=4 D=0.50 dev ppl=10.228
+2026-12-22 17:12:13,695 INFO KN tune order=4 D=0.75 dev ppl=10.164
+2026-12-22 17:12:15,113 INFO KN tune order=4 D=0.90 dev ppl=10.160
+2026-12-22 17:12:17,197 INFO KN tune order=5 D=0.50 dev ppl=9.531
+2026-12-22 17:12:19,327 INFO KN tune order=5 D=0.75 dev ppl=9.233
+2026-12-22 17:12:21,417 INFO KN tune order=5 D=0.90 dev ppl=9.196
+2026-12-22 17:12:24,387 INFO KN tune order=6 D=0.50 dev ppl=9.504
+2026-12-22 17:12:27,372 INFO KN tune order=6 D=0.75 dev ppl=8.847
+2026-12-22 17:12:30,269 INFO KN tune order=6 D=0.90 dev ppl=8.740
+2026-12-22 17:12:54,514 INFO baseline a: alpha=10 rho_overall=0.3539 rho_T=0.3479
+2026-12-22 17:20:19,469 INFO worker cell bpe_32000 finished
+2026-12-22 17:20:37,473 INFO worker cell bpe_8000 finished
+2026-12-22 17:20:51,661 INFO worker cell bpe_4000 finished
+2026-12-22 17:21:07,770 INFO worker cell bpe_16000 finished
+2026-12-22 17:27:33,062 INFO worker cell unigram_4000 finished
+2026-12-22 17:27:48,065 INFO worker cell unigram_16000 finished
+2026-12-22 17:27:50,065 INFO worker cell unigram_32000 finished
+2026-12-22 17:28:04,067 INFO worker cell unigram_8000 finished
+2026-12-22 17:28:04,069 INFO cell stage done in 910s
+2026-12-22 17:28:04,360 INFO bpe_4000: R2=0.9975 G=0.0182 C=0.0195
+2026-12-22 17:28:04,589 INFO bpe_8000: R2=0.9971 G=0.0304 C=0.0311
+2026-12-22 17:28:04,817 INFO bpe_16000: R2=0.9932 G=0.0599 C=0.0589
+2026-12-22 17:28:05,043 INFO bpe_32000: R2=0.9910 G=0.1237 C=0.1211
+2026-12-22 17:28:05,269 INFO unigram_4000: R2=0.9973 G=0.0147 C=0.0175
+2026-12-22 17:28:05,495 INFO unigram_8000: R2=0.9939 G=0.0341 C=0.0362
+2026-12-22 17:28:05,721 INFO unigram_16000: R2=0.9937 G=0.0748 C=0.0744
+2026-12-22 17:28:05,952 INFO unigram_32000: R2=0.9945 G=0.1360 C=0.1322
+2026-12-22 17:38:00,097 INFO worker boot bpe_8000 finished
+2026-12-22 17:44:13,199 INFO worker boot bpe_4000 finished
+2026-12-22 17:45:53,265 INFO worker boot bpe_32000 finished
+2026-12-22 17:50:48,307 INFO worker boot unigram_4000 finished
+2026-12-22 17:54:39,388 INFO worker boot unigram_8000 finished
+2026-12-22 17:55:44,397 INFO worker boot bpe_16000 finished
+2026-12-22 17:58:09,415 INFO worker boot unigram_32000 finished
+2026-12-22 17:59:12,423 INFO worker boot unigram_16000 finished
+2026-12-22 17:59:12,426 INFO bootstrap done in 1866s
+2026-12-22 17:59:14,372 INFO primary rho=-0.7143 p1=0.9771 p2=0.0576 ci=[-0.7142857142857143, -0.7142857142857143]
+2026-12-22 17:59:14,372 INFO total runtime 3018s; wrote /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/method_out.json

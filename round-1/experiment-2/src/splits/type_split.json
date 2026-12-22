@@ -1,0 +1,11 @@
+{
+ "seed": 0,
+ "min_count_halfB": 2,
+ "band_rule": "rank <= 1000 is R, else T",
+ "n_types": 198716,
+ "n_train": 99357,
+ "n_test": 99359,
+ "n_test_band_R": 500,
+ "n_test_band_T": 98859,
+ "n_train_dev": 9935
+}
