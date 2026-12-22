@@ -1,0 +1,63 @@
+{
+ "metadata": {
+  "note": "preview: metadata omitted, see full_method_out.json"
+ },
+ "datasets": [
+  {
+   "dataset": "WikiText-103 raw word types, held-out half of split 0",
+   "examples": [
+    {
+     "input": "Predict the log count of the English word type 'racialist' in WikiText-103 raw, from its letters and its piece segmentation.",
+     "output": "count=32; rank=60116; ln_count=3.4657",
+     "metadata_rank": 60116,
+     "metadata_count": 32,
+     "metadata_band": "rare",
+     "predict_length_only": "2.7921",
+     "predict_char": "3.7035",
+     "predict_char_boundary_bpe_8000": "3.5375",
+     "predict_char_random1_bpe_8000": "3.6043",
+     "predict_char_boundary_bpe_16000": "3.4086",
+     "predict_char_random1_bpe_16000": "3.2775",
+     "predict_char_boundary_unigram_8000": "3.3825",
+     "predict_char_random1_unigram_8000": "3.3640",
+     "predict_char_boundary_unigram_16000": "3.1017",
+     "predict_char_random1_unigram_16000": "3.1674"
+    },
+    {
+     "input": "Predict the log count of the English word type 'voynich' in WikiText-103 raw, from its letters and its piece segmentation.",
+     "output": "count=3; rank=217123; ln_count=1.0986",
+     "metadata_rank": 217123,
+     "metadata_count": 3,
+     "metadata_band": "rare",
+     "predict_length_only": "2.8076",
+     "predict_char": "2.0417",
+     "predict_char_boundary_bpe_8000": "2.1182",
+     "predict_char_random1_bpe_8000": "2.1074",
+     "predict_char_boundary_bpe_16000": "2.0442",
+     "predict_char_random1_bpe_16000": "2.0885",
+     "predict_char_boundary_unigram_8000": "2.0358",
+     "predict_char_random1_unigram_8000": "2.0430",
+     "predict_char_boundary_unigram_16000": "2.0611",
+     "predict_char_random1_unigram_16000": "2.1108"
+    },
+    {
+     "input": "Predict the log count of the English word type 'wellmade' in WikiText-103 raw, from its letters and its piece segmentation.",
+     "output": "count=6; rank=146411; ln_count=1.7918",
+     "metadata_rank": 146411,
+     "metadata_count": 6,
+     "metadata_band": "rare",
+     "predict_length_only": "2.7720",
+     "predict_char": "2.3438",
+     "predict_char_boundary_bpe_8000": "2.4332",
+     "predict_char_random1_bpe_8000": "2.4424",
+     "predict_char_boundary_bpe_16000": "2.6271",
+     "predict_char_random1_bpe_16000": "2.6866",
+     "predict_char_boundary_unigram_8000": "2.3983",
+     "predict_char_random1_unigram_8000": "2.3793",
+     "predict_char_boundary_unigram_16000": "2.6297",
+     "predict_char_random1_unigram_16000": "2.6492"
+    }
+   ]
+  }
+ ]
+}
