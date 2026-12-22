@@ -1,0 +1,816 @@
+{
+  "title": "Does tokenizer choice change word-frequency prediction?",
+  "smoke": false,
+  "seed": 0,
+  "split": {
+    "seed": 0,
+    "band_cut_rank": 1000,
+    "n_types": 218770,
+    "counts": {
+      "A": {
+        "train": 500,
+        "test": 500
+      },
+      "B": {
+        "train": 108885,
+        "test": 108885
+      }
+    },
+    "method": "within each band, RandomState(seed).permutation; first half TRAIN, rest TEST"
+  },
+  "n_types": 218770,
+  "tokenizer_design": "cross-fitted: TEST words segmented by a tokenizer trained with TEST-type occurrences removed (rmTEST); TRAIN words by one trained with TRAIN-type occurrences removed (rmTRAIN). Deviation from the plan's single corpus, which left TRAIN occurrences in and produced a train/test segmentation shift.",
+  "tokenizer_corpus": {
+    "rmTEST": {
+      "bytes": 52428800,
+      "approx_tokens": 10740929,
+      "tokens_removed_in_scanned_text": 7812564,
+      "input_lines_scanned": 331797,
+      "cap_bytes": 52428800,
+      "removed_type_hits_after_filter": 0
+    },
+    "rmTRAIN": {
+      "bytes": 52428800,
+      "approx_tokens": 10763607,
+      "tokens_removed_in_scanned_text": 7154596,
+      "input_lines_scanned": 320428,
+      "cap_bytes": 52428800,
+      "removed_type_hits_after_filter": 0
+    }
+  },
+  "tokenizers": {
+    "bpe_8000": {
+      "actual_vocab_by_corpus": {
+        "rmTEST": 8000,
+        "rmTRAIN": 8000
+      },
+      "mean_tokens_per_word_all": 3.46974905151529,
+      "mean_tokens_per_word_test": 3.4735475613658178,
+      "mean_tokens_per_word_train": 3.4659505416647622
+    },
+    "unigram_8000": {
+      "actual_vocab_by_corpus": {
+        "rmTEST": 8000,
+        "rmTRAIN": 8000
+      },
+      "mean_tokens_per_word_all": 3.5287973670978654,
+      "mean_tokens_per_word_test": 3.543858847191114,
+      "mean_tokens_per_word_train": 3.513735887004617
+    },
+    "bpe_16000": {
+      "actual_vocab_by_corpus": {
+        "rmTEST": 16000,
+        "rmTRAIN": 16000
+      },
+      "mean_tokens_per_word_all": 3.113877588334781,
+      "mean_tokens_per_word_test": 3.1163779311605797,
+      "mean_tokens_per_word_train": 3.111377245508982
+    },
+    "unigram_16000": {
+      "actual_vocab_by_corpus": {
+        "rmTEST": 16000,
+        "rmTRAIN": 16000
+      },
+      "mean_tokens_per_word_all": 3.1293458883759198,
+      "mean_tokens_per_word_test": 3.1374045801526718,
+      "mean_tokens_per_word_train": 3.121287196599168
+    }
+  },
+  "char_kn": {
+    "order": 5,
+    "discount": 0.75,
+    "train_feature": "5-fold out-of-fold; TEST scored by model on all TRAIN",
+    "unit_checks": {
+      "common_words_beating_nonword": 15,
+      "n_common": 20,
+      "max_abs_sum_minus_1": 0.0,
+      "discount": 0.75
+    }
+  },
+  "results_by_vocab": {
+    "8000": {
+      "n_test_band_A": 500,
+      "n_test_band_B": 108885,
+      "ridge_alpha_example": 31.622776601683793,
+      "conditions": {
+        "C0": {
+          "label": "boundary-free character model (char + length)",
+          "rho_overall": 0.31262537734014656,
+          "rho_bandA": -0.059309332354449726,
+          "rho_bandB": 0.3081095674922602,
+          "rho_bandB_boot": {
+            "ci95": [
+              0.3030333042998457,
+              0.3136687962952601
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.3081936726376017
+          },
+          "rho_overall_boot": {
+            "ci95": [
+              0.3074837053692061,
+              0.3181487287209537
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.3126977225005302
+          },
+          "rho_bandB_sd_across_seeds": null,
+          "rho_bandB_per_seed": null
+        },
+        "C1": {
+          "label": "BPE boundaries",
+          "rho_overall": 0.33962323026056856,
+          "rho_bandA": 0.02603170725063406,
+          "rho_bandB": 0.33341708978139856,
+          "rho_bandB_boot": {
+            "ci95": [
+              0.32835263231134487,
+              0.33884857239375493
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.3334904806711638
+          },
+          "rho_overall_boot": {
+            "ci95": [
+              0.3345529921379921,
+              0.344964983889076
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.33969188556795116
+          },
+          "rho_bandB_sd_across_seeds": null,
+          "rho_bandB_per_seed": null
+        },
+        "C2": {
+          "label": "unigram boundaries",
+          "rho_overall": 0.3261934830199173,
+          "rho_bandA": -0.040131045339907086,
+          "rho_bandB": 0.3203756833694675,
+          "rho_bandB_boot": {
+            "ci95": [
+              0.31507456798502365,
+              0.325882231262106
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.3204330665702187
+          },
+          "rho_overall_boot": {
+            "ci95": [
+              0.32096550247940464,
+              0.3316598943507657
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.32624508451097506
+          },
+          "rho_bandB_sd_across_seeds": null,
+          "rho_bandB_per_seed": null
+        },
+        "C3": {
+          "label": "random matched to unigram (mean over 5 seeds)",
+          "rho_overall": 0.323404351633119,
+          "rho_bandA": -0.045351038046277076,
+          "rho_bandB": 0.317752292756052,
+          "rho_bandB_boot": {
+            "ci95": [
+              0.3125932624168127,
+              0.3230866031271833
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.31783972483863054
+          },
+          "rho_overall_boot": {
+            "ci95": [
+              0.31837404145577064,
+              0.32878620209707005
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.32348502471636625
+          },
+          "rho_bandB_sd_across_seeds": 0.0003882543061537502,
+          "rho_bandB_per_seed": [
+            0.3173723764067839,
+            0.31812545409969806,
+            0.3180159896403344,
+            0.3172945543017208,
+            0.3179530893317226
+          ]
+        },
+        "C4": {
+          "label": "random matched to BPE (mean over 5 seeds)",
+          "rho_overall": 0.3380597447082676,
+          "rho_bandA": 0.0009651495764162617,
+          "rho_bandB": 0.3319569298522675,
+          "rho_bandB_boot": {
+            "ci95": [
+              0.32687010751517387,
+              0.3373532952018877
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.332036306013577
+          },
+          "rho_overall_boot": {
+            "ci95": [
+              0.3330417886154063,
+              0.343385159630261
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.33813271522162053
+          },
+          "rho_bandB_sd_across_seeds": 0.00013054532327747394,
+          "rho_bandB_per_seed": [
+            0.33185274052888597,
+            0.3319888361259406,
+            0.3317903384102907,
+            0.33207878374695415,
+            0.3320739504492659
+          ]
+        },
+        "C5": {
+          "label": "tokens-per-word (unigram count) + length, no char model",
+          "rho_overall": 0.19830299324371112,
+          "rho_bandA": -0.009550517264896462,
+          "rho_bandB": 0.19209877231741715,
+          "rho_bandB_boot": {
+            "ci95": [
+              0.1862279468173447,
+              0.1977711389483701
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.1920812068626855
+          },
+          "rho_overall_boot": {
+            "ci95": [
+              0.19239678297607837,
+              0.20393622124978011
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.19829395675887304
+          },
+          "rho_bandB_sd_across_seeds": null,
+          "rho_bandB_per_seed": null
+        },
+        "C5B": {
+          "label": "tokens-per-word (BPE count) + length, no char model",
+          "rho_overall": 0.2561088733953135,
+          "rho_bandA": 0.04129461639649892,
+          "rho_bandB": 0.24934608128115773,
+          "rho_bandB_boot": {
+            "ci95": [
+              0.2436643553921399,
+              0.2549904294029894
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.24940573100560975
+          },
+          "rho_overall_boot": {
+            "ci95": [
+              0.2504993883927493,
+              0.26167906987152345
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.2561689312870967
+          },
+          "rho_bandB_sd_across_seeds": null,
+          "rho_bandB_per_seed": null
+        },
+        "N0": {
+          "label": "pure-noise boundary features + char + length (sanity)",
+          "rho_overall": -0.0025785573940159496,
+          "rho_bandA": -0.06693997179268427,
+          "rho_bandB": -0.0026802557450823555,
+          "rho_bandB_boot": {
+            "ci95": [
+              -0.008444366022692643,
+              0.0033207960847636744
+            ],
+            "frac_le_0": 0.808,
+            "boot_mean": -0.002656141079408454
+          },
+          "rho_overall_boot": {
+            "ci95": [
+              -0.008408633615504424,
+              0.0034781230527564004
+            ],
+            "frac_le_0": 0.7995,
+            "boot_mean": -0.002535696038823469
+          },
+          "rho_bandB_sd_across_seeds": null,
+          "rho_bandB_per_seed": null
+        }
+      },
+      "contrasts": {
+        "primary_C2_minus_C1": {
+          "a": "C2",
+          "b": "C1",
+          "band_B": {
+            "observed": -0.013041406411931078,
+            "ci95": [
+              -0.01571762163276503,
+              -0.010377036035428196
+            ],
+            "frac_le_0": 1.0,
+            "boot_mean": -0.013057414100945231
+          },
+          "overall": {
+            "observed": -0.013429747240651269,
+            "ci95": [
+              -0.01606566640691122,
+              -0.010765974422579221
+            ],
+            "frac_le_0": 1.0,
+            "boot_mean": -0.013446801056976068
+          },
+          "band_A": {
+            "observed": -0.06616275259054115
+          }
+        },
+        "C2_minus_C3_random_matched_unigram": {
+          "a": "C2",
+          "b": "C3",
+          "band_B": {
+            "observed": 0.0026233906134154883,
+            "ci95": [
+              0.0013158401380606393,
+              0.0038172232086612196
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.0025933417315880673
+          },
+          "overall": {
+            "observed": 0.002789131386798316,
+            "ci95": [
+              0.001508831100261701,
+              0.003951530774736707
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.0027600597946088375
+          },
+          "band_A": {
+            "observed": 0.00521999270636999
+          }
+        },
+        "C1_minus_C4_random_matched_bpe": {
+          "a": "C1",
+          "b": "C4",
+          "band_B": {
+            "observed": 0.0014601599291310663,
+            "ci95": [
+              0.0005815656315086862,
+              0.002287290154503184
+            ],
+            "frac_le_0": 0.0005,
+            "boot_mean": 0.0014541746575868863
+          },
+          "overall": {
+            "observed": 0.0015634855523009583,
+            "ci95": [
+              0.000694492939726421,
+              0.002381183555489661
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.0015591703463307158
+          },
+          "band_A": {
+            "observed": 0.0250665576742178
+          }
+        },
+        "C1_minus_C0_boundary_free": {
+          "a": "C1",
+          "b": "C0",
+          "band_B": {
+            "observed": 0.02530752228913835,
+            "ci95": [
+              0.02230156652396541,
+              0.02840327162776027
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.02529680803356212
+          },
+          "overall": {
+            "observed": 0.026997852920422005,
+            "ci95": [
+              0.024006904381080666,
+              0.030060336081732773
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.02699416306742099
+          },
+          "band_A": {
+            "observed": 0.08534103960508378
+          }
+        },
+        "C2_minus_C5_length_and_tokens": {
+          "a": "C2",
+          "b": "C5",
+          "band_B": {
+            "observed": 0.12827691105205033,
+            "ci95": [
+              0.12374179919453134,
+              0.13307386106261138
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.12835185970753313
+          },
+          "overall": {
+            "observed": 0.12789048977620618,
+            "ci95": [
+              0.12327679698332833,
+              0.13271879124920963
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.12795112775210205
+          },
+          "band_A": {
+            "observed": -0.030580528075010625
+          }
+        }
+      },
+      "n_boot": 2000
+    },
+    "16000": {
+      "n_test_band_A": 500,
+      "n_test_band_B": 108885,
+      "ridge_alpha_example": 31.622776601683793,
+      "conditions": {
+        "C0": {
+          "label": "boundary-free character model (char + length)",
+          "rho_overall": 0.31262537734014656,
+          "rho_bandA": -0.059309332354449726,
+          "rho_bandB": 0.3081095674922602,
+          "rho_bandB_boot": {
+            "ci95": [
+              0.3030333042998457,
+              0.3136687962952601
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.3081936726376017
+          },
+          "rho_overall_boot": {
+            "ci95": [
+              0.3074837053692061,
+              0.3181487287209537
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.3126977225005302
+          },
+          "rho_bandB_sd_across_seeds": null,
+          "rho_bandB_per_seed": null
+        },
+        "C1": {
+          "label": "BPE boundaries",
+          "rho_overall": 0.33928150003026547,
+          "rho_bandA": 0.013184934321929501,
+          "rho_bandB": 0.33311772514626986,
+          "rho_bandB_boot": {
+            "ci95": [
+              0.32795960402851504,
+              0.3383709367342027
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.3331750330603055
+          },
+          "rho_overall_boot": {
+            "ci95": [
+              0.33425624610712473,
+              0.34463516576862263
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.33933075083507586
+          },
+          "rho_bandB_sd_across_seeds": null,
+          "rho_bandB_per_seed": null
+        },
+        "C2": {
+          "label": "unigram boundaries",
+          "rho_overall": 0.3285914159373682,
+          "rho_bandA": -0.03383860341504631,
+          "rho_bandB": 0.32264943183752925,
+          "rho_bandB_boot": {
+            "ci95": [
+              0.3173688343591435,
+              0.3280445136792778
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.3227063462550509
+          },
+          "rho_overall_boot": {
+            "ci95": [
+              0.32346940361265547,
+              0.3339489891849807
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.3286400713647263
+          },
+          "rho_bandB_sd_across_seeds": null,
+          "rho_bandB_per_seed": null
+        },
+        "C3": {
+          "label": "random matched to unigram (mean over 5 seeds)",
+          "rho_overall": 0.3248100458128852,
+          "rho_bandA": -0.029382812257186714,
+          "rho_bandB": 0.31899912915016837,
+          "rho_bandB_boot": {
+            "ci95": [
+              0.3138032400732935,
+              0.32446516127907565
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.31907819293473905
+          },
+          "rho_overall_boot": {
+            "ci95": [
+              0.3196374610538772,
+              0.33010840588129653
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.3248808640405642
+          },
+          "rho_bandB_sd_across_seeds": 0.0002202154092433877,
+          "rho_bandB_per_seed": [
+            0.3191908615171522,
+            0.3189659089314134,
+            0.31874911695898306,
+            0.3188334291802565,
+            0.31925632916303676
+          ]
+        },
+        "C4": {
+          "label": "random matched to BPE (mean over 5 seeds)",
+          "rho_overall": 0.3370702640214446,
+          "rho_bandA": -0.010813110150013898,
+          "rho_bandB": 0.33101378645889357,
+          "rho_bandB_boot": {
+            "ci95": [
+              0.3259382928682193,
+              0.3363022075082821
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.3310811761154973
+          },
+          "rho_overall_boot": {
+            "ci95": [
+              0.33205208819827847,
+              0.3423105281097231
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.33712916666752774
+          },
+          "rho_bandB_sd_across_seeds": 0.00027132188938427005,
+          "rho_bandB_per_seed": [
+            0.3308332238116972,
+            0.33108370852624164,
+            0.3310879064967116,
+            0.331386172167127,
+            0.3306779212926903
+          ]
+        },
+        "C5": {
+          "label": "tokens-per-word (unigram count) + length, no char model",
+          "rho_overall": 0.2292362477814139,
+          "rho_bandA": -0.028460035500881505,
+          "rho_bandB": 0.22294088796400696,
+          "rho_bandB_boot": {
+            "ci95": [
+              0.21709820037372574,
+              0.22864276198634362
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.22295766701809105
+          },
+          "rho_overall_boot": {
+            "ci95": [
+              0.22355472536982568,
+              0.23498923293237337
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.2292525444701585
+          },
+          "rho_bandB_sd_across_seeds": null,
+          "rho_bandB_per_seed": null
+        },
+        "C5B": {
+          "label": "tokens-per-word (BPE count) + length, no char model",
+          "rho_overall": 0.26458125189009957,
+          "rho_bandA": 0.04196555998688535,
+          "rho_bandB": 0.2581424035686919,
+          "rho_bandB_boot": {
+            "ci95": [
+              0.25273247132234977,
+              0.2635169843311751
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.2581836241482798
+          },
+          "rho_overall_boot": {
+            "ci95": [
+              0.25920940164862405,
+              0.2700304712999158
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.26461898835850106
+          },
+          "rho_bandB_sd_across_seeds": null,
+          "rho_bandB_per_seed": null
+        },
+        "N0": {
+          "label": "pure-noise boundary features + char + length (sanity)",
+          "rho_overall": -0.0025785573940159496,
+          "rho_bandA": -0.06693997179268427,
+          "rho_bandB": -0.0026802557450823555,
+          "rho_bandB_boot": {
+            "ci95": [
+              -0.008444366022692643,
+              0.0033207960847636744
+            ],
+            "frac_le_0": 0.808,
+            "boot_mean": -0.002656141079408454
+          },
+          "rho_overall_boot": {
+            "ci95": [
+              -0.008408633615504424,
+              0.0034781230527564004
+            ],
+            "frac_le_0": 0.7995,
+            "boot_mean": -0.002535696038823469
+          },
+          "rho_bandB_sd_across_seeds": null,
+          "rho_bandB_per_seed": null
+        }
+      },
+      "contrasts": {
+        "primary_C2_minus_C1": {
+          "a": "C2",
+          "b": "C1",
+          "band_B": {
+            "observed": -0.010468293308740606,
+            "ci95": [
+              -0.013234288361490968,
+              -0.007557519662497047
+            ],
+            "frac_le_0": 1.0,
+            "boot_mean": -0.010468686805254696
+          },
+          "overall": {
+            "observed": -0.01069008409289729,
+            "ci95": [
+              -0.013444975124299232,
+              -0.007745841264838559
+            ],
+            "frac_le_0": 1.0,
+            "boot_mean": -0.010690679470349598
+          },
+          "band_A": {
+            "observed": -0.04702353773697581
+          }
+        },
+        "C2_minus_C3_random_matched_unigram": {
+          "a": "C2",
+          "b": "C3",
+          "band_B": {
+            "observed": 0.0036503026873608846,
+            "ci95": [
+              0.002214575919074689,
+              0.005095660243034049
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.003628153320311811
+          },
+          "overall": {
+            "observed": 0.0037813701244829856,
+            "ci95": [
+              0.002316128421708215,
+              0.005212589919795494
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.0037592073241619933
+          },
+          "band_A": {
+            "observed": -0.0044557911578595975
+          }
+        },
+        "C1_minus_C4_random_matched_bpe": {
+          "a": "C1",
+          "b": "C4",
+          "band_B": {
+            "observed": 0.0021039386873762944,
+            "ci95": [
+              0.0011518142901163902,
+              0.00306150932495566
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.002093856944808187
+          },
+          "overall": {
+            "observed": 0.0022112360088208938,
+            "ci95": [
+              0.0012736121135712153,
+              0.0031421012214049577
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.0022015841675481285
+          },
+          "band_A": {
+            "observed": 0.023998044471943397
+          }
+        },
+        "C1_minus_C0_boundary_free": {
+          "a": "C1",
+          "b": "C0",
+          "band_B": {
+            "observed": 0.025008157654009655,
+            "ci95": [
+              0.021907816565188712,
+              0.027987523772743432
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.024981360422703786
+          },
+          "overall": {
+            "observed": 0.02665612269011891,
+            "ci95": [
+              0.023552331628653743,
+              0.029635054884286992
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.026633028334545658
+          },
+          "band_A": {
+            "observed": 0.07249426667637923
+          }
+        },
+        "C2_minus_C5_length_and_tokens": {
+          "a": "C2",
+          "b": "C5",
+          "band_B": {
+            "observed": 0.09970854387352229,
+            "ci95": [
+              0.09548912970124282,
+              0.10408426776470073
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.09974867923695978
+          },
+          "overall": {
+            "observed": 0.09935516815595427,
+            "ci95": [
+              0.09510415232938561,
+              0.1037173354263108
+            ],
+            "frac_le_0": 0.0,
+            "boot_mean": 0.09938752689456772
+          },
+          "band_A": {
+            "observed": -0.005378567914164807
+          }
+        }
+      },
+      "n_boot": 2000
+    }
+  },
+  "sanity": {
+    "C0_rho_bandA_positive": false,
+    "C0_rho_bandA": -0.059309332354449726,
+    "N0_rho_overall_near_zero": true,
+    "N0_rho_overall": -0.0025785573940159496
+  },
+  "sensitivity_kn_discount_8k_point_only": {
+    "D_0.5": {
+      "rho_bandB_C0": 0.30688161553477405,
+      "rho_bandB_C1": 0.3319015427704468,
+      "rho_bandB_C2": 0.31867336039632066,
+      "primary_delta_bandB_point": -0.013228182374126152
+    },
+    "D_0.9": {
+      "rho_bandB_C0": 0.3086284550142613,
+      "rho_bandB_C1": 0.33394414492918584,
+      "rho_bandB_C2": 0.32111185146701876,
+      "primary_delta_bandB_point": -0.012832293462167077
+    }
+  },
+  "decision": {
+    "rule": "Confirmed iff delta = rho(C2) - rho(C1) on band B >= 0.02, 95% paired-bootstrap CI lower bound > 0, at BOTH vocabulary sizes, same sign.",
+    "per_size": {
+      "8000": {
+        "delta_bandB": -0.013041406411931078,
+        "ci95": [
+          -0.01571762163276503,
+          -0.010377036035428196
+        ],
+        "frac_le_0": 1.0,
+        "meets_rule": false
+      },
+      "16000": {
+        "delta_bandB": -0.010468293308740606,
+        "ci95": [
+          -0.013234288361490968,
+          -0.007557519662497047
+        ],
+        "frac_le_0": 1.0,
+        "meets_rule": false
+      }
+    },
+    "verdict": "null",
+    "line": "NULL: the rule was not met at all sizes. Sizes not meeting the rule: ['8000', '16000']. Effects: 8000: delta_B=-0.0130 CI[-0.0157,-0.0104]; 16000: delta_B=-0.0105 CI[-0.0132,-0.0076]"
+  },
+  "runtime_seconds": 3278.8882784843445
+}

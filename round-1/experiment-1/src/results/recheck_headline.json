@@ -1,0 +1,54 @@
+{
+  "8000": {
+    "headline": {
+      "label": "observed counts, vocab 8000",
+      "rho_C1_bandB": 0.3334170535610257,
+      "rho_C2_bandB": 0.3203752676664634,
+      "delta_bandB": -0.013041785894562286,
+      "ci95": [
+        -0.015803333823588755,
+        -0.010409549551764083
+      ],
+      "frac_delta_le_0": 1.0
+    },
+    "placebo_permuted_labels": {
+      "label": "permuted counts, vocab 8000",
+      "rho_C1_bandB": 0.002939215314022107,
+      "rho_C2_bandB": 0.002307066938238926,
+      "delta_bandB": -0.000632148375783181,
+      "ci95": [
+        -0.0035230621271627365,
+        0.002194596980508955
+      ],
+      "frac_delta_le_0": 0.654
+    }
+  },
+  "16000": {
+    "headline": {
+      "label": "observed counts, vocab 16000",
+      "rho_C1_bandB": 0.33311761080666613,
+      "rho_C2_bandB": 0.3226491950121056,
+      "delta_bandB": -0.010468415794560537,
+      "ci95": [
+        -0.013151760190310094,
+        -0.007566956289100086
+      ],
+      "frac_delta_le_0": 1.0
+    },
+    "placebo_permuted_labels": {
+      "label": "permuted counts, vocab 16000",
+      "rho_C1_bandB": -0.006046198872125833,
+      "rho_C2_bandB": -0.007845722781112703,
+      "delta_bandB": -0.00179952390898687,
+      "ci95": [
+        -0.004707702380067029,
+        0.0012810809496508152
+      ],
+      "frac_delta_le_0": 0.8865
+    }
+  },
+  "placebo_check": {
+    "description": "placebo CI must include 0 at both sizes",
+    "passed": true
+  }
+}
