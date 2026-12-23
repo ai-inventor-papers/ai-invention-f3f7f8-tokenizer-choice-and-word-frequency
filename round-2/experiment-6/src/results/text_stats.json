@@ -1,0 +1,63 @@
+{
+ "folds": {
+  "0": {
+   "fold": 0,
+   "test_types": 109112,
+   "corpus_tokens": 80359978,
+   "corpus_removed_fraction": 0.45237198795649247,
+   "sizes": {
+    "10": {
+     "lines": 31032,
+     "bytes": 9999777,
+     "reached_target_mb": true,
+     "segment_removed_fraction": 0.452163832966085
+    },
+    "50": {
+     "lines": 153797,
+     "bytes": 49999768,
+     "reached_target_mb": true,
+     "segment_removed_fraction": 0.4525425329524868
+    }
+   }
+  },
+  "1": {
+   "fold": 1,
+   "test_types": 109112,
+   "corpus_tokens": 80359978,
+   "corpus_removed_fraction": 0.5436709552110629,
+   "sizes": {
+    "10": {
+     "lines": 31995,
+     "bytes": 9999734,
+     "reached_target_mb": true,
+     "segment_removed_fraction": 0.5437023960483022
+    },
+    "50": {
+     "lines": 158015,
+     "bytes": 49999975,
+     "reached_target_mb": true,
+     "segment_removed_fraction": 0.543468401944354
+    }
+   }
+  }
+ },
+ "realised_vocab": {
+  "fold0_10mb_8000_bpe": 8000,
+  "fold0_10mb_8000_unigram": 8000,
+  "fold0_10mb_16000_bpe": 16000,
+  "fold0_10mb_16000_unigram": 16000,
+  "fold0_50mb_8000_bpe": 8000,
+  "fold0_50mb_8000_unigram": 8000,
+  "fold0_50mb_16000_bpe": 16000,
+  "fold0_50mb_16000_unigram": 16000,
+  "fold1_10mb_8000_bpe": 8000,
+  "fold1_10mb_8000_unigram": 8000,
+  "fold1_10mb_16000_bpe": 16000,
+  "fold1_10mb_16000_unigram": 16000,
+  "fold1_50mb_8000_bpe": 8000,
+  "fold1_50mb_8000_unigram": 8000,
+  "fold1_50mb_16000_bpe": 16000,
+  "fold1_50mb_16000_unigram": 16000
+ },
+ "events": []
+}
