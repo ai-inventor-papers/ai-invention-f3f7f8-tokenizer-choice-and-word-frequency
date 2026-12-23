@@ -1,0 +1,30 @@
+{
+  "type": "forest",
+  "aspect": "16:9",
+  "null_line": 0.0,
+  "xlim": [-0.035, 0.035],
+  "xlabel": "Unigram minus BPE: difference in Spearman rank correlation",
+  "ylabel": "Experiment, text size, learner",
+  "title": "Cross-experiment comparison of tokenizer effect",
+  "show_title": false,
+  "color_map": {
+    "Unigram minus BPE (rare words, vocabulary 8,000)": "#0173B2"
+  },
+  "categories": [
+    "Exp 6, 10 MB, Ridge",
+    "Exp 6, 10 MB, HGB",
+    "Exp 6, 50 MB, Ridge",
+    "Exp 1, 50 MB, Ridge",
+    "Exp 3, HGB, 5 splits",
+    "Exp 4, 10 MB, Ridge",
+    "Exp 4, 50 MB, HGB",
+    "Exp 5, 50 MB, Ridge"
+  ],
+  "series": [
+    {
+      "label": "Unigram minus BPE (rare words, vocabulary 8,000)",
+      "values": [0.003573, 0.003223, 0.005179, -0.013041, 0.0046, -0.011931, -0.004191, -0.021363],
+      "errors": [0.001206, 0.000666, 0.001216, 0.00267, 0.001905, 0.003131, 0.001696, 0.008586]
+    }
+  ]
+}

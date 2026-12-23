@@ -1,0 +1,299 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amssymb}
+\DeclareUnicodeCharacter{00F0}{\ensuremath{\eth}}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{graphicx, geometry, amsmath, hyperref, url, booktabs, longtable, xcolor, listings}
+\geometry{margin=1in}
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\labelitemi}{$\bullet$}
+
+\title{Unigram tokenization does not substantially improve word-frequency prediction over BPE}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Subword tokenizers split text into pieces between characters and whole words, and how much the algorithm choice changes word-level predictions is not known. We test this on word-frequency prediction from character 5-gram features for 217,224 rare English types in WikiText-103. In one cross-fitted design with a threshold specified in advance, the difference between the two tokenizers' boundary gains is +0.0036 Spearman at the representative cell of 10 MB training text, vocabulary 8,000, and ridge regression. Across all eight cells of that design the difference ranges from +0.0022 to +0.0055, all below the +0.02 threshold specified in advance, so the test fails. A pre-specified 16-cell grid that crosses four vocabulary sizes, two training sizes, and two learners passes in one of sixteen cells, with thirteen negative. Across all designs the unigram-minus-BPE difference lies between -0.031 and +0.030 Spearman, and its sign is not stable across vocabulary sizes, training sizes, or learners.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+How a model splits words into smaller pieces shapes what it can learn from text. In current practice, two algorithms produce subword vocabularies of a chosen size from raw text. Byte-pair encoding (BPE) \cite{Sennrich2016} joins the most frequent adjacent pairs until a target vocabulary size is reached, and the unigram language model \cite{Kudo2018} prunes a large candidate vocabulary by likelihood cost. Both run in SentencePiece \cite{Kudo2018a} and produce vocabularies of the same size from the same corpus, yet they place word-internal boundaries at different positions. Prior comparisons report that unigram aligns better with English morphology \cite{Bostrom2020}, that tokenizer choice is negligible at the 2.6 billion parameter scale \cite{Ali2023}, and that no single tokenizer property predicts downstream performance \cite{Lopardo2026}. These studies measure the tokenizer and a neural model together, so they do not separate the contribution of boundary placement.
+
+We isolate the boundary signal by predicting log word frequency from a character 5-gram model with Kneser-Ney smoothing \cite{Kneser1995}. The tokenizer's boundary positions enter as binary features, and the evaluation covers rare types in WikiText-103 \cite{Merity2016}. In a cross-fitted design with a threshold specified in advance, the difference between the two tokenizers' boundary gains is +0.0036 Spearman at the representative cell. Across all eight cells the difference ranges from +0.0022 to +0.0055, all below the +0.02 threshold. Five further designs show the sign of the difference to be unstable, with values from -0.031 to +0.030 across cells.
+
+Summary of contributions:
+\begin{itemize}
+  \item A controlled test isolating the tokenizer boundary signal from learned representations, on the task of word-frequency prediction from character-level features.
+  \item A cross-fitted result with its threshold specified in advance: the difference in boundary gain is +0.0036 Spearman at the representative cell, and all eight cells fall in the range +0.0022 to +0.0055, failing the +0.02 threshold (Section~\ref{sec:results}).
+  \item Direction instability across five further designs varying learners, corpora, and vocabulary sizes (Section~\ref{sec:results}).
+  \item BPE boundaries do no better than matched random cuts. Unigram boundaries exceed random cuts by +0.002 to +0.005 in six of eight cells, so piece count explains most but not all of the gain (Section~\ref{sec:results}).
+\end{itemize}
+
+Figure~\ref{fig:overview} gives an overview of the method and the main finding. Section~\ref{sec:related} reviews related work, Section~\ref{sec:method} presents the method, Section~\ref{sec:setup} describes the setup, and Section~\ref{sec:results} reports results.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.45\textheight,keepaspectratio]{figures/fig1_v0.jpg}
+  \caption{The pipeline tokenizes a word (a), extracts features (b), and predicts log frequency (c). Across 8 cells, the unigram boundary gain exceeds BPE by only +0.002 to +0.006, below the +0.02 threshold (orange dashed line). Grey and blue mark BPE and unigram splits. Bars in (b) are schematic, and bars in (c) are medians over 8 cells.}
+  \label{fig:overview}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.45\textheight,keepaspectratio]{figures/fig2_v0.pdf}
+  \caption{Unigram-minus-BPE boundary gain on rare word types across all eight design cells. Every interval excludes zero, but every point estimate (range 0.002 to 0.006) falls well below the +0.02 threshold specified in advance. Error bars are 95\% paired bootstrap confidence intervals from 2{,}000 resamples over 217{,}224 rare types.}
+  \label{fig:main}
+\end{figure}
+
+\section{Related work}\label{sec:related}
+
+\subsection{Comparison of BPE and unigram}
+
+\citet{Sennrich2016} introduced BPE for neural machine translation, and \citet{Kudo2018} proposed the unigram language model as an alternative that enables subword regularization during training. \citet{Bostrom2020} compared the two algorithms directly and found that unigram aligns better with English morphology and gives small downstream gains. \citet{Land2025} showed that unigram's vocabulary is stable across its training hyperparameters, and \citet{Uzan2024} showed that the inference method used at segmentation time affects intrinsic quality. We compare the two algorithms on a task that isolates the boundary signal from the neural model.
+
+\subsection{Tokenizer metrics and downstream prediction}
+
+\citet{Zouhar2023} argued that tokenizers using the communication channel efficiently, as measured by Renyi entropy, yield better downstream performance. \citet{Cognetta2024} challenged this with counterexamples where higher efficiency coincided with lower BLEU. \citet{Schaeffer2026} found that three common evaluation assumptions about tokenizers do not hold. \citet{Lopardo2026} tested fourteen intrinsic properties and concluded that no single property predicts downstream performance. \citet{Alqahtani2026} recommended treating tokenizer choice as a core design decision. \citet{Ali2023} trained language models at the 2.6 billion parameter scale and found tokenizer choice negligible for monolingual English. These papers evaluate tokenizers through a downstream neural model. Our work tests how segmentation boundaries change prediction when the predictor is fixed and cannot adapt to the tokenizer.
+
+\subsection{Morphological and cross-lingual evaluation}
+
+\citet{Beinborn2023} measured cognitive plausibility and found BPE more aligned with human reading behavior than unigram, contradicting earlier morphological evaluations. \citet{Libovicky2024} improved morphological alignment through lexically grounded segmentation but found limited impact on translation quality. \citet{Arnett2025} measured alignment across 70 languages and found wide variation, and \citet{Limisiewicz2023} showed that vocabulary overlap helps sentence-level tasks but harms word-level ones for multilingual models. \citet{Daason2026} found vocabulary size more important than the algorithm for low-resource languages. \citet{Lesci2025} estimated a causal tokenization bias that grows during training, and \citet{Gigant2026} decoupled the linguistic prior of subword segmentation from its compression benefit. We do not evaluate morphological quality but test how boundary positions change a word-level prediction task.
+
+\subsection{Character models and word frequency}
+
+\citet{He2025} showed that aligning vocabulary size with Zipf's law improves model performance. Character n-gram models with Kneser-Ney smoothing \cite{Kneser1995} capture orthographic regularities, and WikiText-103 \cite{Merity2016} provides a large-scale corpus with a natural vocabulary. We are not aware of prior work that tests how the choice of tokenizer algorithm changes word-frequency prediction from character-level features.
+
+\section{Method}\label{sec:method}
+
+We build a character-level predictor of log word frequency and test how boundary features from BPE or unigram tokenization change its accuracy on held-out rare word types.
+
+\subsection{Character-level features}
+
+The baseline predictor for each word type is a character 5-gram model with interpolated Kneser-Ney smoothing \cite{Kneser1995}, trained on the character sequences of training-fold word types. Each word type enters the character model once, regardless of its corpus count. The model assigns a mean character log-probability to each word. Word length in characters is an additional feature.
+
+\subsection{Boundary features}
+
+Each tokenizer is BPE or unigram, trained with SentencePiece \cite{Kudo2018a} at a chosen vocabulary size on a chosen training text. We segment each word type and extract three features beyond the character model. The first is the number of subword pieces. The second is a binary boundary vector of length equal to the word's character count minus one, with a one at each position where the tokenizer places a cut. The third is a random-cut control that places the same number of boundaries at uniformly random positions, averaged over three random seeds.
+
+\subsection{Learners}
+
+Two regression learners predict the target log word frequency (natural log of corpus count). Ridge regression is linear and provides a stable baseline. Histogram gradient boosting (HGB) captures nonlinear interactions between features. In the eight-cell design, the HGB learner used one fixed setting with learning rate 0.1, 200 iterations, and 31 leaves, with no inner grid search. These HGB results are therefore a single-setting check rather than a comparison of tuned learners.
+
+\subsection{Cross-fitting}
+
+To prevent leakage, we split word types into two disjoint folds. Each fold's held-out types are removed from the text used to train the tokenizers for that fold. The character model is trained out of fold as well. This design ensures that neither the tokenizer nor the character model has seen the test types during training.
+
+\subsection{Decision rule}
+
+The rule specified in advance requires the unigram-minus-BPE difference to reach +0.02 Spearman with its 95\% bootstrap confidence interval entirely above zero in every cell of the design. Every cell means every vocabulary size, training size, and learner combination, and the same sign must hold throughout. The boundary gain for a tokenizer is the Spearman of the boundary model minus that of the piece-count-only model. The boundary model uses character features, piece count, and boundary positions. The piece-count-only model uses character features and piece count without boundary positions.
+
+\subsection{Evaluation metric}
+
+Evaluation is by Spearman rank correlation between predicted and observed log word frequency on held-out rare word types (frequency rank above 1,000). The primary contrast is the difference in boundary gain between the unigram and BPE tokenizers, with 95\% confidence intervals from a paired bootstrap over word types (2,000 resamples).
+
+\section{Experimental setup}\label{sec:setup}
+
+\subsection{Corpus and vocabulary}
+
+WikiText-103 \cite{Merity2016} provides the base corpus, about 103 million tokens of English Wikipedia text. After lowercasing and keeping only letter runs of two or more characters appearing at least three times, the run counted 80,359,978 such tokens in the evaluated corpus, and we obtain 218,224 word types. The top 1,000 by frequency form the common band, and the remaining 217,224 form the rare band. The rare band is the primary evaluation set.
+
+\subsection{Tokenizer training}
+
+We train BPE and unigram tokenizers with SentencePiece \cite{Kudo2018a} on subsets of WikiText-103 at two training text sizes (10 and 50 MB) and two vocabulary sizes (8,000 and 16,000). Every occurrence of held-out word types is removed from the tokenizer training text before training. We verify that all target vocabulary sizes are realized exactly and that no held-out types remain in the training text.
+
+\subsection{Designs}
+
+Six designs test the same question under different conditions. Figure~\ref{fig:cross} labels each bar by its experiment number (Exp 1, 3, 4, 5, 6), which matches the experiment numbers in the code repository. The preliminary design, Experiment 2 in Appendix~\ref{app:exp2}, uses article-based data splitting without cross-fitting at the word-type level, which we call non-cross-fitted.
+
+The cross-fitted eight-cell design uses two-fold cross-fitting with two training sizes, two vocabulary sizes, and two learners (ridge and HGB), yielding eight cells. The two folds are disjoint. This design gives the result with its threshold specified in advance.
+
+The ridge-only cross-fitted design uses cross-fitting with ridge regression only, one training size (50 MB), and two vocabulary sizes.
+
+The out-of-domain tokenizer design trains tokenizers on Project Gutenberg text rather than WikiText and uses HGB with five random type splits.
+
+The extended vocabulary grid tests four vocabulary sizes (4,000 to 32,000) crossed with two training sizes and two learners in a 16-cell grid. A cell passes when its difference in boundary gain exceeds +0.02.
+
+The cross-domain evaluation trains tokenizers on WikiText but evaluates on 26,970 rare word types from 50 Project Gutenberg books.
+
+Its results are in Appendix~\ref{app:exp2}.
+
+\subsection{Controls}
+
+Three controls accompany every cell. A permutation control, which we call shuffled-label, retrains the boundary model on permuted frequency labels. A random-cut control replaces real tokenizer boundaries with uniformly random boundary positions matched on piece count. A piece-count-only model uses word length and piece count without boundary positions.
+
+\section{Results}\label{sec:results}
+
+\subsection{Main result}\label{sec:main}
+
+The test of unigram boundaries against BPE for word-frequency prediction, with its threshold specified in advance, fails. Table~\ref{tab:main} shows the results for all eight cells of the cross-fitted design.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Difference in boundary gain (unigram minus BPE, Spearman) on rare word types in the cross-fitted eight-cell design.}
+  \label{tab:main}
+  \begin{tabular}{llllr}
+    \toprule
+    Training size & Vocab & Learner & Difference & 95\% CI \\
+    \midrule
+    10 MB & 8,000  & Ridge & +0.0036 & [+0.0023, +0.0048] \\
+    10 MB & 8,000  & HGB   & +0.0032 & [+0.0026, +0.0039] \\
+    10 MB & 16,000 & Ridge & +0.0022 & [+0.0007, +0.0036] \\
+    10 MB & 16,000 & HGB   & +0.0038 & [+0.0029, +0.0046] \\
+    50 MB & 8,000  & Ridge & +0.0052 & [+0.0039, +0.0063] \\
+    50 MB & 8,000  & HGB   & +0.0034 & [+0.0027, +0.0041] \\
+    50 MB & 16,000 & Ridge & +0.0032 & [+0.0018, +0.0046] \\
+    50 MB & 16,000 & HGB   & +0.0055 & [+0.0047, +0.0062] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+At the representative cell of 10 MB, vocabulary 8,000, and ridge regression, the difference in boundary gain is +0.0036 Spearman. All eight differences are positive, and all confidence intervals exclude zero. The largest is +0.0055 at 50 MB, vocabulary 16,000, and HGB. All eight cells fall below the +0.02 threshold specified in advance, so the decision rule is not met. Figure~\ref{fig:main} shows the eight cells with their confidence intervals.
+
+The baseline character model (without any tokenizer features) reaches a rare-word Spearman of 0.311 with ridge regression and 0.347 with HGB. Adding BPE boundaries and piece count brings the ridge model to 0.299 at 10 MB and vocabulary 8,000. Adding unigram boundaries brings it to 0.284. In this cell the raw Spearman values are higher for BPE, but the boundary gain (over each tokenizer's own piece-count baseline) is higher for unigram, producing the positive difference in Table~\ref{tab:main}.
+
+\subsection{Boundary versus random cuts}\label{sec:random}
+
+Random-cut controls test whether gains come from boundary placement or only from piece count. For BPE, the real-boundary gain minus the matched random-cut gain falls between -0.005 and +0.001 in all eight cells, so real BPE boundaries add nothing beyond piece count. For unigram, the same difference is +0.002 to +0.005 in six of eight cells and near zero in the remaining two. The six cells are all four HGB cells and both 16,000-vocabulary ridge cells. Real unigram boundaries therefore add a small gain over random cuts in most cells.
+
+\subsection{Cross-design results}\label{sec:cross}
+
+Table~\ref{tab:cross} compares the difference in boundary gain across designs at vocabulary 8,000. Figure~\ref{fig:cross} shows the same comparison as a confidence interval plot.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Difference in boundary gain (unigram minus BPE, Spearman) across designs at vocabulary 8,000, with 95\% bootstrap confidence intervals.}
+  \label{tab:cross}
+  \begin{tabular}{llll}
+    \toprule
+    Design & Conditions & Difference & 95\% CI \\
+    \midrule
+    Cross-fitted eight-cell & 10 MB, ridge & +0.0036 & [+0.0023, +0.0048] \\
+    Cross-fitted eight-cell & 10 MB, HGB & +0.0032 & [+0.0026, +0.0039] \\
+    Cross-fitted eight-cell & 50 MB, ridge & +0.0052 & [+0.0039, +0.0063] \\
+    Ridge-only cross-fitted & 50 MB, ridge & -0.0130 & [-0.0157, -0.0104] \\
+    Out-of-domain tokenizer & HGB, 5 splits & +0.0046 & [+0.0025, +0.0063] \\
+    Extended vocabulary grid & 10 MB, ridge & -0.0119 & [-0.0150, -0.0087] \\
+    Extended vocabulary grid & 50 MB, HGB & -0.0042 & [-0.0059, -0.0025] \\
+    Cross-domain evaluation & 50 MB, ridge & -0.0214 & [-0.0298, -0.0126] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.45\textheight,keepaspectratio]{figures/fig3_v0.pdf}
+  \caption{Unigram-minus-BPE Spearman difference for rare words at vocabulary size 8,000 across five experiments. The sign is unstable, and no drawn interval reaches the $+0.02$ margin specified in advance. Blue dots are point estimates, and black bars are 95\% bootstrap confidence intervals (2,000 resamples, held-out words ranked beyond 1,000). The dashed line marks zero.}
+  \label{fig:cross}
+\end{figure}
+
+The sign of the difference is unstable across designs. The ridge-only cross-fitted design favors BPE by 0.013 Spearman at vocabulary 8,000 (CI [-0.016, -0.010]). The cross-domain evaluation on Gutenberg text shows a larger BPE advantage of 0.021 (CI [-0.030, -0.013]). The out-of-domain tokenizer design shows a unigram advantage of 0.005 at vocabulary 8,000 (CI [+0.003, +0.006]).
+
+The extended vocabulary grid tested four vocabulary sizes in 16 cells. Only 1 of 16 cells passes the +0.02 threshold: 50 MB, vocabulary 32,000, ridge, at +0.030 (CI [+0.026, +0.033]). All eight HGB cells in that grid are negative, with differences reaching -0.030. The sign depends on the learner, the vocabulary size, and the training domain.
+
+\subsection{Permutation controls}\label{sec:perm}
+
+Shuffled-label permutation controls confirm that the boundary models learn a real signal rather than fitting noise. In the cross-fitted design, the boundary model's Spearman on rare words exceeds the shuffled-label control by 0.285 to 0.352 across the eight cells.
+
+\section{Discussion}\label{sec:discussion}
+
+In the eight-cell cross-fitted design, every difference is positive but no cell reaches the pre-specified $+0.02$ margin. In the 16-cell grid, one of sixteen cells passes the margin (50~MB, vocabulary 32,000, ridge, $+0.030$), while thirteen cells are negative. Across all designs the tokenizer choice moves rare-word Spearman by up to about $0.03$ in either direction, and the sign of the difference depends on the design.
+
+BPE boundaries match random cuts in all eight cells, with the real-minus-random difference between -0.005 and +0.001. Unigram boundaries exceed random cuts by +0.002 to +0.005 in six of eight cells. Piece count therefore explains all of the BPE boundary gain and most of the unigram boundary gain, but a small residual gain from unigram boundary placement remains in most cells.
+
+The ridge-only design (Experiment 1), the eight-cell design, and the 16-cell grid all share the condition 50 MB training text, vocabulary 8,000, ridge learner. The ridge-only design gives $-0.0130$, the eight-cell design gives $+0.0052$, and the 16-cell grid gives $-0.0185$ for the unigram-minus-BPE difference. Identical conditions therefore produce opposite signs across designs. The explanation that the sign depends on the training configuration does not hold, because the configuration is the same and the sign still changes.
+
+This null result is consistent with the broader finding that tokenizer choice is a weak predictor of downstream outcomes \cite{Lopardo2026,Schaeffer2026}. The present results suggest that the same pattern holds when the predictor cannot adapt to the tokenizer. In this design the tokenizer is the only component that varies, whereas in end-to-end evaluations the neural model can compensate for segmentation differences.
+
+\subsection{Limitations}\label{sec:limitations}
+
+This study tests one language (English), one corpus family (WikiText-103 and Project Gutenberg), and one target variable (corpus word frequency rather than a human perceived-frequency norm). The results do not speak to how tokenizer choice affects other languages or other word-level properties.
+
+The vocabulary sizes tested (4,000 to 32,000) are typical of small models and fall below current large-model vocabularies of 50,000 to 250,000 tokens. The effect at those scales is not tested here.
+
+The confidence intervals are based on item-level bootstrapping over word types and do not account for variation from tokenizer training seeds, learner hyperparameter choices, or character model training. The cross-fitting design removes held-out word types from the tokenizer training text, a step that is realistic for rare words but differs from how deployed tokenizers operate on frequent words.
+
+Ridge rare-band Spearman in the eight-cell design is about 0.28 to 0.30 at 10 MB training text with vocabulary 8,000. This is below the 0.320 to 0.333 reached by the same ridge learner in the earlier design (Experiment 1), and the cause of this drop is not resolved. The comparison between learners is further limited because the HGB learner used a single fixed setting with no inner grid search.
+
+\section{Conclusion}\label{sec:conclusion}
+
+The choice between unigram and BPE tokenization has a small, unstable effect on how a character 5-gram model predicts rare English word frequency. In the eight-cell design all eight differences are positive ($+0.0022$ to $+0.0055$) but none reaches the pre-specified $+0.02$ margin. In the 16-cell grid one of sixteen cells passes the margin. Across all designs the difference lies between $-0.031$ and $+0.030$ and its sign is not stable. BPE boundaries do not beat matched random cuts, and unigram boundaries exceed them in six of eight cells, so piece count explains most but not all of the signal.
+
+\section*{Code availability}
+
+The code, prompts, raw outputs, and the scripts that recompute each number reported in this paper are in the paper's code repository~\href{https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency/tree/main}{[code]}. Appendix~\ref{app:code} links each result to the code path that produced it.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+
+\section{Task description}\label{app:task}
+
+Each word type is a data point. A word type is a lowercase letter run of two or more characters appearing at least three times in WikiText-103. The model receives character-level features and predicts the natural log of the word's corpus count. The features are a character 5-gram Kneser-Ney score, word length in characters, the tokenizer's piece count, and in the boundary condition the binary boundary vector. Evaluation is by Spearman rank correlation between predicted and observed values on held-out rare word types (frequency rank above 1,000). An example word type is ``nanotechnology'' (length 14 characters, BPE at vocabulary 8,000 produces 3 pieces, unigram produces 2 pieces).
+
+\section{Non-cross-fitted preliminary design}\label{app:exp2}
+
+Tokenizers were trained on one half of WikiText-103 articles and word frequency was measured on the other half, without cross-fitting at the word type level. The difference in boundary gain varied from -0.004 to +0.015 across four vocabulary sizes (4,000 to 32,000). The Zipf alignment R-squared values ranged from 0.991 to 0.998, a span of 0.007 that is below the 0.01 identifiability threshold. The Spearman correlation between alignment R-squared and boundary gain was -0.714 (permutation p = 0.058, two-sided). A smaller replication run reversed the sign at three of four vocabulary sizes, so this design does not reliably separate the two tokenizer algorithms.
+
+\section{Full results for the extended vocabulary grid}\label{app:full}
+
+The extended vocabulary grid tested 16 cells across four vocabulary sizes (4,000 to 32,000), two training sizes (10 and 50 MB), and two learners. A cell passes when its difference exceeds +0.02, and 1 of 16 cells does so.
+
+\begin{longtable}{llllll}
+  \caption{Full 16-cell results for the extended vocabulary grid, showing difference in boundary gain at each combination of vocabulary size, training size, and learner.} \label{tab:full} \\
+  \toprule
+  Size & Vocab & Learner & Difference & 95\% CI & Pass \\
+  \midrule
+  \endfirsthead
+  \toprule
+  Size & Vocab & Learner & Difference & 95\% CI & Pass \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  10 MB & 4,000 & Ridge & -0.0126 & [-0.0153, -0.0099] & No \\
+  10 MB & 4,000 & HGB & -0.0037 & [-0.0053, -0.0022] & No \\
+  10 MB & 8,000 & Ridge & -0.0119 & [-0.0150, -0.0087] & No \\
+  10 MB & 8,000 & HGB & -0.0093 & [-0.0113, -0.0075] & No \\
+  10 MB & 16,000 & Ridge & +0.0052 & [+0.0018, +0.0085] & No \\
+  10 MB & 16,000 & HGB & -0.0218 & [-0.0241, -0.0196] & No \\
+  10 MB & 32,000 & Ridge & +0.0127 & [+0.0095, +0.0160] & No \\
+  10 MB & 32,000 & HGB & -0.0201 & [-0.0223, -0.0176] & No \\
+  50 MB & 4,000 & Ridge & -0.0134 & [-0.0158, -0.0110] & No \\
+  50 MB & 4,000 & HGB & -0.0030 & [-0.0044, -0.0015] & No \\
+  50 MB & 8,000 & Ridge & -0.0185 & [-0.0214, -0.0155] & No \\
+  50 MB & 8,000 & HGB & -0.0042 & [-0.0059, -0.0025] & No \\
+  50 MB & 16,000 & Ridge & -0.0038 & [-0.0072, -0.0004] & No \\
+  50 MB & 16,000 & HGB & -0.0162 & [-0.0185, -0.0139] & No \\
+  50 MB & 32,000 & Ridge & +0.0297 & [+0.0260, +0.0332] & Yes \\
+  50 MB & 32,000 & HGB & -0.0305 & [-0.0332, -0.0275] & No \\
+\end{longtable}
+
+\section{Code for each result}\label{app:code}
+
+Each row links the code path, on the run's code branch, of the experiment behind a result.
+
+{\footnotesize\begin{longtable}{p{0.2\linewidth} p{0.45\linewidth} p{0.27\linewidth}}
+  \toprule
+  Section & Result & Code folder \\
+  \midrule
+  \endhead
+  Section~\ref{sec:intro} & Headline and further-design claims in the Introduction (Figure~\ref{fig:overview}, Figure~\ref{fig:main}) & \href{https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency/tree/main/in-paper/round-2/experiment-6}{\texttt{in-paper/\allowbreak round-2/\allowbreak experiment-6}}, \href{https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency/tree/main/in-paper/round-1/experiment-1}{\texttt{in-paper/\allowbreak round-1/\allowbreak experiment-1}}, \href{https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency/tree/main/in-paper/round-2/experiment-5}{\texttt{in-paper/\allowbreak round-2/\allowbreak experiment-5}}, \href{https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency/tree/main/in-paper/round-1/experiment-3}{\texttt{in-paper/\allowbreak round-1/\allowbreak experiment-3}}, \href{https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency/tree/main/in-paper/round-2/experiment-4}{\texttt{in-paper/\allowbreak round-2/\allowbreak experiment-4}} \\
+  Section~\ref{sec:related} & Comparison of BPE and unigram in the literature review & \href{https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency/tree/main/not-published/create-idea/literature-review-1}{\texttt{not-published/\allowbreak create-idea/\allowbreak literature-review-1}} \\
+  Section~\ref{sec:setup} & Non-cross-fitted preliminary design (Appendix~\ref{app:exp2}) & \href{https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency/tree/main/appendix/round-1/experiment-2}{\texttt{appendix/\allowbreak round-1/\allowbreak experiment-2}} \\
+  Section~\ref{sec:main} & Table~\ref{tab:main}, Figure~\ref{fig:main}: eight-cell boundary gain difference & \href{https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency/tree/main/in-paper/round-2/experiment-6}{\texttt{in-paper/\allowbreak round-2/\allowbreak experiment-6}} \\
+  Section~\ref{sec:random} & Random-cut control comparison & \href{https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency/tree/main/in-paper/round-2/experiment-6}{\texttt{in-paper/\allowbreak round-2/\allowbreak experiment-6}} \\
+  Section~\ref{sec:cross} & Table~\ref{tab:cross}, Figure~\ref{fig:cross}: cross-design comparison & \href{https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency/tree/main/in-paper/round-1/experiment-1}{\texttt{in-paper/\allowbreak round-1/\allowbreak experiment-1}}, \href{https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency/tree/main/in-paper/round-2/experiment-5}{\texttt{in-paper/\allowbreak round-2/\allowbreak experiment-5}}, \href{https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency/tree/main/in-paper/round-1/experiment-3}{\texttt{in-paper/\allowbreak round-1/\allowbreak experiment-3}}, \href{https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency/tree/main/in-paper/round-2/experiment-4}{\texttt{in-paper/\allowbreak round-2/\allowbreak experiment-4}}, \href{https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency/tree/main/in-paper/round-2/experiment-6}{\texttt{in-paper/\allowbreak round-2/\allowbreak experiment-6}} \\
+  Section~\ref{sec:perm} & Permutation-control comparison & \href{https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency/tree/main/in-paper/round-2/experiment-6}{\texttt{in-paper/\allowbreak round-2/\allowbreak experiment-6}} \\
+  App.~\ref{app:full} & Table~\ref{tab:full}: full 16-cell extended grid & \href{https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency/tree/main/in-paper/round-2/experiment-4}{\texttt{in-paper/\allowbreak round-2/\allowbreak experiment-4}} \\
+  \bottomrule
+\end{longtable}}
+
+\end{document}

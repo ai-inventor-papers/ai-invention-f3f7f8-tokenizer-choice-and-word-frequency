@@ -1,0 +1,49 @@
+{
+  "type": "forest",
+  "title": "Eight-cell cross-fitted design results",
+  "null_line": 0.0,
+  "xlabel": "Unigram minus BPE boundary gain (Spearman, rare word types)",
+  "xlim": [
+    -0.005,
+    0.025
+  ],
+  "aspect": "16:9",
+  "categories": [
+    "10 MB / 8k / Ridge",
+    "10 MB / 8k / HGB",
+    "10 MB / 16k / Ridge",
+    "10 MB / 16k / HGB",
+    "50 MB / 8k / Ridge",
+    "50 MB / 8k / HGB",
+    "50 MB / 16k / Ridge",
+    "50 MB / 16k / HGB"
+  ],
+  "series": [
+    {
+      "label": "Unigram minus BPE, rare word types",
+      "values": [
+        0.003573,
+        0.003223,
+        0.002151,
+        0.003778,
+        0.005179,
+        0.003382,
+        0.003204,
+        0.005466
+      ],
+      "errors": [
+        0.001206,
+        0.000666,
+        0.001457,
+        0.000825,
+        0.001216,
+        0.000678,
+        0.001412,
+        0.000798
+      ]
+    }
+  ],
+  "color_map": {
+    "Unigram minus BPE, rare word types": "#0173B2"
+  }
+}

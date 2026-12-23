@@ -1,0 +1,22 @@
+{
+  "type": "bar",
+  "title": "Exp. 2: unigram minus BPE boundary gain",
+  "xlabel": "Vocabulary size",
+  "ylabel": "Unigram minus BPE gain G (Δ Spearman ρ)",
+  "aspect": "16:9",
+  "categories": ["4000", "8000", "16000", "32000"],
+  "series": [
+    {
+      "label": "Full run (10,000,260 tokenizer words)",
+      "values": [-0.003515193558640217, 0.0036463074694981223, 0.01484532601918842, 0.012299900140355147]
+    },
+    {
+      "label": "Mini run (1,000,000 tokenizer words)",
+      "values": [0.04132166449694369, 0.00582755885383246, -0.0859731333027483, -0.09690627922178702]
+    }
+  ],
+  "color_map": {
+    "Full run (10,000,260 tokenizer words)": "#0173B2",
+    "Mini run (1,000,000 tokenizer words)": "#DE8F05"
+  }
+}
