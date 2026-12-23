@@ -1,0 +1,692 @@
+\documentclass[10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{url}
+\usepackage{longtable}
+\usepackage{array}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+
+\title{Tokenizer choice and character-model prediction of English word frequency\\[0.4em]\large Internal research report, chronological record of six experiments in two iterations}
+\author{}
+\date{\today}
+
+\begin{document}
+\sloppy\emergencystretch=3em
+
+\maketitle
+\tableofcontents
+
+\section{About this record}
+
+This is the run's internal research report. It is a lab notebook written up in order: one section per iteration, each recording what the run believed at the time, why it ran what it ran, what it produced, what the reviewer said, and how the hypothesis moved. Earlier sections are not rewritten. Every number here was read from the artifact output files named beside it. Where an earlier summary line disagreed with its file, the file's value is typeset and the disagreement is stated.
+
+The run covered two iterations and six experiments (experiments 1 to 3 in iteration 1, experiments 4 to 6 in iteration 2). It typesets 17 result tables, six figures and one bookkeeping table. Each experiment has its own output files in its artifact workspace, and the run also wrote reruns, mini runs and sample runs that are reported in Section~\ref{sec:earlier}. The literature-review artifact that the iteration records cite has no workspace in the inputs and is described only through the records.
+
+\section{Question and pre-specified rule}
+
+Language models are compared by the accuracy or compression they achieve on held-out text. Tokenization, the step that maps raw text to subword units, is part of that process, and two widely used tokenizers in SentencePiece produce different subword boundaries for the same word. Whether the choice between byte-pair encoding and the unigram language-model tokenizer changes how well a simple model predicts word frequency has not been evaluated directly.
+
+The run evaluates whether a character 5-gram Kneser-Ney baseline with binary boundary features from tokenizer segmentation predicts log word frequency better under unigram segmentation than under BPE. The hypothesis places the advantage among words ranked above 1,000, a set called the rare band. The pre-specified criterion requires the unigram-BPE Spearman rank correlation difference in the rare band to reach at least $+0.02$ at both vocabulary sizes evaluated. The 95\% bootstrap interval must be above zero, and the direction must be the same at both sizes. If the difference is zero or the direction flips, the character model already absorbs the boundary signal and the tokenizer choice does not matter for this task.
+
+Terms used throughout. Ridge regression is an L2-penalized linear model on log count, whose coefficients are shrunk toward zero by a squared-weight penalty. A pure-noise feature is a random number with no relation to the words. A power-function fit is a straight-line fit of log frequency on log rank. A gradient-boosted learner here is \texttt{HistGradient\allowbreak Boosting\allowbreak Regressor} from scikit-learn, abbreviated HGB in tables. The run uses ``Gutenberg'' for the Project Gutenberg public-domain English texts.
+
+\section{Iteration 1}
+
+\subsection{Why this strategy}
+
+BPE builds a vocabulary by greedily merging the most frequent symbol pairs \cite{sennrich}, while the unigram language-model tokenizer \cite{kudo2018} starts from a large candidate set and prunes by likelihood. Both are implemented in SentencePiece \cite{kudo2018sp}. Prior work on morphological quality \cite{bostrom} reports that unigram segmentation aligns more closely with linguistic morphemes than BPE, but that finding comes from snippet-level evaluation and does not evaluate word-frequency prediction. Character-level Kneser-Ney smoothing \cite{kneser} sees no tokenizer at all, so it gives a baseline against which any boundary-based gain is measured.
+
+Three experiments were carried out in sequence on WikiText-103 \cite{merity}. Experiment 1 evaluated the pre-specified contrast with cross-fitted tokenizers and a ridge learner. Experiment 2 varied vocabulary size over four values and evaluated a pre-specified alignment statistic. Experiment 3 used tokenizers trained on out-of-domain Gutenberg text with a non-linear learner, which removed the possibility that the tokenizers saw the held-out words.
+
+\subsection{Experiment 1: cross-fitted tokenizers, ridge learner}
+
+The experiment used 218,770 lowercase word types from the WikiText-103 raw train split, each with count at least 3.\footnote{Code: \url{https://github.com/ai-inventor-papers/ai-invention-ffe51d-tokenizer-choice-and-word-frequency/tree/main/round-1/experiment-1}} Types were split into a common band (ranks 1 to 1,000, 500 train and 500 test) and a rare band (217,770 types, 108,885 train and 108,885 test). Two SentencePiece tokenizers, BPE and unigram, were trained on 50 MB of text, about 10.7 million tokens each, at vocabulary sizes 8,000 and 16,000, and both realised those sizes exactly. Cross-fitting removed the change in segmentation from an earlier single-corpus design. The tokenizer that segments test words was trained with test-type occurrences removed, and the one for training words with training-type occurrences removed.
+
+The predictor was a ridge regression on log count with features from four groups: a character 5-gram Kneser-Ney score per letter, word length, piece count, and binary boundary features. Controls were the character model alone, random cuts matched to each tokenizer's piece counts (mean of 5 seeds), and word length plus token count without the character model. Two further controls were pure-noise features and a control that shuffles counts across types.
+
+\begin{table}[H]
+\centering
+\caption{Experiment 1 (iteration 1, \texttt{gen\_art\_experiment\_1}): Spearman rank correlation with log count on held-out types, by feature condition. Rare band: 108,885 test types (rank above 1000). Common band: 500 test types. Intervals: 95\% paired bootstrap interval, 2,000 resamples, rare band.}
+\label{tab:e1main}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Condition & Rare, 8k & Rare 95\% CI, 8k & Rare, 16k & Rare 95\% CI, 16k & Common, 8k & Common, 16k \\
+\midrule
+Character model only (C0) & 0.3081 & [0.3030, 0.3137] & 0.3081 & [0.3030, 0.3137] & -0.0593 & -0.0593 \\
+Character model + BPE boundaries (C1) & 0.3334 & [0.3284, 0.3388] & 0.3331 & [0.3280, 0.3384] & 0.0260 & 0.0132 \\
+Character model + unigram boundaries (C2) & 0.3204 & [0.3151, 0.3259] & 0.3226 & [0.3174, 0.3280] & -0.0401 & -0.0338 \\
+Character model + random cuts, unigram-matched (C3) & 0.3178 & [0.3126, 0.3231] & 0.3190 & [0.3138, 0.3245] & -0.0454 & -0.0294 \\
+Character model + random cuts, BPE-matched (C4) & 0.3320 & [0.3269, 0.3374] & 0.3310 & [0.3259, 0.3363] & 0.0010 & -0.0108 \\
+Length + unigram token count, no character model (C5) & 0.1921 & [0.1862, 0.1978] & 0.2229 & [0.2171, 0.2286] & -0.0096 & -0.0285 \\
+Length + BPE token count, no character model (C5B) & 0.2493 & [0.2437, 0.2550] & 0.2581 & [0.2527, 0.2635] & 0.0413 & 0.0420 \\
+Character model + pure-noise features (N0, control) & -0.0027 & [-0.0084, 0.0033] & -0.0027 & [-0.0084, 0.0033] & -0.0669 & -0.0669 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Experiment 1 (iteration 1, \texttt{gen\_art\_experiment\_1}): paired contrasts, difference in Spearman correlation between the first and second condition. Rare band unless marked. Intervals: 95\% paired bootstrap interval. The pre-specified criterion required the primary contrast to be at least $+0.02$ with the interval above zero at both sizes.}
+\label{tab:e1contrast}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Contrast & Rare, 8k & Rare 95\% CI, 8k & Rare, 16k & Rare 95\% CI, 16k \\
+\midrule
+Unigram-BPE difference (C2 $-$ C1), primary & -0.0130 & [-0.0157, -0.0104] & -0.0105 & [-0.0132, -0.0076] \\
+Unigram $-$ random, unigram-matched (C2 $-$ C3) & 0.0026 & [0.0013, 0.0038] & 0.0037 & [0.0022, 0.0051] \\
+BPE $-$ random, BPE-matched (C1 $-$ C4) & 0.0015 & [0.0006, 0.0023] & 0.0021 & [0.0012, 0.0031] \\
+BPE $-$ character model only (C1 $-$ C0) & 0.0253 & [0.0223, 0.0284] & 0.0250 & [0.0219, 0.0280] \\
+Unigram $-$ length and token count (C2 $-$ C5) & 0.1283 & [0.1237, 0.1331] & 0.0997 & [0.0955, 0.1041] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Experiment 1 (iteration 1, \texttt{gen\_art\_experiment\_1}), control check: a permutation of the held-out labels, computed by \texttt{recheck\_\allowbreak{}headline.py} and written to \texttt{results/recheck\_\allowbreak{}headline.json}. The method script has no shuffle control, and the headline values in that file match the rare-band values in the contrast table (-0.0130 and -0.0105). This table was added in iteration 2 as a correction.}
+\label{tab:e1control}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Statistic & 8k observed & 8k control & 16k observed & 16k control \\
+\midrule
+Unigram $-$ BPE (rare) & -0.0130 [-0.0157, -0.0104] & -0.0006 [-0.0035, 0.0022] & -0.0105 [-0.0132, -0.0076] & -0.0018 [-0.0047, 0.0013] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The unigram-BPE Spearman difference in the rare band was $-0.0130$ at vocabulary size 8,000 (bootstrap interval $-0.0157$ to $-0.0104$) and $-0.0105$ at 16,000 (interval $-0.0132$ to $-0.0076$). The sign is the reverse of the hypothesis at both sizes: BPE predicted slightly better than unigram, and the criterion was not met. Boundary features added about 0.025 Spearman over the character model alone, but beat matched random cuts only slightly. The difference between unigram boundaries and unigram-matched random cuts was $+0.0026$ and $+0.0037$ at the two sizes, and between BPE boundaries and BPE-matched random cuts $+0.0015$ and $+0.0021$. The length-plus-token-count condition fell short of the boundary model by about 0.10 to 0.13 Spearman. The permutation control passed, with its bootstrap interval including zero.
+
+Robustness to the Kneser-Ney discount was examined at values 0.5 and 0.9, with point estimates only. The primary contrast became $-0.0132$ and $-0.0128$ at vocabulary size 8,000, so the direction was stable.
+
+Several deviations and dead ends were recorded. The cross-fitting procedure was a correction after the first design, in which training occurrences remained in the tokenizer corpus; the baseline's training-half scores were computed on the other split. A sanity check required the character model to score above zero Spearman on common words, and the value was $-0.0593$. The experiment's report attributes this to a property of the per-letter score feature on the top 1,000 words rather than to a code error. The file \texttt{band\_\allowbreak{}a\_\allowbreak{}diagnostic.txt} gives the test-half rank correlations behind that attribution: $-0.2678$ for the per-letter score on the common band and $+0.2334$ on the rare band. Fifty Gutenberg texts were downloaded and counted but not scored in this experiment, and morphological quality of the segmentations was not measured, because no gold standard was available.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figures/fig2_v0.pdf}
+\caption{Tokenizer boundaries raise rare-word Spearman $\rho$ by at most 0.025 over the character-only baseline, and BPE outperforms unigram by about 0.01, opposite to the pre-registered hypothesis. The Char.\ only bar repeats across vocabulary sizes because it uses no tokenizer. Bars are point values without intervals, from rare-band word types in WikiText-103 held-out halves.}
+\label{fig:e1}
+\end{figure}
+
+\subsection{Experiment 2: vocabulary range and alignment statistic}
+
+WikiText-103 train articles were split 50/50 into half A and half B.\footnote{Code: \url{https://github.com/ai-inventor-papers/ai-invention-ffe51d-tokenizer-choice-and-word-frequency/tree/main/round-1/experiment-2}} Half A provided 10,000,260 words for tokenizer training and 5,000,000 words for the alignment fit. Half B contained 198,716 word types with count at least 2, split into 99,357 train types and 99,359 test types, of which 98,859 fell in the rare band and 500 in the common band. Eight configurations were evaluated, crossing BPE and unigram with vocabulary sizes 4,000, 8,000, 16,000 and 32,000.
+
+The baseline was a character 6-gram interpolated Kneser-Ney model with a single discount of 0.9, fed to a ridge regression at alpha 10. The n-gram order was chosen on a 10\% dev split, where it reached a per-character perplexity of 8.740 against 19.487 for a character unigram model. The baseline rare-band Spearman was 0.3479.
+
+The boundary gain $G$ is the difference between the boundary-model Spearman and the baseline. The matched random-cut control $C$ is the same calculation with random cuts averaged over 5 seeds. The pre-specified primary statistic was the Spearman correlation across the eight configurations between $G$ and the alignment $R^2$ of a power-function fit to the token frequency rank curve. This correlation was $-0.714$, with an exact two-sided permutation $p$ of 0.058 and one-sided $p$ of 0.977 over 40,320 permutations. Within BPE alone the rank correlation was $-1.0$ over four configurations, and within unigram it was $-0.4$. $R^2$ varied by only 0.0065 across configurations, below the 0.01 identifiability threshold, so the statistic is not determined at this vocabulary range and is confounded with vocabulary size. The statistic varied only slightly with the rare-band threshold: rank cut 500 gave $-0.714$ and rank cut 2,000 gave $-0.643$.
+
+\begin{table}[H]
+\centering
+\caption{Experiment 2 (iteration 1, \texttt{gen\_art\_experiment\_2}), eight tokenizer configurations. Rare band (rank above 1000), 98,859 test types; character 6-gram baseline Spearman 0.3479. $G$ is the boundary gain over that baseline, $C$ the gain from random cuts matched to the same piece count (mean of 5 seeds). Intervals: 95\% bootstrap interval (1,000 resamples). $R^2$ is the power-function fit of the alignment curve over the top 1,000 ranks.}
+\label{tab:e2main}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+Tokenizer & Vocab & Alignment $R^2$ & Boundaries, rare correlation & Tokens only, rare correlation & $G$ [95\% CI] & $C$ [95\% CI] & $G-C$ \\
+\midrule
+bpe & 4,000 & 0.9975 & 0.3662 & 0.2609 & 0.0182 [0.0156, 0.0206] & 0.0195 [0.0173, 0.0217] & -0.0013 \\
+bpe & 8,000 & 0.9971 & 0.3784 & 0.2907 & 0.0304 [0.0277, 0.0331] & 0.0311 [0.0285, 0.0337] & -0.0007 \\
+bpe & 16,000 & 0.9932 & 0.4078 & 0.3438 & 0.0599 [0.0568, 0.0631] & 0.0589 [0.0558, 0.0619] & 0.0010 \\
+bpe & 32,000 & 0.9910 & 0.4716 & 0.4423 & 0.1237 [0.1200, 0.1274] & 0.1211 [0.1174, 0.1249] & 0.0025 \\
+unigram & 4,000 & 0.9973 & 0.3626 & 0.2407 & 0.0147 [0.0125, 0.0168] & 0.0175 [0.0153, 0.0196] & -0.0028 \\
+unigram & 8,000 & 0.9939 & 0.3820 & 0.2923 & 0.0341 [0.0316, 0.0366] & 0.0362 [0.0336, 0.0389] & -0.0022 \\
+unigram & 16,000 & 0.9937 & 0.4227 & 0.3652 & 0.0748 [0.0715, 0.0779] & 0.0744 [0.0710, 0.0777] & 0.0003 \\
+unigram & 32,000 & 0.9945 & 0.4839 & 0.4642 & 0.1360 [0.1323, 0.1394] & 0.1322 [0.1285, 0.1357] & 0.0037 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Experiment 2 (iteration 1, \texttt{gen\_art\_experiment\_2}), unigram-BPE difference at matched vocabulary size, rare band. The two differences in the boundary-correlation and gain columns are equal because the baseline is shared. The experiment reports no interval for this difference.}
+\label{tab:e2diff}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Vocab & Boundary correlation, Unigram $-$ BPE & Gain $G$, Unigram $-$ BPE & Tokens-only correlation, Unigram $-$ BPE \\
+\midrule
+4,000 & -0.0035 & -0.0035 & -0.0203 \\
+8,000 & 0.0036 & 0.0036 & 0.0016 \\
+16,000 & 0.0148 & 0.0148 & 0.0214 \\
+32,000 & 0.0123 & 0.0123 & 0.0219 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figures/fig1_v0.pdf}
+\caption{Rare-word Spearman $\rho$ gain over a character-level Kneser--Ney baseline for BPE and Unigram tokenizers at four vocabulary sizes on WikiText-103. Bars are single-run point values with no error bars. Each tokenizer's gain tracks its matched random-cut control (random cut positions averaged over five seeds) within 0.004 at every size.}
+\label{fig:e2}
+\end{figure}
+
+Boundary gain $G$ increased from about 0.015 to 0.020 at vocabulary size 4,000 to about 0.12 to 0.14 at 32,000. The difference between $G$ and the matched random-cut control ranged from $-0.0028$ to $+0.0037$ across the eight configurations, so random cuts matched the boundary gain within bootstrap intervals in every configuration. The token-count condition at vocabulary size 32,000 reached a rare-band Spearman of 0.4423 (BPE) and 0.4642 (unigram), against 0.4716 and 0.4839 for the full boundary model. The shuffled-label baseline in \texttt{audit/rederive\_\allowbreak{}output.json} had a mean of $-0.00019$ and a maximum absolute value of 0.00755 for the rare-band Spearman. The random-cut control is the separate column of Table~\ref{tab:e2main}.
+
+The unigram-BPE difference on the boundary model was $-0.0035$ at 4,000, $+0.0036$ at 8,000, $+0.0148$ at 16,000 and $+0.0123$ at 32,000. At 16,000 and 32,000 the per-configuration gain intervals do not overlap, but no formal test was applied to this difference, so it is an observation and not a confirmed finding.
+
+Several deviations were recorded. The character model used single-discount interpolated Kneser-Ney rather than the three-discount modified variant. Its order was 6, where the plan named an order of about 5. The Kneser-Ney order and discount were chosen on a 10\% dev split of the training types (perplexity 8.740). A validation split listed in the plan was not used, and the record does not say what it was planned for. SentencePiece failed in parallel processes, so new processes replaced them, and no explicit random seed was set for SentencePiece training.
+
+The tokenizers in this experiment were trained on half A, which contains articles from the same corpus as the target counts in half B. Unlike experiment 1, the record does not report that held-out type occurrences were removed from the tokenizer training corpus. The record gives no reason for leaving this design without the cross-fitting that experiment 1 introduced, and this iteration did not correct it. Experiment 2 is the only WikiText design of iteration 1 without cross-fitting, and its positive values at 16,000 and 32,000 cannot be separated from that path. This design leaves open a path by which piece counts carry frequency information from the target words, a path that experiment 1 prevented by cross-fitting. This experiment did not examine that path.
+
+\subsection{Experiment 3: out-of-domain tokenizers, gradient boosting}
+
+The experiment used 218,744 lowercase word types from WikiText-103 raw, restricted to letter sequences of length at least 2 seen at least 3 times.\footnote{Code: \url{https://github.com/ai-inventor-papers/ai-invention-ffe51d-tokenizer-choice-and-word-frequency/tree/main/round-1/experiment-3}} Of these, 217,744 fell in the rare band and 1,000 in the common band. Tokenizers were trained on about 41 MB of text from 54 Project Gutenberg public-domain texts, separate from Wikipedia, at vocabulary sizes 8,000 and 16,000, and both realised those sizes exactly. The character model was a 5-gram Kneser-Ney with discount 0.75, cross-fitted in five splits. The learner was a \texttt{HistGradient\allowbreak Boosting\allowbreak Regressor} with 31 leaves, with learning rate and iteration count selected from a 2 by 2 set of settings on an inner split. Types were randomly halved five times, and 2,000 bootstrap resamples were drawn over rare-band types in each split.
+
+\begin{table}[H]
+\centering
+\caption{Experiment 3 (iteration 1, \texttt{gen\_art\_experiment\_3}), vocabulary 8,000, as written in the experiment's results document. Mean $\pm$ SD over five random splits of the types; rare band 217,744 types (rank above 1000); tokenizers trained on Project Gutenberg text; learner \texttt{HistGradient\allowbreak Boosting\allowbreak Regressor}. Spearman rank correlation with ln(count), held-out half B. Rare band = global frequency rank above 1000; common band = rank 1000 or less (about 500 held-out types per split). Partial Spearman = boundary-model prediction correlated with ln(count) after removing rank(token count).}
+\label{tab:e3-8k}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llllllll}
+\toprule
+Tokenizer & Condition & Rare band $\rho$ & All types $\rho$ & Common band $\rho$ & Partial $\rho$ given token count (rare) & MAE on ln count \\
+\midrule
+bpe & length only & 0.0594 $\pm$ 0.0009 & 0.0649 $\pm$ 0.0009 & 0.3283 $\pm$ 0.0214 & -0.0943 $\pm$ 0.0085 & 1.3217 $\pm$ 0.0010 \\
+bpe & token count only (tpw) & 0.2677 $\pm$ 0.0012 & 0.2768 $\pm$ 0.0013 & 0.2058 $\pm$ 0.0439 & -0.0040 $\pm$ 0.0040 & 1.2088 $\pm$ 0.0015 \\
+bpe & token count + length & 0.2883 $\pm$ 0.0014 & 0.2969 $\pm$ 0.0015 & 0.0943 $\pm$ 0.0418 & 0.1120 $\pm$ 0.0010 & 1.1927 $\pm$ 0.0016 \\
+bpe & character 5-gram features & 0.3491 $\pm$ 0.0024 & 0.3557 $\pm$ 0.0023 & 0.1250 $\pm$ 0.0347 & 0.2594 $\pm$ 0.0034 & 1.1965 $\pm$ 0.0027 \\
+bpe & character + token count & 0.3729 $\pm$ 0.0016 & 0.3809 $\pm$ 0.0016 & 0.1020 $\pm$ 0.0447 & 0.2700 $\pm$ 0.0028 & 1.1387 $\pm$ 0.0023 \\
+bpe & character + token count + boundary gaps & 0.3741 $\pm$ 0.0018 & 0.3820 $\pm$ 0.0018 & 0.1008 $\pm$ 0.0450 & 0.2716 $\pm$ 0.0030 & 1.1373 $\pm$ 0.0022 \\
+bpe & character + token count + random gaps (draw 1, mean of 5 in D\_\allowbreak{}random) & 0.3731 $\pm$ 0.0018 & 0.3810 $\pm$ 0.0018 & 0.1018 $\pm$ 0.0451 & 0.2702 $\pm$ 0.0030 & 1.1387 $\pm$ 0.0021 \\
+unigram & length only & 0.0594 $\pm$ 0.0009 & 0.0649 $\pm$ 0.0009 & 0.3283 $\pm$ 0.0214 & -0.0876 $\pm$ 0.0081 & 1.3217 $\pm$ 0.0010 \\
+unigram & token count only (tpw) & 0.2522 $\pm$ 0.0015 & 0.2613 $\pm$ 0.0016 & 0.1868 $\pm$ 0.0367 & -0.0007 $\pm$ 0.0038 & 1.1959 $\pm$ 0.0010 \\
+unigram & token count + length & 0.2703 $\pm$ 0.0018 & 0.2788 $\pm$ 0.0018 & 0.2767 $\pm$ 0.0332 & 0.1060 $\pm$ 0.0012 & 1.1855 $\pm$ 0.0010 \\
+unigram & character 5-gram features & 0.3491 $\pm$ 0.0024 & 0.3557 $\pm$ 0.0023 & 0.1250 $\pm$ 0.0347 & 0.2726 $\pm$ 0.0032 & 1.1965 $\pm$ 0.0027 \\
+unigram & character + token count & 0.3760 $\pm$ 0.0019 & 0.3839 $\pm$ 0.0019 & 0.1886 $\pm$ 0.0420 & 0.2894 $\pm$ 0.0028 & 1.1266 $\pm$ 0.0016 \\
+unigram & character + token count + boundary gaps & 0.3787 $\pm$ 0.0019 & 0.3867 $\pm$ 0.0019 & 0.1847 $\pm$ 0.0431 & 0.2932 $\pm$ 0.0028 & 1.1213 $\pm$ 0.0015 \\
+unigram & character + token count + random gaps (draw 1, mean of 5 in D\_\allowbreak{}random) & 0.3761 $\pm$ 0.0019 & 0.3840 $\pm$ 0.0020 & 0.1862 $\pm$ 0.0414 & 0.2895 $\pm$ 0.0028 & 1.1266 $\pm$ 0.0016 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Experiment 3 (iteration 1, \texttt{gen\_art\_experiment\_3}), vocabulary 8,000: paired differences on the rare band (point estimate per split, then mean $\pm$ SD over splits, and the bootstrap 95\% interval of the first split). The last column counts the splits whose bootstrap-based equivalence view (interval inside $\pm 0.01$) holds.}
+\label{tab:e3-8k-paired}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llllll}
+\toprule
+Statistic & Tokenizer & Split points & Mean $\pm$ SD & Bootstrap 95\% CI (split 0) & Equivalence view: CI inside $\pm 0.01$ (splits) \\
+\midrule
+D\_\allowbreak{}unigram\_\allowbreak{}bpe & unigram minus bpe & +0.0044, +0.0052, +0.0038, +0.0040, +0.0058 & +0.0046 $\pm$ 0.0008 & [+0.0025, +0.0063] & 5/5 \\
+D\_\allowbreak{}random & bpe & +0.0011, +0.0010, +0.0014, +0.0012, +0.0010 & +0.0011 $\pm$ 0.0002 & [+0.0006, +0.0016] & 5/5 \\
+D\_\allowbreak{}random & unigram & +0.0029, +0.0027, +0.0027, +0.0026, +0.0030 & +0.0028 $\pm$ 0.0002 & [+0.0022, +0.0035] & 5/5 \\
+D\_\allowbreak{}main & bpe & +0.0012, +0.0013, +0.0010, +0.0014, +0.0008 & +0.0011 $\pm$ 0.0002 & [+0.0005, +0.0018] & 5/5 \\
+D\_\allowbreak{}main & unigram & +0.0029, +0.0026, +0.0028, +0.0026, +0.0029 & +0.0028 $\pm$ 0.0001 & [+0.0022, +0.0037] & 5/5 \\
+D\_\allowbreak{}count & bpe & +0.1090, +0.1089, +0.1057, +0.1045, +0.1039 & +0.1064 $\pm$ 0.0024 & [+0.1044, +0.1135] & 0/5 \\
+D\_\allowbreak{}count & unigram & +0.1285, +0.1300, +0.1256, +0.1241, +0.1246 & +0.1266 $\pm$ 0.0026 & [+0.1235, +0.1337] & 0/5 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Experiment 3 (iteration 1, \texttt{gen\_art\_experiment\_3}), vocabulary 16,000, as written in the experiment's results document. Same conventions as the vocabulary 8,000 table.}
+\label{tab:e3-16k}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llllllll}
+\toprule
+Tokenizer & Condition & Rare band $\rho$ & All types $\rho$ & Common band $\rho$ & Partial $\rho$ given token count (rare) & MAE on ln count \\
+\midrule
+bpe & length only & 0.0594 $\pm$ 0.0009 & 0.0649 $\pm$ 0.0009 & 0.3283 $\pm$ 0.0214 & -0.0840 $\pm$ 0.0071 & 1.3217 $\pm$ 0.0010 \\
+bpe & token count only (tpw) & 0.2947 $\pm$ 0.0012 & 0.3039 $\pm$ 0.0012 & 0.1360 $\pm$ 0.0436 & -0.0032 $\pm$ 0.0014 & 1.1706 $\pm$ 0.0011 \\
+bpe & token count + length & 0.3083 $\pm$ 0.0013 & 0.3169 $\pm$ 0.0013 & 0.0896 $\pm$ 0.0736 & 0.0961 $\pm$ 0.0010 & 1.1594 $\pm$ 0.0011 \\
+bpe & character 5-gram features & 0.3491 $\pm$ 0.0024 & 0.3557 $\pm$ 0.0023 & 0.1250 $\pm$ 0.0347 & 0.2400 $\pm$ 0.0030 & 1.1965 $\pm$ 0.0027 \\
+bpe & character + token count & 0.3838 $\pm$ 0.0017 & 0.3917 $\pm$ 0.0017 & 0.0620 $\pm$ 0.0385 & 0.2582 $\pm$ 0.0024 & 1.1131 $\pm$ 0.0018 \\
+bpe & character + token count + boundary gaps & 0.3845 $\pm$ 0.0020 & 0.3925 $\pm$ 0.0020 & 0.0657 $\pm$ 0.0401 & 0.2593 $\pm$ 0.0031 & 1.1123 $\pm$ 0.0019 \\
+bpe & character + token count + random gaps (draw 1, mean of 5 in D\_\allowbreak{}random) & 0.3838 $\pm$ 0.0019 & 0.3917 $\pm$ 0.0019 & 0.0616 $\pm$ 0.0425 & 0.2582 $\pm$ 0.0029 & 1.1131 $\pm$ 0.0017 \\
+unigram & length only & 0.0594 $\pm$ 0.0009 & 0.0649 $\pm$ 0.0009 & 0.3283 $\pm$ 0.0214 & -0.0816 $\pm$ 0.0065 & 1.3217 $\pm$ 0.0010 \\
+unigram & token count only (tpw) & 0.2901 $\pm$ 0.0010 & 0.2991 $\pm$ 0.0010 & 0.1080 $\pm$ 0.0414 & -0.0022 $\pm$ 0.0020 & 1.1622 $\pm$ 0.0009 \\
+unigram & token count + length & 0.2995 $\pm$ 0.0012 & 0.3080 $\pm$ 0.0013 & 0.2844 $\pm$ 0.0304 & 0.0861 $\pm$ 0.0025 & 1.1543 $\pm$ 0.0008 \\
+unigram & character 5-gram features & 0.3491 $\pm$ 0.0024 & 0.3557 $\pm$ 0.0023 & 0.1250 $\pm$ 0.0347 & 0.2505 $\pm$ 0.0032 & 1.1965 $\pm$ 0.0027 \\
+unigram & character + token count & 0.3908 $\pm$ 0.0019 & 0.3987 $\pm$ 0.0019 & 0.1378 $\pm$ 0.0454 & 0.2762 $\pm$ 0.0027 & 1.1021 $\pm$ 0.0018 \\
+unigram & character + token count + boundary gaps & 0.3940 $\pm$ 0.0018 & 0.4018 $\pm$ 0.0018 & 0.1379 $\pm$ 0.0417 & 0.2810 $\pm$ 0.0028 & 1.0975 $\pm$ 0.0019 \\
+unigram & character + token count + random gaps (draw 1, mean of 5 in D\_\allowbreak{}random) & 0.3910 $\pm$ 0.0017 & 0.3989 $\pm$ 0.0017 & 0.1394 $\pm$ 0.0449 & 0.2765 $\pm$ 0.0025 & 1.1021 $\pm$ 0.0017 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Experiment 3 (iteration 1, \texttt{gen\_art\_experiment\_3}), vocabulary 16,000: paired differences on the rare band. Same conventions as the vocabulary 8,000 paired table.}
+\label{tab:e3-16k-paired}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llllll}
+\toprule
+Statistic & Tokenizer & Split points & Mean $\pm$ SD & Bootstrap 95\% CI (split 0) & Equivalence view: CI inside $\pm 0.01$ (splits) \\
+\midrule
+D\_\allowbreak{}unigram\_\allowbreak{}bpe & unigram minus bpe & +0.0093, +0.0091, +0.0096, +0.0092, +0.0100 & +0.0094 $\pm$ 0.0004 & [+0.0074, +0.0110] & 0/5 \\
+D\_\allowbreak{}random & bpe & +0.0008, +0.0012, +0.0011, +0.0005, +0.0005 & +0.0008 $\pm$ 0.0003 & [+0.0003, +0.0013] & 5/5 \\
+D\_\allowbreak{}random & unigram & +0.0034, +0.0030, +0.0032, +0.0029, +0.0027 & +0.0031 $\pm$ 0.0003 & [+0.0028, +0.0040] & 5/5 \\
+D\_\allowbreak{}main & bpe & +0.0008, +0.0017, +0.0011, +0.0002, -0.0001 & +0.0008 $\pm$ 0.0007 & [+0.0002, +0.0015] & 5/5 \\
+D\_\allowbreak{}main & unigram & +0.0035, +0.0030, +0.0038, +0.0028, +0.0025 & +0.0031 $\pm$ 0.0006 & [+0.0028, +0.0042] & 5/5 \\
+D\_\allowbreak{}count & bpe & +0.0920, +0.0919, +0.0897, +0.0885, +0.0869 & +0.0898 $\pm$ 0.0022 & [+0.0881, +0.0960] & 0/5 \\
+D\_\allowbreak{}count & unigram & +0.1055, +0.1067, +0.1029, +0.1025, +0.1017 & +0.1038 $\pm$ 0.0022 & [+0.1009, +0.1104] & 0/5 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figures/fig3_v0.pdf}
+\caption{Paired rare-word contrasts for out-of-domain Project Gutenberg tokenizers. The unigram-minus-BPE difference in Spearman correlation is positive at both vocabulary sizes but falls short of the pre-registered threshold. Real-versus-random boundary gains are smaller still. Bar shades mark vocabulary sizes 8,000 and 16,000. Bars are point estimates pooled over five halvings, with no bootstrap intervals shown.}
+\label{fig:e3}
+\end{figure}
+
+The combined rare-band unigram-BPE difference was $+0.0046$ at vocabulary size 8,000 and $+0.0094$ at 16,000, as reported in the paired-difference tables. Individual split values at 8,000 ranged from $+0.0044$ to $+0.0058$, with bootstrap intervals that did not include zero in each split, and at 16,000 the split intervals again did not include zero. Both combined differences fall below the pre-specified threshold of 0.02, so the main hypothesis is not supported by the size criterion.
+
+Boundaries exceeded matched random cuts by a small amount. For BPE the gap was $+0.0011$ (8,000) and $+0.0008$ (16,000), and for unigram it was $+0.0028$ (8,000) and $+0.0031$ (16,000). The token-count contrast, defined as the difference between the boundary model and the token-count condition, was 0.106 and 0.090 for BPE and 0.127 and 0.104 for unigram. All four values exceed the 0.01 threshold set for the token-count rule, so token count alone does not replace the character model in this experiment.
+
+The experiment's report notes that its bootstrap check for stable intervals failed, with a minimum bootstrap interval length of 0.0009. The bootstrap intervals therefore reflect only held-out type sampling over one fixed tokenizer and corpus. The five-split spread, with SD 0.0008 for the 8,000 unigram-BPE difference, gives a more accurate sense of the uncertainty. The control-check record for this experiment reports a raw Spearman of $-0.058$ between word length and the outcome on the rare band, a length-only Spearman of 0.0598, and a bootstrap-not-degenerate flag of false.
+
+Recorded deviations: the Gutenberg corpus was 41 MB rather than the planned 50; the gap vector was padded to the longest word type to keep every boundary position; the learner used a 2 by 2 set of settings; early stopping was omitted; and the Kneser-Ney check tests exact conditional normalisation (the probabilities of the next symbol sum to one for each history) instead of the total mass of strings up to length four, which is not one by construction. This normalisation check was recorded as a correction in iteration 2. A planned same-corpus robustness condition was cut under the time limit. The bootstrap ranks the rare band once rather than within each resample.
+
+\subsection{Across the three experiments of iteration 1}
+
+\begin{table}[H]
+\centering
+\caption{Unigram-BPE Spearman difference in the rare band in each experiment, with the factors that differed between them. The pre-specified threshold was $+0.02$ with the interval above zero at both sizes. Experiment 2 reports no interval on this contrast; its values are differences of the boundary-model correlation in its main table.}
+\label{tab:iter1across}
+\small
+\begin{tabularx}{\linewidth}{XXXXX}
+\toprule
+Experiment & Learner & Tokenizer training text & Vocabulary sizes & Unigram $-$ BPE, rare band \\
+\midrule
+1, cross-fitted & L2-penalized linear model (ridge) & WikiText-103 training text, 50 MB, held-out type occurrences removed & 8,000; 16,000 & -0.0130; -0.0105 \\
+2, alignment range & L2-penalized linear model (ridge) & WikiText-103 half A, about 10 million words; held-out removal not in the record & 4,000; 8,000; 16,000; 32,000 & -0.0035; +0.0036; +0.0148; +0.0123 \\
+3, out-of-domain & \texttt{HistGradient\allowbreak Boosting\allowbreak Regressor} & Project Gutenberg, about 41 MB & 8,000; 16,000 & +0.0046; +0.0094 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The direction of the unigram-BPE difference in the rare band is not stable across experiments. Experiment 1 found BPE better by 0.013 at vocabulary size 8,000 and by 0.011 at 16,000. Experiment 2 found BPE better by 0.004 at 4,000, then unigram better by 0.004 at 8,000, by 0.015 at 16,000 and by 0.012 at 32,000. Experiment 3 found unigram better by 0.005 at 8,000 and by 0.009 at 16,000. The pre-specified threshold of 0.02 was not reached in any configuration.
+
+The three experiments differ in tokenizer corpus, learner and vocabulary size, and they were not designed to separate these factors. No single experiment separates the tokenizer effect from the training-corpus effect. Across all experiments that measured it, boundary positions beyond piece count contributed about 0.001 to 0.004 rare-band Spearman.
+
+\subsection{Hypothesis status after iteration 1}
+
+The hypothesis is not confirmed. In experiment 1 the direction was the reverse of the prediction, with BPE outperforming unigram, and the confidence intervals fell entirely on the wrong side of zero. In experiments 2 and 3 the unigram advantage was positive at some vocabulary sizes but never reached the threshold of 0.02. The direction differed between experiments 1 and 3 at vocabulary sizes 8,000 and 16,000, so the same-direction criterion also failed.
+
+Three alternative hypotheses were considered. The Zipf alignment alternative, that the boundary gain tracks a power-function alignment statistic, was not determined, because $R^2$ varied by only 0.0065 across configurations, below the 0.01 threshold. The alternative that the character model's remaining errors contain tokenizer-specific patterns was not carried out. The token-count alternative, that piece count alone captures the boundary signal, held in experiment 2 at vocabulary size 32,000, where the token-count condition reached 0.44 to 0.46 against 0.47 to 0.48 for the full boundary model. It fails in experiment 3, where the contrast between the boundary model and the token-count condition was 0.09 to 0.13. (Iteration 2's review noted that the experiment 2 reading at 32,000 is exposed to the leak path discussed above, so this holds only as a reading and not as evidence.)
+
+Open questions after this iteration: no experiment removed the cross-half frequency path in every design. Experiment 1 prevented it by cross-fitting, experiment 2 did not, and experiment 3 avoided it by using out-of-domain text. No same-corpus robustness condition exists for experiment 3, and morphological quality of the segmentations was never measured.
+
+\subsection{Iteration 1 review and move}
+
+The iteration's review scored the record 4 and the hypothesis update was a \emph{deepen} move. The evidence state was recorded as \emph{lead}, not as a finding. The move was taken because experiment 1 gave a clean null on the pre-specified contrast, while experiment 3 gave a same-sign positive difference with intervals excluding zero that still fell short of the bar. The next iteration was therefore asked to test whether the positive readings survive cross-fitting and a second learner, rather than to abandon the boundary hypothesis.
+
+\section{Iteration 2}
+
+\subsection{Why this iteration ran what it ran}
+
+Six items from the iteration-1 review shaped the experiments in this iteration. The experiment 2 mini run, which trained tokenizers on 1,000,000 words, was executed in iteration 1 but was never reported, and its unigram-minus-BPE sign at vocabulary sizes 4,000, 16,000 and 32,000 differs from the full run. Experiment 2 also trained tokenizers on text that still contained held-out type occurrences. Because the tokenizer text was not cross-fitted, the positive readings at vocabulary sizes 16,000 and 32,000 and the token-count reading at 32,000 cannot be separated from leak. Table 3's shuffled-count control came from a permuted-label script, not from the main method, and the report did not say so. The full run of experiment 2 recorded a partial correlation of $+0.40$, a singular combined interval and a consistency claim, all omitted from the report. The literature review cited three sources that were not cited in the report, and the review was not itself cited. The positive observations had not been compared with the nearest published work.
+
+The claim threshold stayed at $+0.02$. Confirming the hypothesis now requires the unigram-minus-BPE difference to reach at least $+0.02$ with a 95\% bootstrap confidence interval above zero, at every vocabulary size and every tokenizer-training size, with the same sign throughout. The design also requires cross-fitted tokenizer text, a random-cut control matched on piece count, and two learners. No single output produced in this iteration met all of these conditions. Experiment 4 covers four vocabulary sizes, two tokenizer-training sizes and two learners, but removes only held-out rare types from the tokenizer text, leaving a partial leak for common-band types. Experiment 6 is cross-fitted with two tokenizer-training sizes and two learners, but covers only vocabulary sizes 8,000 and 16,000. Experiment 5 is cross-fitted on Project Gutenberg text with two vocabulary sizes and ridge regression only.
+
+\subsection{Experiment 4: cross-fitted rare-band test at four vocabulary sizes and two learners}
+
+We took all WikiText-103 \cite{merity} word types that are lowercase, at least two characters long and appear three or more times in the training set, giving 218,224 types. These were split into a common band (rank 1 to 1,000) and a rare band of 217,224 types (rank above 1,000). The held-out types were divided into two halves balanced by band, with 108,612 rare types in each half. For each half, the tokenizer-training text is the WikiText-103 raw training corpus with every occurrence of the rare types of that half removed. Dropping these types was verified to give zero rare held-out types in each 50 MB text file. Byte-pair encoding (BPE) \cite{sennrich} and unigram language-model \cite{kudo2018} tokenizers were trained with SentencePiece \cite{kudo2018sp} at vocabulary sizes 4,000, 8,000, 16,000 and 32,000. Each tokenizer was trained on 10 MB and on 50 MB of the filtered text.
+
+The character-level predictor is a 5-gram model with Kneser-Ney smoothing \cite{kneser} at discount 0.75. Four feature conditions were compared, all predicting log word count. The base uses word length and piece count, and the second adds the character Kneser-Ney score. The third adds tokenizer boundary features, and the fourth replaces them with random cuts matched on piece count and averaged over five seeds. Each condition was fitted with ridge regression (alpha grid 0.1, 1, 10, 100) and with \texttt{HistGradientBoosting} (four hyperparameter settings). 2,000 bootstrap resamples were drawn per cell. The decision rule was written before scoring. It requires all 16 cells to show a mean-of-halves unigram-minus-BPE Spearman rank correlation difference of at least $+0.02$, with the bootstrap lower bound above zero and the same sign.\footnote{Code: \url{https://github.com/ai-inventor-papers/ai-invention-ffe51d-tokenizer-choice-and-word-frequency/tree/main/round-2/experiment-4}}
+
+The table below settles whether the rare-band unigram-minus-BPE difference meets the threshold at every vocabulary size, tokenizer-training size and learner. The row marked ``10MB, 32000, ridge'' is the unigram cell whose run realised fewer pieces than requested: the run log records that a 32,000-piece unigram model failed with the message that the vocabulary size must be at most 22,443 for that text, so the 10 MB, 32,000 unigram cell is reported with that realised size (22,443 pieces) and not as 32,000.
+
+\begin{table}[H]
+\centering
+\caption{Experiment 4 (iteration 2, \texttt{gen\_art\_experiment\_4}), the 16 cells of the cross-fitted design, rare band. Tokenizer-training size, vocabulary size and learner. Unigram minus BPE is the mean of two halves. Intervals: 95\% bootstrap (2,000 resamples). Boundary gains over the length-piece-character baseline and over random cuts are given as BPE / unigram. Common band $\rho$ is BPE / unigram, two-half mean, and is exposed to a partial leak (see text).}
+\label{tab:e4}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llllllllll}
+\toprule
+Size & Vocab & Learner & Unigram minus BPE, rare & 95\% CI & Sign & Passes rule & Boundary over length+piece+KN gain (BPE / unigram) & Boundary over random-cut gain (BPE / unigram) & Common band $\rho$ (BPE / unigram) \\
+\midrule
+10MB & 4000 & ridge & -0.0126 & [-0.0153, -0.0099] & - & no & -0.0127 / -0.0050 & -0.0045 / -0.0054 & -0.316 / -0.099 \\
+10MB & 4000 & hgb & -0.0037 & [-0.0053, -0.0022] & - & no & +0.0012 / +0.0020 & +0.0014 / +0.0023 & -0.277 / +0.084 \\
+10MB & 8000 & ridge & -0.0119 & [-0.0150, -0.0087] & - & no & -0.0120 / -0.0067 & -0.0019 / -0.0059 & -0.323 / -0.101 \\
+10MB & 8000 & hgb & -0.0093 & [-0.0113, -0.0075] & - & no & +0.0003 / +0.0043 & +0.0007 / +0.0049 & -0.174 / +0.085 \\
+10MB & 16000 & ridge & +0.0052 & [+0.0018, +0.0085] & + & no & -0.0012 / -0.0047 & +0.0012 / -0.0030 & -0.323 / -0.096 \\
+10MB & 16000 & hgb & -0.0218 & [-0.0241, -0.0196] & - & no & +0.0002 / +0.0048 & +0.0005 / +0.0052 & -0.118 / +0.079 \\
+10MB & 32000 (unigram realised 22,443) & ridge & +0.0127 & [+0.0095, +0.0160] & + & no & +0.0071 / -0.0034 & +0.0063 / -0.0019 & -0.316 / -0.097 \\
+10MB & 32000 (unigram realised 22,443) & hgb & -0.0201 & [-0.0223, -0.0176] & - & no & -0.0001 / +0.0029 & +0.0005 / +0.0038 & -0.059 / +0.073 \\
+50MB & 4000 & ridge & -0.0134 & [-0.0158, -0.0110] & - & no & -0.0077 / -0.0037 & -0.0035 / -0.0033 & +0.276 / -0.126 \\
+50MB & 4000 & hgb & -0.0030 & [-0.0044, -0.0015] & - & no & +0.0012 / +0.0016 & +0.0015 / +0.0018 & +0.424 / +0.105 \\
+50MB & 8000 & ridge & -0.0185 & [-0.0214, -0.0155] & - & no & -0.0142 / -0.0040 & -0.0021 / -0.0069 & -0.323 / -0.170 \\
+50MB & 8000 & hgb & -0.0042 & [-0.0059, -0.0025] & - & no & +0.0003 / +0.0037 & +0.0005 / +0.0042 & -0.231 / +0.018 \\
+50MB & 16000 & ridge & -0.0038 & [-0.0072, -0.0004] & - & no & -0.0038 / +0.0003 & +0.0002 / -0.0028 & -0.324 / -0.160 \\
+50MB & 16000 & hgb & -0.0162 & [-0.0185, -0.0139] & - & no & -0.0001 / +0.0083 & +0.0008 / +0.0088 & -0.142 / +0.041 \\
+50MB & 32000 & ridge & +0.0297 & [+0.0260, +0.0332] & + & yes & +0.0045 / +0.0037 & +0.0020 / +0.0011 & -0.322 / -0.155 \\
+50MB & 32000 & hgb & -0.0305 & [-0.0332, -0.0275] & - & no & +0.0000 / +0.0015 & +0.0010 / +0.0023 & -0.085 / +0.038 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figures/fig4_v0.pdf}
+\caption{Forest plot of the unigram-minus-BPE Spearman correlation difference across 16 tokenizer-learner cells, where 13 of 16 points are negative and only one meets the pre-set reporting threshold. Error bars are 95\% bootstrap intervals (paired, 2000 resamples over held-out items). The dashed line marks zero.}
+\label{fig:e4}
+\end{figure}
+
+Of the 16 cells, 13 are negative and 3 are positive. All three positive cells use ridge regression: at 10 MB vocabulary 16,000 ($+0.0052$), 10 MB vocabulary 32,000 ($+0.0127$) and 50 MB vocabulary 32,000 ($+0.0297$). All eight HistGradientBoosting cells are negative, from $-0.0030$ to $-0.0305$. The sign depends on the learner: at each of the three settings where ridge is positive, HistGradientBoosting is negative. The 50 MB ridge cell at vocabulary 32,000 is the only one that meets the threshold, at $+0.0297$ with a 95\% interval of $[+0.0260, +0.0332]$, but the rule requires all 16 cells to pass, so it fails.
+
+The boundary gain over random cuts is mixed. For BPE under ridge it ranges from $-0.0045$ to $+0.0063$ with no consistent sign, and under HistGradientBoosting it is uniformly small and positive, at $+0.0005$ to $+0.0015$. For unigram tokenizers, the ridge gain over random cuts is negative in seven of eight cells. HistGradientBoosting gives positive unigram gains in all eight cells, at $+0.0018$ to $+0.0088$.
+
+A partial leak remains in this design. The output removed only the rare types of each half from the tokenizer-training text, because removing all held-out types (common-band and rare-band together) would have discarded about 45\% of the corpus. Dropping only the rare types took 16.7\% and 16.9\% of scanned tokens. Common-band held-out types stayed in the tokenizer-training text, so the common-band values are affected. Common-band Spearman correlation for unigram tokenizers is negative in all eight ridge cells and positive in all eight HistGradientBoosting cells. For BPE it is negative in 14 of 16 cells and positive only in the two 50 MB, 4,000-vocabulary cells. These numbers are not evidence, because the common-band check fails and the values are exposed to leak.
+
+The result is NULL. One of 16 cells passes the pre-specified rule.
+
+\subsection{Experiment 5: Gutenberg replication, cross-fitted}
+
+We drew 50 public-domain texts from Project Gutenberg, selected by a fixed random seed from a pool of 62,013 English texts. The rare band has 26,970 types (rank above 1,000 in the Gutenberg vocabulary). The predictor was trained on 193,287 WikiText-103 types. Tokenizers were trained on 50 MB of WikiText text with the rare-band types removed, and the number of rare-type occurrences in the tokenizer text was verified to be zero. Vocabulary sizes are 8,000 and 16,000, both realised exactly. The learner is ridge regression with alpha chosen by 5-fold cross-validation on the predictor population.
+
+Five feature conditions were compared. The first is the character Kneser-Ney 5-gram score alone. The second uses word length and piece count. The third combines the character score with length and piece count. The fourth adds tokenizer boundary features to the combined condition. The fifth replaces boundary features with random cuts averaged over five seeds. The decision rule requires the boundary condition's unigram-minus-BPE difference to reach $+0.02$ with the bootstrap lower bound above zero in both vocabulary cells, the same sign, and boundary gains over random cuts positive for both tokenizers.
+
+The record's own wording for this design is ``leak-free''. That label is corrected here (see Section~\ref{sec:labels}): held-out type occurrences are removed from the tokenizer text, but the predictor-population types are not, so piece counts for training words and for scored words are produced under different conditions.\footnote{Code: \url{https://github.com/ai-inventor-papers/ai-invention-ffe51d-tokenizer-choice-and-word-frequency/tree/main/round-2/experiment-5}}
+
+\begin{table}[H]
+\centering
+\caption{Experiment 5 (iteration 2, \texttt{gen\_art\_experiment\_5}), per-condition Spearman rank correlation on 26,970 Gutenberg rare types at vocabulary sizes 8,000 and 16,000, with 95\% bootstrap confidence intervals where applicable.}
+\label{tab:e5cond}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Condition & 8k Spearman & 8k 95\% CI & 16k Spearman & 16k 95\% CI \\
+\midrule
+C0 character KN 5-gram only & 0.0887 & [0.0765, 0.1004] & 0.0887 & [0.0766, 0.1007] \\
+C1 length + piece count, BPE & 0.1706 & [0.1587, 0.1825] & 0.1632 & [0.1516, 0.1740] \\
+C1 length + piece count, unigram & 0.1369 & [0.1252, 0.1486] & 0.1294 & [0.1177, 0.1411] \\
+C2 KN + length + piece count, BPE & 0.2232 & [0.2116, 0.2346] & 0.2055 & [0.1931, 0.2166] \\
+C2 KN + length + piece count, unigram & 0.2035 & [0.1922, 0.2151] & 0.1889 & [0.1770, 0.2008] \\
+C3 C2 + boundary gaps, BPE & 0.2273 & [0.2156, 0.2385] & 0.2111 & [0.1991, 0.2220] \\
+C3 C2 + boundary gaps, unigram & 0.2059 & [0.1944, 0.2173] & 0.1900 & [0.1782, 0.2011] \\
+C4 C2 + random cuts, BPE (mean of 5 seeds) & 0.2276 & n/a (mean of seeds) & 0.2147 & n/a (mean of seeds) \\
+C4 C2 + random cuts, unigram (mean of 5 seeds) & 0.2048 & n/a (mean of seeds) & 0.1906 & n/a (mean of seeds) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Experiment 5 (iteration 2, \texttt{gen\_art\_experiment\_5}), contrasts between conditions. The pre-specified contrast is the unigram-minus-BPE difference on the boundary condition (C3); the table also gives the boundary gains over random cuts. Intervals: 95\% bootstrap.}
+\label{tab:e5contrast}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Contrast & 8k point & 8k 95\% CI & 16k point & 16k 95\% CI \\
+\midrule
+Unigram minus BPE, C3 (pre-specified) & -0.0214 & [-0.0298, -0.0126] & -0.0211 & [-0.0305, -0.0118] \\
+Unigram minus BPE, C4 mean (exploratory) & -0.0228 & [-0.0310, -0.0143] & -0.0241 & [-0.0336, -0.0148] \\
+BPE boundary gain over C2 & +0.0041 & [-0.0003, +0.0084] & +0.0056 & [+0.0014, +0.0100] \\
+BPE random-cut gain over C2 & +0.0044 & [+0.0026, +0.0063] & +0.0092 & [+0.0074, +0.0109] \\
+BPE boundaries over random cuts & -0.0003 & [-0.0039, +0.0033] & -0.0036 & [-0.0074, +0.0002] \\
+Unigram boundary gain over C2 & +0.0024 & [-0.0023, +0.0070] & +0.0011 & [-0.0033, +0.0056] \\
+Unigram random-cut gain over C2 & +0.0012 & [-0.0012, +0.0036] & +0.0016 & [-0.0009, +0.0041] \\
+Unigram boundaries over random cuts & +0.0011 & [-0.0024, +0.0049] & -0.0005 & [-0.0040, +0.0030] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The shuffled-label control at vocabulary 8,000 used 200 permuted label sets, with a mean of $+0.00020$, SD 0.00480, 2.5 to 97.5 percentile range $-0.0090$ to $+0.0085$, and a share at or above $+0.02$ of 0.000. The bootstrap on the shuffled-label control difference was $-0.0003$ with interval $[-0.0088, +0.0084]$. At vocabulary 16,000, 200 permuted label sets gave a mean of $-0.00004$, SD 0.00502, range $-0.0107$ to $+0.0082$, and a share at or above $+0.02$ of 0.000. The bootstrap on the shuffled-label control difference at 16,000 was $+0.0103$ with interval $[+0.0003, +0.0203]$. The verification file (\texttt{verification.json}, re-derived with \texttt{scipy.stats.spearmanr}) reports this interval as excluding zero. The output summary does not mention it. If the shuffled-label control itself produces a difference from zero, the scoring population is not neutral and the contrast is harder to interpret. This is unresolved.
+
+Both pre-specified cells are negative ($-0.0214$ at vocabulary 8,000 and $-0.0211$ at 16,000), with intervals entirely below zero. The boundary gain over random cuts is at or below zero for both tokenizers at both vocabulary sizes in the BPE case, and all four boundary-over-random-cut intervals cross zero.
+
+The result is NOT confirmed. The difference is negative in both cells, and the boundary gain over random cuts is about zero.
+
+\subsection{Experiment 6: all word types, two folds, cross-fitted}
+
+This experiment evaluates the full WikiText-103 vocabulary with cross-fitting. We used 218,224 word types (lowercase runs of two or more letters with count 3 or more), split into 1,000 common-band and 217,224 rare-band types. Two folds of 109,112 test types each were created, with 500 common-band types in each fold. For each fold, the tokenizer-training text is the corpus with that fold's test-type occurrences removed. The checks in \texttt{checks.json} confirm zero test-type occurrences in every tokenizer text file. The corpus removed fraction was 45.2\% for fold 0 and 54.4\% for fold 1. Tokenizer-training sizes are 10 MB and 50 MB, and vocabulary sizes are 8,000 and 16,000, both realised exactly. This experiment covers only two of the four planned vocabulary sizes; 4,000 and 32,000 are not included.
+
+The learners are ridge regression (alpha chosen per cell) and \texttt{HistGradientBoosting} with one fixed setting (learning rate 0.1, 200 iterations, 31 leaves, no inner grid). The fixed setting is a deviation from the plan, which called for a grid search. The character-level predictor is a 5-gram model with Kneser-Ney smoothing at discount 0.75. Random cuts were averaged over five seeds. The shuffled-label control retrains the predictor on permuted training targets, averaged over three permutation seeds. 2,000 bootstrap resamples were drawn per cell. Ten conditions were compared. The base is word length plus the character Kneser-Ney score. Adding the unigram or BPE piece count gives two intermediate conditions. The full models add either boundary features or random cuts for each tokenizer type. Two conditions drop the character score and use only length and piece count, one per tokenizer. The unigram-minus-BPE difference in the rare band is positive in all eight cells.\footnote{Code: \url{https://github.com/ai-inventor-papers/ai-invention-ffe51d-tokenizer-choice-and-word-frequency/tree/main/round-2/experiment-6}}
+
+The condition columns in the table below are the run's own labels: A0 is the base (length plus character score); A1u and A1b add the unigram and BPE piece count; A2 and A3 are the BPE and unigram full models with boundary features, in the run's order; A4 and A5 are the random-cut and length-piece variants; A6u and A6b drop the character score and keep length and piece count for unigram and BPE; P is the shuffled-label control.
+
+\begin{table}[H]
+\centering
+\caption{Experiment 6 (iteration 2, \texttt{gen\_art\_experiment\_6}), rare-band Spearman for each condition, eight cells (training-text size, vocabulary size, learner), including the shuffled-label control P.}
+\label{tab:e6arms}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Cell (size MB, vocab, learner) & A0 & A1u & A1b & A2 & A3 & A4 & A5 & A6u & A6b & P \\
+\midrule
+10MB\_\allowbreak{}v8000\_\allowbreak{}ridge & 0.3106 & 0.2811 & 0.2992 & 0.2843 & 0.2988 & 0.2848 & 0.3029 & 0.2103 & 0.2453 & -0.0546 \\
+10MB\_\allowbreak{}v8000\_\allowbreak{}hgb & 0.3473 & 0.3359 & 0.3489 & 0.3400 & 0.3498 & 0.3365 & 0.3493 & 0.2192 & 0.2513 & -0.0022 \\
+10MB\_\allowbreak{}v16000\_\allowbreak{}ridge & 0.3106 & 0.2862 & 0.2764 & 0.2916 & 0.2797 & 0.2898 & 0.2808 & 0.2255 & 0.2433 & -0.0593 \\
+10MB\_\allowbreak{}v16000\_\allowbreak{}hgb & 0.3473 & 0.3170 & 0.3439 & 0.3208 & 0.3439 & 0.3179 & 0.3443 & 0.2320 & 0.2516 & -0.0044 \\
+50MB\_\allowbreak{}v8000\_\allowbreak{}ridge & 0.3106 & 0.2723 & 0.3020 & 0.2764 & 0.3010 & 0.2771 & 0.3058 & 0.1942 & 0.2465 & -0.0441 \\
+50MB\_\allowbreak{}v8000\_\allowbreak{}hgb & 0.3473 & 0.3417 & 0.3484 & 0.3459 & 0.3493 & 0.3422 & 0.3486 & 0.2022 & 0.2523 & -0.0059 \\
+50MB\_\allowbreak{}v16000\_\allowbreak{}ridge & 0.3106 & 0.2670 & 0.2716 & 0.2749 & 0.2764 & 0.2718 & 0.2760 & 0.2173 & 0.2428 & -0.0105 \\
+50MB\_\allowbreak{}v16000\_\allowbreak{}hgb & 0.3473 & 0.3189 & 0.3400 & 0.3248 & 0.3405 & 0.3196 & 0.3406 & 0.2248 & 0.2507 & 0.0237 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Experiment 6 (iteration 2, \texttt{gen\_art\_experiment\_6}), unigram-minus-BPE contrasts by band, with boundary gains and boundary-over-random-cut differences, for each of eight cells. Rare (primary) is the difference in gain over each tokenizer's piece-count baseline. Intervals: 95\% bootstrap.}
+\label{tab:e6contrast}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllllllllll}
+\toprule
+Cell & Unigram minus BPE, rare (primary) & 95\% CI & Unigram minus BPE, overall & 95\% CI & Unigram minus BPE, common & 95\% CI & Boundary gain U, rare & Boundary gain B, rare & U boundaries over random cuts, rare & B boundaries over random cuts, rare \\
+\midrule
+10MB\_\allowbreak{}v8000\_\allowbreak{}ridge & +0.0036 & [+0.0023, +0.0048] & +0.0035 & [+0.0024, +0.0048] & -0.0363 & [-0.0639, -0.0113] & +0.0032 & -0.0003 & -0.0005 & -0.0040 \\
+10MB\_\allowbreak{}v8000\_\allowbreak{}hgb & +0.0032 & [+0.0026, +0.0039] & +0.0033 & [+0.0026, +0.0039] & -0.0050 & [-0.0192, +0.0093] & +0.0041 & +0.0009 & +0.0035 & +0.0005 \\
+10MB\_\allowbreak{}v16000\_\allowbreak{}ridge & +0.0022 & [+0.0007, +0.0036] & +0.0021 & [+0.0007, +0.0035] & -0.0344 & [-0.0667, -0.0049] & +0.0055 & +0.0033 & +0.0018 & -0.0011 \\
+10MB\_\allowbreak{}v16000\_\allowbreak{}hgb & +0.0038 & [+0.0029, +0.0046] & +0.0039 & [+0.0031, +0.0048] & -0.0108 & [-0.0236, +0.0017] & +0.0037 & -0.0000 & +0.0029 & -0.0004 \\
+50MB\_\allowbreak{}v8000\_\allowbreak{}ridge & +0.0052 & [+0.0039, +0.0063] & +0.0052 & [+0.0041, +0.0064] & -0.0378 & [-0.0625, -0.0138] & +0.0041 & -0.0011 & -0.0007 & -0.0048 \\
+50MB\_\allowbreak{}v8000\_\allowbreak{}hgb & +0.0034 & [+0.0027, +0.0041] & +0.0034 & [+0.0028, +0.0041] & -0.0104 & [-0.0256, +0.0063] & +0.0042 & +0.0008 & +0.0038 & +0.0007 \\
+50MB\_\allowbreak{}v16000\_\allowbreak{}ridge & +0.0032 & [+0.0018, +0.0046] & +0.0031 & [+0.0017, +0.0045] & -0.0306 & [-0.0620, -0.0022] & +0.0080 & +0.0048 & +0.0032 & +0.0003 \\
+50MB\_\allowbreak{}v16000\_\allowbreak{}hgb & +0.0055 & [+0.0047, +0.0062] & +0.0056 & [+0.0047, +0.0064] & -0.0143 & [-0.0269, -0.0012] & +0.0059 & +0.0004 & +0.0052 & -0.0002 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figures/fig5_v0.pdf}
+\caption{Each row is a unigram-minus-BPE Spearman difference on the rare band, with symmetric 95\% intervals. Experiment~6 rows show the difference in gain over each tokenizer's piece-count baseline. Experiment~5 rows show the pre-specified boundary-condition difference (C3). The two experiments differ in corpus and learner set and are not directly comparable. Neither reaches the pre-registered $+0.02$ margin.}
+\label{fig:e56}
+\end{figure}
+
+The rare-band unigram-minus-BPE difference is positive in all eight cells, with values from $+0.0022$ to $+0.0055$, and every 95\% confidence interval excludes zero. The $+0.02$ threshold is not met in any cell. The common-band difference is negative in every cell, from $-0.0050$ to $-0.0378$. For ridge, all four common-band intervals exclude zero. For HistGradientBoosting, three of four common-band intervals cross zero.
+
+The boundary gain over random cuts for BPE under ridge is at or below zero in three of four cells ($-0.0040$ at 10 MB vocabulary 8,000, $-0.0011$ at 10 MB vocabulary 16,000, $-0.0048$ at 50 MB vocabulary 8,000), with $+0.0003$ at 50 MB vocabulary 16,000. Under HistGradientBoosting, BPE boundary gains are near zero and mixed in sign. For unigram tokenizers under HistGradientBoosting, boundary gains over random cuts are positive in all four cells shown in the table ($+0.0005$ to $+0.0052$ in the table's columns). Under ridge, the unigram boundary gain over random cuts is mixed ($-0.0005$ and $-0.0007$ at the two 8,000-vocabulary cells, $+0.0018$ and $+0.0032$ at the two 16,000-vocabulary cells).
+
+A problem with no explanation appears in every cell. Adding piece count to the length-and-character-score condition lowers the rare-band Spearman rather than raising it. At 10 MB vocabulary 8,000, the length-and-character-score condition reaches 0.311 under ridge, but adding the unigram piece count drops it to 0.281. Under HistGradientBoosting the same pair is 0.347 and 0.336. The output does not explain this, and it is open.
+
+A level gap persists against the earlier iterations. The ridge BPE boundary model at 10 MB vocabulary 8,000 gives a rare-band Spearman of 0.299, below experiment 1's ridge value of 0.333 and experiment 2's value of 0.378 at the same vocabulary size. Experiment 4 gives 0.286 and 0.291 for its two halves at the same cell, so the gap is not specific to experiment 6. It is unresolved.
+
+Shuffled-label control values range from $-0.059$ (ridge) to $+0.024$ (HistGradientBoosting at 50 MB vocabulary 16,000). The positive $+0.0237$ value is above the pre-specified $+0.02$ threshold, and it is one of 8 placebo values. The control is therefore not neutral in every cell, and the iteration-2 review asked that this be stated.
+
+\subsection{Earlier runs the record did not report}
+\label{sec:earlier}
+
+\subsubsection{Experiment 2 mini run (1,000,000 tokenizer words)}
+
+Experiment 2's main run used the full training corpus to train tokenizers. A mini run trained tokenizers on only 1,000,000 words (13,691 lines) and was executed in iteration 1 but never reported. It matters because the sign of the boundary gain at three of four vocabulary sizes differs from the full run. The mini run used 13,849 test types (500 common-band, 13,349 rare-band) and 13,849 training types, with a 6-gram Kneser-Ney model at discount 0.9 (chosen by a 10\% dev split), ridge regression at alpha 10, five random-cut seeds, 200 bootstrap resamples and 40,320 permutations.
+
+\begin{table}[H]
+\centering
+\caption{Experiment 2 (iteration 1, mini run within \texttt{gen\_art\_experiment\_2}): unigram-minus-BPE boundary gain $G$ at four vocabulary sizes, mini run (1,000,000 tokenizer words) against full run (10,000,260 tokenizer words). The sign agrees only at vocabulary 8,000.}
+\label{tab:e2sign}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcc}
+\toprule
+Vocab & Unigram minus BPE, $G$, mini run & Unigram minus BPE, $G$, full run \\
+\midrule
+4000 & +0.0413 & -0.0035 \\
+8000 & +0.0058 & +0.0036 \\
+16000 & -0.0860 & +0.0148 \\
+32000 & -0.0969 & +0.0123 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Experiment 2 mini run (iteration 1, within \texttt{gen\_art\_experiment\_2}): per-tokenizer alignment, rare-band Spearman, boundary gain $G$ with 95\% bootstrap interval, random-cut control $C$, and $G-C$. The alignment $R^2$ spans 0.9919 to 0.9978, a range of 0.006, too narrow to identify any relationship with the boundary gain.}
+\label{tab:e2mini}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llllllll}
+\toprule
+Tokenizer & Vocab & Alignment $R^2$ (mini) & Boundary rare Spearman (mini) & $G$ [95\% CI] (mini) & $C$ (mini) & $G-C$ (mini) \\
+\midrule
+bpe & 4000 & 0.9972 & 0.3917 & +0.0835 [+0.0736, +0.0940] & +0.0822 & +0.0013 \\
+bpe & 8000 & 0.9964 & 0.4794 & +0.1729 [+0.1611, +0.1828] & +0.1699 & +0.0030 \\
+bpe & 16000 & 0.9919 & 0.5408 & +0.2286 [+0.2182, +0.2410] & +0.2313 & -0.0028 \\
+bpe & 32000 & 0.9927 & 0.5180 & +0.2094 [+0.1975, +0.2197] & +0.2085 & +0.0008 \\
+unigram & 4000 & 0.9978 & 0.4333 & +0.1248 [+0.1126, +0.1353] & +0.1238 & +0.0010 \\
+unigram & 8000 & 0.9945 & 0.4856 & +0.1787 [+0.1665, +0.1893] & +0.1761 & +0.0026 \\
+unigram & 16000 & 0.9932 & 0.4490 & +0.1426 [+0.1329, +0.1526] & +0.1395 & +0.0031 \\
+unigram & 32000 & 0.9928 & 0.4182 & +0.1125 [+0.1029, +0.1231] & +0.1087 & +0.0037 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figures/fig6_v0.pdf}
+\caption{Difference in Spearman $\rho$ gain on rare words between unigram and BPE boundary features across four vocabulary sizes, for the full run (blue, 10M tokenizer words) and mini run (amber, 1M tokenizer words). The two runs disagree in sign at three of four sizes, so the direction of the difference is not stable. Bars are point values without confidence intervals.}
+\label{fig:e2mini}
+\end{figure}
+
+The mini run's primary Spearman rank correlation is $-0.643$ (two-sided $p$ 0.096). The partial correlation of the alignment score and the boundary gain given log vocabulary size is $-0.379$. Within BPE ($n=4$) the rank correlation is $-1.0$, and within unigram ($n=4$) it is $+0.4$. Sensitivity values are $-0.524$ at rank cut 500 and $-0.548$ at rank cut 2,000.
+
+The mini run's unigram-minus-BPE boundary gains are $+0.0413$ at vocabulary 4,000, $+0.0058$ at 8,000, $-0.0860$ at 16,000 and $-0.0969$ at 32,000. The full run gives $-0.0035$, $+0.0036$, $+0.0148$ and $+0.0123$. The two agree in sign only at vocabulary 8,000. The full run's primary Spearman is $-0.714$ (two-sided $p$ 0.058) with a partial correlation of $+0.401$. Its combined 95\% interval is $(-0.714, -0.714)$, singular with zero width, so it gives no evidence about consistency. The \texttt{notes.md} claim that the rank order was stable across 1,000 bootstrap resamples is not supported, because the combined interval collapsed and the bootstrap counts were not saved. The two-sided $p$-value of 0.058 is not below 0.05.
+
+The experiment 2 full run remains not cross-fitted, and the record gives no reason for not cross-fitting it.
+
+\subsubsection{Experiment 1 reruns, experiment 3 sample run}
+
+Experiment 1 included three test runs that wrote three-example files and were not used. The full\_\allowbreak{}run\_\allowbreak{}v2 and full\_\allowbreak{}run\_\allowbreak{}v3 are full reruns that reproduce the same headline values (Spearman $-0.0130$ at vocabulary 8,000 and $-0.0105$ at vocabulary 16,000) and the same sensitivity values (discount 0.5 gives $-0.0132$; discount 0.9 gives $-0.0128$). The full\_\allowbreak{}run\_\allowbreak{}v3 is the final run that wrote the output files.
+
+Experiment 3 included a sample run of one split and 1,000 examples that ran in 86 seconds as a pipeline check. Its numbers are not used. The final output is the run whose log ends with the write of \texttt{method\_\allowbreak{}out.json}, with full, mini and sample results.
+
+\subsubsection{Experiment 4 run history}
+
+The experiment 4 run includes a failed first process, a second full run and a mini check (\texttt{mini\_\allowbreak{}check.json}). The failed 10 MB, 32,000 unigram model is the one recorded above with its realised size. The second full run is the one reported in Table~\ref{tab:e4}.
+
+\subsection{Review response}
+
+\begin{itemize}
+\item The mini run of experiment 2 is reported above with its full detail and its sign change at three of four vocabulary sizes.
+\item The leak in experiment 2 and the token-count reading at 32,000 cannot be separated. The experiment 2 full run remains not cross-fitted, and its positive values at vocabulary sizes 16,000 and 32,000 are not used to confirm or rule out the hypothesis.
+\item The control for Table~\ref{tab:e1control} was verified. \texttt{recheck\_\allowbreak{}headline.py} and \texttt{results/recheck\_\allowbreak{}headline.json} show that the control used permuted test labels, and the headline values equal the rare-band contrast values to four places.
+\item The partial correlation, singular interval and consistency claim of experiment 2 are reported above.
+\item The literature review cited three sources that were not cited in the report (its sources 1, 4 and 6). They are not relied on in this iteration.
+\item The comparison with published work is in Section~\ref{sec:findings}, with He, Zeng and Jiang 2025 \cite{he2025} and Zouhar et al. 2023 \cite{zouhar} as the nearest published neighbours.
+\item In experiment 2, a 10\% dev split chose the Kneser-Ney order, a planned validation split was not used, and the record does not say what it was planned for.
+\item The normalisation-check change in experiment 3 is recorded above, where the check tests exact conditional normalisation instead of total string mass up to length 4.
+\item The file \texttt{band\_\allowbreak{}a\_\allowbreak{}diagnostic.txt} is cited in the iteration-1 corrections and reports a common-band test correlation of $-0.268$ between the character score per character and log count.
+\item The shuffled-label control sentence in experiment 2 is corrected, because the earlier report named the shuffled-label control as the random-cut control.
+\end{itemize}
+
+\subsection{Findings and hypothesis status after iteration 2}
+\label{sec:findings}
+
+The pre-specified threshold of $+0.02$ is not reached in any design. Experiment 4 passes it in one of 16 cells. Experiments 5 and 6 do not reach it in any cell.
+
+The sign of the unigram-minus-BPE difference is not stable across designs. It is positive in experiment 6 (WikiText, held-out type occurrences removed from tokenizer text), mixed in experiment 4 (WikiText, partial removal), and negative in experiment 5 (Gutenberg, same removal rule as experiment 6 but on a second corpus). Experiment 5 and experiment 6 differ in corpus, predictor population and learner grid, so the sign difference between them is confounded, and a leak-only explanation is not the only candidate.
+
+The nearest published work addresses different questions. He, Zeng and Jiang 2025 \cite{he2025} argue that vocabulary size should be chosen by Zipfian alignment of token frequencies, scored on downstream task performance, but do not predict word frequency with a character model. Zouhar et al. 2023 \cite{zouhar} define a tokenizer-efficiency measure related to downstream performance but do not evaluate word-frequency prediction.
+
+Each positive observation has a specific status after this iteration. Experiment 6 gives a rare-band difference of $+0.002$ to $+0.006$ in all eight cells. The matched random-cut control is in the same tables: the BPE boundary gain over random cuts is at or below zero in most ridge cells, so the boundary mechanism is not shown, and the effect is not confirmed. Experiment 4 gives $+0.0297$ in one ridge cell and $+0.0052$ and $+0.0127$ in two others, all with partial leak; the sign flips with the learner, so the effect is not confirmed. Experiment 2 gives $+0.0148$ and $+0.0123$ at vocabulary sizes 16,000 and 32,000; these are not cross-fitted, and the mini run reverses the sign at both sizes, so they are not confirmed. Experiment 3 from iteration 1 gives $+0.0046$ and $+0.0094$ with out-of-domain tokenizers and is not confirmed.
+
+Three lines of investigation are dead ends. The common-band comparison fails its check and is leak-exposed in experiment 4. The Zipf-alignment statistic from experiment 2 is not identifiable in the full run, because the combined interval is singular; in the mini run the statistic is $-0.643$, but the alignment $R^2$ spans only 0.006, too narrow to identify any relationship. The token-count alternative cannot be separated from leak at the 32,000 reading in experiment 2, and experiment 3 rejects it.
+
+The hypothesis status after iteration 2 is not confirmed, with confidence lowered. There is no effect at the pre-specified size. A small positive difference exists in one WikiText design (experiment 6), but sign instability across designs prevents confirming the hypothesis. The iteration-2 hypothesis update moved to \emph{deepen} with an evidence state of \emph{lead} and a confidence change recorded as decreased. The review scored the record 5.
+
+\subsection{Corrections recorded in this report}
+\label{sec:labels}
+
+The iteration-2 review identified three labelling problems that this report corrects in place.
+
+First, experiments 5 and 6 were described as ``leak-free''. In both, the held-out (scored) type occurrences are removed from the tokenizer text, but the predictor-population types are not. Piece counts for the training words and for the scored words are therefore produced under different conditions. The phrase ``leak-free'' is withdrawn, and the sign-instability argument above is stated with this qualification. The review also asked that ``the one consistently positive design'' not be treated as evidence for a real effect unless a check supports it. The check the review proposed, removing predictor types from the tokenizer text as well, has not been run. The positive experiment 6 result therefore stands as an observation under an asymmetric design.
+
+Second, the shuffled-label placebo was described as near zero for gradient boosting. Experiment 6's 50 MB, 16,000 placebo is $+0.0237$, above the $+0.02$ threshold, and experiment 5's 16,000 placebo interval excludes zero. The placebo is therefore not neutral in every cell.
+
+Third, the iteration-1 hypothesis-status paragraph described the token-count alternative as holding in experiment 2 at 32,000. That reading is exposed to the leak path and is not used as evidence here.
+
+\section{Bookkeeping}
+
+The table below is the run's trajectory log, one row per iteration. The ledger spend column is the billed LLM, tool and container spend so far, cumulative through each iteration. It excludes the compute-rental time of the orchestrator, which is usually the larger share of a long run, so it is not the run's total cost. The values are copied from the log with floating-point tails dropped after the seventh decimal place.
+
+\begin{table}[H]
+\centering
+\caption{Run bookkeeping by iteration, from the run's trajectory log. Move is the hypothesis update; review score is the reviewer's score for the iteration's record; results executed is whether any experiment ran in the iteration; ledger spend is cumulative through the iteration and excludes compute-rental time.}
+\label{tab:bookkeeping}
+\small
+\begin{tabularx}{\linewidth}{lXlcXc}
+\toprule
+Iteration & Hypothesis title & Move & Review score & Results executed & Ledger spend (USD, cumulative) \\
+\midrule
+1 & Tokenizer choice and rare-word frequency & deepen & 4 & yes (experiments 1, 2, 3) & 0.0130434 \\
+2 & Tokenizer choice and rare-word frequency & deepen & 5 & yes (experiments 4, 5, 6) & 0.0219066 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The iteration-1 strands were: the literature review (null, no claim tested), experiment 1 (null), experiment 2 (null; random-segmentation control matches the boundary gain in all eight cells), and experiment 3 (lead; unigram minus BPE of $+0.0046$ at 8,000 and $+0.0094$ at 16,000). The iteration-2 strands were: experiment 4 (null, 13 of 16 cells negative), experiment 5 (null; Gutenberg held-out difference negative, $-0.021$ at both sizes), and experiment 6 (lead; unigram minus BPE $+0.002$ to $+0.006$ in all eight cells).
+
+\section{What the run learned overall, and what is still open}
+
+What the run established is narrow. The pre-specified rule, a rare-band unigram-minus-BPE Spearman difference of at least $+0.02$ with an interval above zero, was not met in any design. The largest sign-stable positive difference is experiment 6, at $+0.002$ to $+0.006$ across eight cells, and it is exposed to the asymmetric exclusion described above. Experiment 5 on a second corpus reverses the sign, at $-0.021$. Boundary identity adds little beyond random cuts matched on piece count, and the character Kneser-Ney score and piece count carry most of the predictive signal that the boundaries are credited with.
+
+What is still open: why the two designs with the same removal rule differ in sign, with experiment 6 positive on WikiText and experiment 5 negative on Gutenberg; whether the sign follows the corpus or the predictor population, which a symmetric-exclusion design would test; why adding piece count lowers rare-band Spearman in every cell of experiment 6; why the ridge boundary model's rare-band Spearman at 10 MB and 8,000 is about 0.29 to 0.30 in experiments 4 and 6 but 0.33 to 0.38 in experiments 1 and 2; whether the experiment 2 mini-versus-full sign flip comes from tokenizer-training size or from the leak path; and whether the experiment 5 shuffled-label control at 16,000 reflects a change in the scoring population.
+
+The iteration records name the next steps that were planned but not run in this round: symmetric-exclusion tokenizer training on WikiText and Gutenberg, a third held-out public corpus, unigram and BPE at matched compression rather than matched vocabulary size, tokenizer training beyond 50 MB, a same-corpus tokenizer sensitivity condition for experiment 3, predictors beyond ridge and gradient boosting, and a check of the tokenization-efficiency literature. None of these were executed in the run.
+
+\section{Artifacts and where their outputs are}
+
+\begin{itemize}
+\item \texttt{gen\_art\_experiment\_1} (iteration 1): \texttt{method.py}, \texttt{full\_\allowbreak{}method\_\allowbreak{}out.json}, \texttt{mini\_\allowbreak{}method\_\allowbreak{}out.json}, \texttt{preview\_\allowbreak{}method\_\allowbreak{}out.json}, \texttt{reproducibility.md}; tables in \texttt{results/} (\texttt{recheck\_\allowbreak{}headline.json}, \texttt{band\_\allowbreak{}a\_\allowbreak{}diagnostic.txt}).
+\item \texttt{gen\_art\_experiment\_2} (iteration 1): \texttt{method.py}, \texttt{full\_\allowbreak{}method\_\allowbreak{}out.json}, \texttt{mini\_\allowbreak{}method\_\allowbreak{}out.json}, \texttt{preview\_\allowbreak{}method\_\allowbreak{}out.json}, \texttt{reproducibility.md}; the mini run is in \texttt{results/mini/}.
+\item \texttt{gen\_art\_experiment\_3} (iteration 1): \texttt{method.py}, \texttt{full\_\allowbreak{}method\_\allowbreak{}out.json}, \texttt{mini\_\allowbreak{}method\_\allowbreak{}out.json}, \texttt{preview\_\allowbreak{}method\_\allowbreak{}out.json}, \texttt{reproducibility.md}.
+\item \texttt{gen\_art\_experiment\_4} (iteration 2): \texttt{method.py}, \texttt{full\_\allowbreak{}method\_\allowbreak{}out.json}, \texttt{mini\_\allowbreak{}method\_\allowbreak{}out.json}, \texttt{preview\_\allowbreak{}method\_\allowbreak{}out.json}, \texttt{reproducibility.md}; the audit re-derivation is in \texttt{audit/}.
+\item \texttt{gen\_art\_experiment\_5} (iteration 2): \texttt{method.py}, \texttt{full\_\allowbreak{}method\_\allowbreak{}out.json}, \texttt{mini\_\allowbreak{}method\_\allowbreak{}out.json}, \texttt{preview\_\allowbreak{}method\_\allowbreak{}out.json}, \texttt{reproducibility.md}; the placebo and bootstrap verification is \texttt{verification.json}.
+\item \texttt{gen\_art\_experiment\_6} (iteration 2): \texttt{method.py}, \texttt{full\_\allowbreak{}method\_\allowbreak{}out.json}, \texttt{mini\_\allowbreak{}method\_\allowbreak{}out.json}, \texttt{preview\_\allowbreak{}method\_\allowbreak{}out.json}, \texttt{reproducibility.md}; per-cell output in \texttt{results/method\_\allowbreak{}out.json}.
+\end{itemize}
+
+The report typesets 17 result tables and one bookkeeping table. The tables were built from the iteration reports and spot-checked against the artifact output files: experiment 1 control and headline values, the experiment 5 verification file and the experiment 6 per-cell output were re-read, and the experiment 4 realised piece count was confirmed in the run log.
+
+\begin{thebibliography}{9}
+\bibitem{sennrich} Rico Sennrich, B. Haddow, Alexandra Birch. Neural Machine Translation of Rare Words with Subword Units. Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pp. 1715--1725, 2016. \url{https://doi.org/10.18653/v1/P16-1162}
+\bibitem{kudo2018} Taku Kudo. Subword Regularization: Improving Neural Network Translation Models with Multiple Subword Candidates. Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pp. 66--75, 2018. \url{https://doi.org/10.18653/v1/P18-1007}
+\bibitem{kudo2018sp} Taku Kudo, John Richardson. SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processing. Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing: System Demonstrations, pp. 66--71, 2018. \url{https://doi.org/10.18653/v1/D18-2012}
+\bibitem{merity} Stephen Merity, Caiming Xiong, James Bradbury, R. Socher. Pointer Sentinel Mixture Models. International Conference on Learning Representations, 2017. \url{https://doi.org/10.48550/arXiv.1609.07843}. The bibliographic record fetched for this entry gives 2016; the venue year, 2017, is used in the text.
+\bibitem{bostrom} Kaj Bostrom, Greg Durrett. Byte Pair Encoding is Suboptimal for Language Model Pretraining. Findings of the Association for Computational Linguistics: EMNLP 2020, pp. 4617--4624, 2020. \url{https://doi.org/10.48550/arXiv.2004.03720}
+\bibitem{kneser} R. Kneser, H. Ney. Improved backing-off for M-gram language modeling. 1995 International Conference on Acoustics, Speech, and Signal Processing, pp. 181--184, 1995. \url{https://doi.org/10.1109/ICASSP.1995.479394}
+\bibitem{he2025} Yanjin He, Qingkai Zeng and Meng Jiang. Pre-trained Models Perform the Best When Token Distributions Follow Zipf's Law. Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing, pp. 27997--28009, 2025. \url{https://doi.org/10.18653/v1/2025.emnlp-main.1421}
+\bibitem{zouhar} Vil\'em Zouhar, Clara Meister, Juan Luis Gastaldi, Li Du, Mrinmaya Sachan and Ryan Cotterell. Tokenization and the Noiseless Channel. Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pp. 5184--5207, 2023. \url{https://doi.org/10.18653/v1/2023.acl-long.284}
+\end{thebibliography}
+
+\end{document}

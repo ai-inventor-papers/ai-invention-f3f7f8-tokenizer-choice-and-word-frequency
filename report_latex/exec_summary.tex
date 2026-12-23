@@ -1,0 +1,76 @@
+\documentclass[10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{url}
+\usepackage{parskip}
+\usepackage{caption}
+
+\captionsetup{font=small,labelfont=bf}
+
+\title{BPE versus unigram tokenization shifts character-model word-frequency predictions by small amounts whose sign varies with design}
+\author{}
+\date{\today}
+
+\begin{document}
+\maketitle
+\sloppy\emergencystretch=3em
+
+\section*{Headline}
+
+The unigram-minus-BPE rare-word Spearman difference does not reach the pre-registered $+0.02$ threshold. The largest difference was $+0.0055$ with a 95\% bootstrap interval of $+0.0047$ to $+0.0062$, the best of eight cells in \texttt{gen\_art\_experiment\_6} in iteration 2. That cell used 50 MB tokenizer text, vocabulary 16,000, gradient boosting, 218,224 WikiText-103 word types, and two-fold cross-fitting. The scope covered vocabulary sizes 8,000 and 16,000 with ridge regression and gradient boosting as learners. The record grades this result as a lead rather than a null. Unigram minus BPE was positive in all eight cells of \texttt{gen\_art\_experiment\_6} ($+0.0022$ to $+0.0055$) with intervals excluding zero, all below the threshold. The difference reversed sign in \texttt{gen\_art\_experiment\_5} ($-0.021$).
+
+\section*{Goal}
+
+The goal was to test whether the choice between BPE and unigram (SentencePiece) tokenizers changes how well a character 5-gram Kneser-Ney model predicts English word frequency. The measure is Spearman rank correlation on rare words (rank above 1,000). The pre-registered threshold is $+0.02$, requiring a bootstrap interval above zero and the same sign at both vocabulary sizes.
+
+\section*{What was tried}
+
+In iteration 1 (review score 4, evidence state lead, move deepen), three experiments tested the tokenizer difference. \texttt{gen\_art\_experiment\_1} cross-fitted the tokenizers and used ridge regression, producing a rare-word difference of $-0.0130$ at vocabulary 8,000 and $-0.0105$ at 16,000, both opposite to the hypothesized direction and graded null. \texttt{gen\_art\_experiment\_2} tested four vocabulary sizes from 4,000 to 32,000 on a WikiText half-split without cross-fitted tokenizer text. The pre-specified Zipf alignment statistic was $-0.714$ with two-sided permutation $p$ of 0.058, but $R^2$ varied by only 0.0065, so the statistic was not identifiable. A random-cut control matched the boundary gain within 0.004 at every size, and the grade was null, dead end for the alignment statistic. \texttt{gen\_art\_experiment\_3} used out-of-domain Project Gutenberg tokenizers with gradient boosting, and the rare-word difference was $+0.0046$ at vocabulary 8,000 and $+0.0094$ at 16,000, both below $+0.02$ and graded lead.
+
+In iteration 2 (review score 5, move deepen, confidence lowered), three more experiments refined the design. \texttt{gen\_art\_experiment\_4} ran 16 cells crossing 10 MB and 50 MB tokenizer text, vocabulary sizes 4,000 to 32,000, and ridge and gradient boosting. Of the 16 cells, 13 showed a negative difference and three were positive, all under ridge. Only one cell passed $+0.02$ alone (50 MB, vocabulary 32,000, ridge, $+0.0297$, interval $+0.0260$ to $+0.0332$), but the rule requires all 16, so the grade was null. The design only partly removed held-out types from the tokenizer text. \texttt{gen\_art\_experiment\_5} used Project Gutenberg with 26,970 rare types, WikiText tokenizers with rare-band types removed, and ridge regression. The unigram-minus-BPE boundary difference was $-0.0214$ at vocabulary 8,000 (interval $-0.0298$ to $-0.0126$) and $-0.0211$ at 16,000 (interval $-0.0305$ to $-0.0118$), opposite in sign and graded null. \texttt{gen\_art\_experiment\_6} used all 218,224 WikiText types under two-fold cross-fitting, with held-out type occurrences removed from the tokenizer text. All eight cells were positive ($+0.0022$ to $+0.0055$) with intervals excluding zero, but none reached $+0.02$, and the random-cut control matched real boundaries in several cells, graded lead.
+
+\section*{Key results}
+
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+Result & Value & Source (artifact and round) & Grade in the round record \\
+\midrule
+Unigram - BPE rare, vocab 8,000, ridge & -0.0130 (interval -0.0157 to -0.0104) & \texttt{gen\_art\_experiment\_1}, iteration 1 & null \\
+Unigram - BPE rare, vocab 16,000, ridge & -0.0105 (interval -0.0132 to -0.0076) & \texttt{gen\_art\_experiment\_1}, iteration 1 & null \\
+Zipf alignment statistic & -0.714 (permutation $p$ 0.058) & \texttt{gen\_art\_experiment\_2}, iteration 1 & null \\
+Unigram - BPE rare, vocab 8,000, Gutenberg tokenizers, gradient boosting & +0.0046 & \texttt{gen\_art\_experiment\_3}, iteration 1 & lead \\
+Unigram - BPE rare, vocab 16,000, Gutenberg tokenizers, gradient boosting & +0.0094 & \texttt{gen\_art\_experiment\_3}, iteration 1 & lead \\
+Best of 16 cells (50 MB, vocab 32,000, ridge) & +0.0297 (interval +0.0260 to +0.0332) & \texttt{gen\_art\_experiment\_4}, iteration 2 & null \\
+Unigram - BPE boundary, vocab 8,000, ridge & -0.0214 (interval -0.0298 to -0.0126) & \texttt{gen\_art\_experiment\_5}, iteration 2 & null \\
+Unigram - BPE boundary, vocab 16,000, ridge & -0.0211 (interval -0.0305 to -0.0118) & \texttt{gen\_art\_experiment\_5}, iteration 2 & null \\
+Unigram - BPE rare, all 8 cells & +0.0022 to +0.0055 (all intervals exclude zero) & \texttt{gen\_art\_experiment\_6}, iteration 2 & lead \\
+Largest cell (50 MB, vocab 16,000, gradient boosting) & +0.0055 (interval +0.0047 to +0.0062) & \texttt{gen\_art\_experiment\_6}, iteration 2 & lead \\
+\bottomrule
+\end{tabularx}
+
+\section*{What failed}
+
+The common-band comparison failed its sanity check in \texttt{gen\_art\_experiment\_1}, where the character model scored $-0.0593$ on the top 1,000 words. The common-band values in \texttt{gen\_art\_experiment\_4} are exposed to leakage and not used.
+
+The Zipf alignment statistic from \texttt{gen\_art\_experiment\_2} was not identifiable because $R^2$ varied by only 0.0065, and the full run's interval collapsed to a single point.
+
+The token-count alternative was rejected by \texttt{gen\_art\_experiment\_3}, where the boundary model exceeded the token-count condition by 0.09 to 0.13 Spearman.
+
+The BPE boundary gain over random cuts was at or below zero in three of four ridge cells in \texttt{gen\_art\_experiment\_6}, so boundary identity carried no advantage in those cells.
+
+The \texttt{gen\_art\_experiment\_2} mini run (1,000,000 tokenizer words) reversed the sign at three of four vocabulary sizes relative to the full run.
+
+\section*{Open questions}
+
+\texttt{gen\_art\_experiment\_6} was positive on WikiText and \texttt{gen\_art\_experiment\_5} was negative on Gutenberg despite using the same removal rule. Corpus, predictor population, and learner set are confounded, so the cause of the sign difference is not established.
+
+Adding piece count lowered rare-band Spearman from 0.311 to 0.281 at 10 MB, vocabulary 8,000, ridge in \texttt{gen\_art\_experiment\_6}, and the mechanism is not established.
+
+The shuffled-label control was not neutral in every cell. The control reached $+0.0237$ in \texttt{gen\_art\_experiment\_6} (50 MB, vocabulary 16,000, gradient boosting), exceeding $+0.02$, and \texttt{gen\_art\_experiment\_5}'s vocabulary 16,000 placebo interval excludes zero, so the scoring population carries structure in those cells.
+
+Symmetric exclusion, removing predictor types from the tokenizer text as well, was planned for the next iteration and was not run.
+
+\end{document}

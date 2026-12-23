@@ -1,0 +1,23 @@
+{
+  "type": "bar",
+  "title": "Experiment 6 rare-band Spearman by condition",
+  "xlabel": "Training text, vocabulary size, learner (R = ridge, B = boosting)",
+  "ylabel": "Spearman rho (rare band)",
+  "aspect": "16:9",
+  "ylim": [0.0, 0.40],
+  "categories": ["10M 8k R", "10M 8k B", "10M 16k R", "10M 16k B", "50M 8k R", "50M 8k B", "50M 16k R", "50M 16k B"],
+  "series": [
+    {"label": "Char model only", "values": [0.311, 0.347, 0.311, 0.347, 0.311, 0.347, 0.311, 0.347]},
+    {"label": "Char + unigram boundaries", "values": [0.284, 0.340, 0.292, 0.321, 0.276, 0.346, 0.275, 0.325]},
+    {"label": "Char + BPE boundaries", "values": [0.299, 0.350, 0.280, 0.344, 0.301, 0.349, 0.276, 0.340]},
+    {"label": "Char + unigram random cuts", "values": [0.285, 0.337, 0.290, 0.318, 0.277, 0.342, 0.272, 0.320]},
+    {"label": "Char + BPE random cuts", "values": [0.303, 0.349, 0.281, 0.344, 0.306, 0.349, 0.276, 0.341]}
+  ],
+  "color_map": {
+    "Char model only": "#949494",
+    "Char + unigram boundaries": "#56B4E9",
+    "Char + BPE boundaries": "#CA9161",
+    "Char + unigram random cuts": "#029E73",
+    "Char + BPE random cuts": "#0173B2"
+  }
+}

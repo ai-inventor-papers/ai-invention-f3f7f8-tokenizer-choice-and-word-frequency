@@ -1,0 +1,47 @@
+{
+  "type": "forest",
+  "null_line": 0.0,
+  "title": "Exp. 5 and 6: unigram minus BPE, rare band",
+  "xlabel": "Unigram minus BPE, difference in Spearman \u03c1 (rare types)",
+  "aspect": "4:3",
+  "categories": [
+    "Exp. 6 WikiText, 10MB 8000, ridge",
+    "Exp. 6 WikiText, 10MB 8000, hgb",
+    "Exp. 6 WikiText, 10MB 16000, ridge",
+    "Exp. 6 WikiText, 10MB 16000, hgb",
+    "Exp. 6 WikiText, 50MB 8000, ridge",
+    "Exp. 6 WikiText, 50MB 8000, hgb",
+    "Exp. 6 WikiText, 50MB 16000, ridge",
+    "Exp. 6 WikiText, 50MB 16000, hgb",
+    "Exp. 5 Gutenberg, 8k, ridge",
+    "Exp. 5 Gutenberg, 16k, ridge"
+  ],
+  "series": [
+    {
+      "values": [
+        0.0035731401457123058,
+        0.00322314341744101,
+        0.0021507657226145227,
+        0.003778242668214471,
+        0.005178506356037116,
+        0.0033823634730056895,
+        0.003203584073476262,
+        0.005466088984631301,
+        -0.021362638685562735,
+        -0.02108271933010661
+      ],
+      "errors": [
+        0.0012061558544901184,
+        0.0006661419605274875,
+        0.0014566602852988642,
+        0.000824573829278632,
+        0.0012163607787077993,
+        0.0006776416232696096,
+        0.001411625724146825,
+        0.0007980836535153709,
+        0.008586110278617554,
+        0.009315126517899269
+      ]
+    }
+  ]
+}

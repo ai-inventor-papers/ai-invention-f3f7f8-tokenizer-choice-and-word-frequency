@@ -1,0 +1,22 @@
+{
+  "type": "bar",
+  "title": "Paired contrasts, rare words, experiment 3",
+  "xlabel": "Contrast",
+  "ylabel": "Difference in Spearman rho",
+  "aspect": "16:9",
+  "categories": [
+    "Unigram minus BPE",
+    "Real minus random (BPE)",
+    "Real minus random (unigram)"
+  ],
+  "series": [
+    {
+      "label": "Vocabulary 8,000",
+      "values": [0.004648592845427513, 0.0011439113855731375, 0.002765856005237377]
+    },
+    {
+      "label": "Vocabulary 16,000",
+      "values": [0.009435003678205389, 0.0008269708794705011, 0.003052450259703421]
+    }
+  ]
+}
