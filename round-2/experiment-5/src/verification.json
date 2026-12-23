@@ -1,0 +1,60 @@
+{
+ "n_rare_types": 26970,
+ "method": "scipy.stats.spearmanr; paired bootstrap over types, percentile 95%",
+ "cells": {
+  "8000": {
+   "unigram_minus_bpe_C3": {
+    "point": -0.021362443203355064,
+    "ci95": [
+     -0.029772404836418808,
+     -0.012600211017757074
+    ],
+    "decision_pass": false
+   },
+   "placebo_permuted_labels": {
+    "point": -0.00029039335661012393,
+    "ci95": [
+     -0.008771790607049391,
+     0.008416859065907736
+    ],
+    "ci_excludes_zero": false
+   }
+  },
+  "16000": {
+   "unigram_minus_bpe_C3": {
+    "point": -0.02108256401275249,
+    "ci95": [
+     -0.030472961968926356,
+     -0.01184286445324332
+    ],
+    "decision_pass": false
+   },
+   "placebo_permuted_labels": {
+    "point": 0.01025809935993299,
+    "ci95": [
+     0.0003338100697480479,
+     0.020270229596636498
+    ],
+    "ci_excludes_zero": true
+   }
+  }
+ },
+ "placebo_permutations": {
+  "8000": {
+   "n_permutations": 200,
+   "mean": 0.00019641413496460674,
+   "sd": 0.004800545759288618,
+   "q025": -0.009020137540209807,
+   "q975": 0.00850264145131554,
+   "share_at_or_above_0.02": 0.0
+  },
+  "16000": {
+   "n_permutations": 200,
+   "mean": -3.5418700124121416e-05,
+   "sd": 0.005023801649020288,
+   "q025": -0.010708009138516529,
+   "q975": 0.00820449800583458,
+   "share_at_or_above_0.02": 0.0
+  }
+ }
+}
