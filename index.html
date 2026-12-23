@@ -1,0 +1,559 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unigram tokenization does not substantially improve word-frequency prediction over BPE</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background-color: #fcfcfa;
+  color: #1a1a1a;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+h1, h2, h3 { margin: 0; font-weight: 700; line-height: 1.2; }
+h1 { font-size: 2.4rem; }
+h2 { font-size: 1.6rem; margin-bottom: .8rem; }
+h3 { font-size: 1.1rem; margin-bottom: .4rem; }
+p { margin: 0 0 1rem; max-width: 70ch; }
+ul { margin: 0 0 1rem; padding-left: 1.3rem; }
+li { max-width: 70ch; margin-bottom: .55rem; }
+a { color: #1d4f91; }
+a:focus-visible,
+button:focus-visible,
+.scroll:focus-visible {
+  outline: 3px solid #1d4f91;
+  outline-offset: 2px;
+}
+.skip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 300;
+  transform: translateY(-120%);
+  background-color: #fcfcfa;
+  color: #1d4f91;
+  border: 1px solid #d9d9d4;
+  padding: .7rem 1rem;
+  text-decoration: none;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.skip:focus { transform: translateY(0); }
+img { max-width: 100%; height: auto; }
+figure { margin: 0; }
+header, .layout, .after, footer {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+header { padding-top: 1.5rem; padding-bottom: .5rem; }
+header h1 { margin-bottom: .9rem; }
+.lead { font-size: 1.05rem; margin-bottom: 1.25rem; }
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .75rem;
+  margin: 0 0 .8rem;
+  max-width: none;
+}
+.links a {
+  display: inline-block;
+  padding: .45rem .85rem;
+  border: 1px solid #d9d9d4;
+  color: #1d4f91;
+  text-decoration: none;
+  line-height: 1.35;
+}
+.links a:hover { text-decoration: underline; }
+.rounds { margin: 0 0 .5rem; }
+.rounds a { margin-left: .15rem; }
+.layout { display: block; }
+nav[data-scrollspy] {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: .2rem .35rem;
+  margin: 0 0 1rem;
+  padding-bottom: .75rem;
+  border-bottom: 1px solid #d9d9d4;
+}
+nav[data-scrollspy] a {
+  color: #1a1a1a;
+  text-decoration: none;
+  padding: .35rem .65rem;
+  border-left: 3px solid transparent;
+  line-height: 1.35;
+}
+nav[data-scrollspy] a:hover { color: #1d4f91; }
+[data-scrollspy] a.active,
+[data-scrollspy] a[aria-current="location"] {
+  font-weight: 700;
+  color: #1d4f91;
+  border-left: 3px solid #1d4f91;
+}
+@media (min-width: 900px) {
+  .layout {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+  nav[data-scrollspy] {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: .1rem;
+    position: sticky;
+    top: 1rem;
+    margin: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  nav[data-scrollspy] a { width: 100%; padding: .4rem .7rem; }
+}
+main > section { margin-top: 4.5rem; }
+main > section:first-child { margin-top: 0; }
+.cards {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.cards li {
+  border: 1px solid #d9d9d4;
+  padding: 1.1rem 1.25rem;
+  margin: 0;
+  max-width: none;
+}
+.cards h3 { margin-bottom: .4rem; }
+.cards p { margin: 0; max-width: none; }
+@media (max-width: 640px) {
+  .cards { grid-template-columns: 1fr; }
+}
+.method-fig { margin: 1.25rem 0 1.75rem; }
+.fig-btn {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: zoom-in;
+  line-height: 0;
+}
+.fig-btn img { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { margin-top: .75rem; font-size: .95rem; line-height: 1.55; max-width: 70ch; }
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem 1.5rem;
+  margin-top: 1.5rem;
+}
+.scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 1.25rem 0 1.5rem;
+  -webkit-overflow-scrolling: touch;
+}
+.table-fig { margin: 0; }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 33rem;
+  font-size: .95rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+caption {
+  caption-side: top;
+  text-align: left;
+  color: #1a1a1a;
+  font-weight: 600;
+  font-size: .95rem;
+  line-height: 1.5;
+  padding: 0 .75rem .7rem 0;
+  max-width: none;
+}
+th, td {
+  padding: .55rem .8rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #d9d9d4;
+}
+thead th {
+  border-top: 1px solid #d9d9d4;
+  border-bottom: 1px solid #d9d9d4;
+  font-weight: 700;
+}
+th.num, td.num { text-align: right; white-space: nowrap; }
+.results-list { margin: 1.25rem 0 1.25rem; }
+.results-list li { margin-bottom: .8rem; }
+.codelink { display: block; margin-top: .35rem; }
+.results-code { margin: 1.75rem 0 .6rem; }
+.codelist { list-style: none; margin: 0 0 1rem; padding: 0; }
+.codelist li { margin: 0 0 .4rem; max-width: 70ch; }
+.after { margin-top: 4.5rem; }
+footer {
+  margin-top: 4.5rem;
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+  border-top: 1px solid #d9d9d4;
+}
+.footlinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.1rem;
+  margin: 0 0 1rem;
+  max-width: none;
+}
+.footer-note { margin-bottom: 0; }
+#lightbox {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+#lightbox[hidden] { display: none; }
+#lightbox.show { opacity: 1; }
+#lb-img {
+  display: block;
+  max-width: 95vw;
+  max-height: 85vh;
+  object-fit: contain;
+}
+#lb-title {
+  color: #fcfcfa;
+  font-size: .95rem;
+  line-height: 1.5;
+  margin: .75rem 0 0;
+  padding: 0 1rem;
+  width: 100%;
+  max-width: 70ch;
+  text-align: center;
+}
+#lb-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  color: #fcfcfa;
+  background-color: transparent;
+  border: 1px solid #fcfcfa;
+  padding: .5rem 1rem;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.3;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head><body>
+<a class="skip" href="#main">Skip to main content</a>
+<header id="top">
+  <h1>Unigram tokenization does not substantially improve word-frequency prediction over BPE</h1>
+  <p class="lead">Does choosing between BPE and unigram subword tokenization change how well a character model predicts English word frequency? This study tests both algorithms on 217,224 rare word types in WikiText-103, using a decision threshold of +0.02 Spearman set before the experiment. All eight cross-fitted cells show differences of +0.0022 to +0.0055, positive but far below that threshold. Five further designs reverse the sign across learners, corpora, and vocabulary sizes. The tokenizer algorithm does not pass the test.</p>
+  <div class="links">
+    <a href="https://cdn.jsdelivr.net/gh/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency@main/paper.pdf">Read the paper (PDF)</a>
+    <a href="interactive.html">Explore the interactive demo</a>
+    <a href="https://cdn.jsdelivr.net/gh/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency@main/report.pdf">Read the full research report</a>
+    <a href="https://cdn.jsdelivr.net/gh/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency@main/exec_summary.pdf">Read the executive summary</a>
+    <a href="https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency">Code repository</a>
+  </div>
+  <p class="rounds">Round reports: <a href="https://cdn.jsdelivr.net/gh/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency@main/round-1/report.pdf">Round 1</a> <a href="https://cdn.jsdelivr.net/gh/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency@main/round-2/report.pdf">Round 2</a></p>
+</header>
+<div class="layout">
+  <nav aria-label="Sections" data-scrollspy>
+    <a href="#contributions">Contributions</a>
+    <a href="#method">Method</a>
+    <a href="#results">Results</a>
+    <a href="#figures">Figures</a>
+    <a href="#limitations">Limitations</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <section id="contributions" aria-labelledby="h-contrib">
+      <h2 id="h-contrib">Contributions</h2>
+      <ul class="cards">
+        <li>
+          <h3>Controlled test of boundary signal</h3>
+          <p>The study isolates the tokenizer boundary signal from learned representations by predicting word frequency from character 5-gram features with fixed regression learners, so only the segmentation varies between BPE and unigram.</p>
+        </li>
+        <li>
+          <h3>Cross-fitted result with fixed threshold</h3>
+          <p>In the representative cell (10 MB, vocab 8,000, ridge), the difference in boundary gain is +0.0036 Spearman. All eight cells fall in +0.0022 to +0.0055, below the +0.02 threshold set before the experiment.</p>
+        </li>
+        <li>
+          <h3>Direction instability across designs</h3>
+          <p>Five further designs varying learners, corpora, and vocabulary sizes show the sign of the difference to be unstable. The ridge-only cross-fitted design and the cross-domain evaluation both favor BPE, while the out-of-domain tokenizer design favors unigram.</p>
+        </li>
+        <li>
+          <h3>Piece count, not boundary placement</h3>
+          <p>BPE boundaries do no better than matched random cuts in any cell tested. Unigram boundaries beat matched random cuts by 0.002 to 0.005 in six of eight cells. Piece count explains most but not all of the gain from tokenizer boundaries.</p>
+        </li>
+      </ul>
+    </section>
+    <section id="method" aria-labelledby="h-method">
+      <h2 id="h-method">Method</h2>
+      <figure class="method-fig">
+        <button type="button" class="fig-btn" data-lightbox="fig1" aria-label="Enlarge Figure 1: method overview"><img src="figures/fig1_v0.jpg" alt="Pipeline diagram for the word nanotechnology: BPE and unigram splits, the feature extraction step, and a two-bar comparison of BPE and unigram boundary gain against a dashed threshold line."></button>
+        <figcaption>Figure 1. The pipeline tokenizes a word (a), extracts features (b), and predicts log frequency (c). Across 8 cells, the unigram boundary gain exceeds BPE by only +0.002 to +0.006, below the +0.02 threshold (orange dashed line). Grey and blue mark BPE and unigram splits. Bars in (b) are schematic, and bars in (c) are medians over 8 cells.</figcaption>
+      </figure>
+      <p>Each data point is a word type, a lowercase letter sequence appearing at least three times in WikiText-103. The study covers 217,224 rare types (frequency rank above 1,000). For each type the pipeline computes a character 5-gram Kneser-Ney score (mean character log-probability) and word length in characters. It also records the tokenizer's piece count and a binary vector marking each inter-character position where the tokenizer places a boundary.</p>
+      <p>Two tokenizers, BPE and unigram, are trained with SentencePiece at the same vocabulary size on the same training text. Both produce the same character features, so the only difference is where the boundaries fall. Three controls accompany every cell. A shuffled-label control permutes the frequency targets. A random-cut control places boundaries at uniformly random positions matched on piece count. A piece-count-only model drops all boundary positions.</p>
+      <p>Ridge regression and histogram gradient boosting (HGB) predict the natural log of each word's corpus count. The evaluation metric is Spearman rank correlation on held-out rare types. The boundary gain for a tokenizer is the Spearman of the boundary model minus that of the piece-count-only model. The primary quantity is the difference in boundary gain (unigram minus BPE) with a 95% bootstrap confidence interval.</p>
+      <p>The predictor is a fixed character model, so only segmentation varies between the two tokenizers. Cross-fitting splits word types into two disjoint folds and removes each fold's held-out types from the tokenizer training text, preventing leakage. The random-cut control separates the effect of piece count from boundary placement. The +0.02 Spearman threshold was specified in advance.</p>
+    </section>
+    <section id="results" aria-labelledby="h-results">
+      <h2 id="h-results">Results</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="Difference in boundary gain by design cell">
+        <figure class="table-fig">
+          <table>
+            <caption>Difference in boundary gain (unigram minus BPE, Spearman) on rare word types in the cross-fitted eight-cell design.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Training size</th>
+                <th scope="col">Vocab</th>
+                <th scope="col">Learner</th>
+                <th scope="col" class="num">Difference</th>
+                <th scope="col" class="num">95% CI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>10 MB</td><td>8,000</td><td>Ridge</td><td class="num">+0.0036</td><td class="num">[+0.0023, +0.0048]</td></tr>
+              <tr><td>10 MB</td><td>8,000</td><td>HGB</td><td class="num">+0.0032</td><td class="num">[+0.0026, +0.0039]</td></tr>
+              <tr><td>10 MB</td><td>16,000</td><td>Ridge</td><td class="num">+0.0022</td><td class="num">[+0.0007, +0.0036]</td></tr>
+              <tr><td>10 MB</td><td>16,000</td><td>HGB</td><td class="num">+0.0038</td><td class="num">[+0.0029, +0.0046]</td></tr>
+              <tr><td>50 MB</td><td>8,000</td><td>Ridge</td><td class="num">+0.0052</td><td class="num">[+0.0039, +0.0063]</td></tr>
+              <tr><td>50 MB</td><td>8,000</td><td>HGB</td><td class="num">+0.0034</td><td class="num">[+0.0027, +0.0041]</td></tr>
+              <tr><td>50 MB</td><td>16,000</td><td>Ridge</td><td class="num">+0.0032</td><td class="num">[+0.0018, +0.0046]</td></tr>
+              <tr><td>50 MB</td><td>16,000</td><td>HGB</td><td class="num">+0.0055</td><td class="num">[+0.0047, +0.0062]</td></tr>
+            </tbody>
+          </table>
+        </figure>
+      </div>
+      <ul class="results-list">
+        <li>At the representative cell (10 MB, vocab 8,000, ridge), the unigram-minus-BPE difference in boundary gain is +0.0036 Spearman [+0.0023, +0.0048]. <a class="codelink" href="https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency/tree/main/in-paper/round-2/experiment-6">Code: Tokenizer choice and character-level word frequency prediction</a></li>
+        <li>All eight cross-fitted cells show positive differences (+0.0022 to +0.0055), all with confidence intervals excluding zero, and all below the +0.02 threshold set in advance, so the decision rule fails.</li>
+        <li>The ridge-only cross-fitted design gives -0.0130 [-0.0157, -0.0104] and the cross-domain evaluation on Gutenberg books gives -0.0214 [-0.0298, -0.0126], both favoring BPE at vocabulary 8,000. <a class="codelink" href="https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency/tree/main/in-paper/round-1/experiment-1">Code: BPE and unigram predict word frequency alike</a> <a class="codelink" href="https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency/tree/main/in-paper/round-2/experiment-5">Code: Tokenizer choice and word-frequency prediction on public English books</a></li>
+        <li>The extended 16-cell vocabulary grid (4,000 to 32,000) has one passing cell, 50 MB vocab 32,000 ridge at +0.0297 [+0.0260, +0.0332]. All eight HGB cells are negative, reaching -0.0305. <a class="codelink" href="https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency/tree/main/in-paper/round-2/experiment-4">Code: Tokenizer choice and word-frequency prediction on WikiText-103</a></li>
+        <li>BPE boundaries do not outperform random cuts (-0.005 to +0.001 across the eight cells). Unigram boundaries do in six of eight cells, by 0.002 to 0.005, and are about zero in the two 8,000-vocabulary ridge cells.</li>
+        <li>The boundary model exceeds the shuffled-label control by 0.285 to 0.352 Spearman across the eight cells, so boundary features carry real signal rather than noise.</li>
+      </ul>
+      <h3 class="results-code">Code for these results</h3>
+      <ul class="codelist">
+        <li><a href="https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency/tree/main/in-paper/round-1/experiment-1">Code: BPE and unigram predict word frequency alike</a></li>
+        <li><a href="https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency/tree/main/in-paper/round-2/experiment-4">Code: Tokenizer choice and word-frequency prediction on WikiText-103</a></li>
+        <li><a href="https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency/tree/main/in-paper/round-2/experiment-5">Code: Tokenizer choice and word-frequency prediction on public English books</a></li>
+        <li><a href="https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency/tree/main/in-paper/round-2/experiment-6">Code: Tokenizer choice and character-level word frequency prediction</a></li>
+      </ul>
+    </section>
+    <section id="figures" aria-labelledby="h-figs">
+      <h2 id="h-figs">Figures</h2>
+      <div class="gallery">
+        <figure>
+          <button type="button" class="fig-btn" data-lightbox="fig1" aria-label="Enlarge Figure 1: method overview"><img src="figures/fig1_v0.jpg" alt="Pipeline diagram for the word nanotechnology: BPE and unigram splits, the feature extraction step, and a two-bar comparison of BPE and unigram boundary gain against a dashed threshold line."></button>
+          <figcaption>Figure 1. The pipeline tokenizes a word (a), extracts features (b), and predicts log frequency (c). Across 8 cells, the unigram boundary gain exceeds BPE by only +0.002 to +0.006, below the +0.02 threshold (orange dashed line). Grey and blue mark BPE and unigram splits. Bars in (b) are schematic, and bars in (c) are medians over 8 cells.</figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="fig-btn" data-lightbox="fig2" aria-label="Enlarge Figure 2: eight-cell results"><img src="figures/fig2_v0.png" alt="Eight horizontal point estimates with 95 percent confidence intervals, one per experimental cell, all to the right of a dashed zero line."></button>
+          <figcaption>Figure 2. Unigram-minus-BPE boundary gain on rare word types across all eight design cells. Every interval excludes zero, but every point estimate (range 0.002 to 0.006) falls well below the +0.02 threshold specified in advance. Error bars are 95% paired bootstrap confidence intervals from 2,000 resamples over 217,224 rare types.</figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="fig-btn" data-lightbox="fig3" aria-label="Enlarge Figure 3: cross-experiment comparison"><img src="figures/fig3_v0.png" alt="Five experiments shown as point estimates with 95 percent confidence intervals at vocabulary size 8,000, with some intervals right of zero and some left, illustrating sign instability."></button>
+          <figcaption>Figure 3. Unigram-minus-BPE Spearman difference for rare words at vocabulary size 8,000 across five experiments. The sign is unstable, and no drawn interval reaches the +0.02 margin specified in advance. Blue dots are point estimates, and black bars are 95% bootstrap confidence intervals (2,000 resamples, held-out words ranked beyond 1,000). The dashed line marks zero.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="limitations" aria-labelledby="h-lim">
+      <h2 id="h-lim">Limitations</h2>
+      <ul>
+        <li>One language (English), so the results do not speak to other languages.</li>
+        <li>One corpus family (WikiText-103 and Project Gutenberg).</li>
+        <li>One target variable (corpus word frequency, not a human perceived-frequency norm), so the study has no bearing on other word-level properties.</li>
+        <li>Vocabulary sizes 4,000 to 32,000 fall below current large-model vocabularies of 50,000 to 250,000, and the effect at those scales is not tested.</li>
+        <li>Confidence intervals are item-level bootstrap and do not account for tokenizer training seeds, learner hyperparameters, or character model training.</li>
+        <li>Cross-fitting removes held-out types from tokenizer training text, realistic for rare words but unlike how deployed tokenizers operate on frequent words.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+<section class="after" aria-labelledby="h-code">
+  <h2 id="h-code">Code</h2>
+  <ul class="codelist">
+    <li><a href="https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency/tree/main/not-published/create-idea/literature-review-1">Code: literature review</a></li>
+    <li><a href="https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency/tree/main/appendix/round-1/experiment-2">Code: Tokenizer choice and word-frequency prediction</a></li>
+    <li><a href="https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency/tree/main/in-paper/round-1/experiment-3">Code: Does word splitting change word-frequency guesses?</a></li>
+  </ul>
+</section>
+<footer>
+  <p class="footlinks">
+    <a href="https://cdn.jsdelivr.net/gh/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency@main/paper.pdf">Read the paper (PDF)</a>
+    <a href="interactive.html">Explore the interactive demo</a>
+    <a href="https://cdn.jsdelivr.net/gh/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency@main/report.pdf">Read the full research report</a>
+    <a href="https://cdn.jsdelivr.net/gh/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency@main/exec_summary.pdf">Read the executive summary</a>
+    <a href="https://github.com/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency">Code repository</a>
+    <a href="https://cdn.jsdelivr.net/gh/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency@main/round-1/report.pdf">Round 1</a>
+    <a href="https://cdn.jsdelivr.net/gh/ai-inventor-papers/ai-invention-f3f7f8-tokenizer-choice-and-word-frequency@main/round-2/report.pdf">Round 2</a>
+  </p>
+  <p class="footer-note">The repository holds the code and the scripts that recompute each number reported in the paper, and each result links to its code directory.</p>
+</footer>
+<div id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+  <button type="button" id="lb-close" aria-label="Close enlarged figure">Close</button>
+  <img id="lb-img" src="figures/fig1_v0.jpg" alt="Enlarged figure">
+  <p id="lb-title"></p>
+</div>
+<script>
+/* aii-scroll-spy v1: paste verbatim */
+(function () {
+  var links = [], targets = [];
+  document.querySelectorAll('[data-scrollspy] a[href^="#"]').forEach(function (a) {
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el) { links.push(a); targets.push(el); }
+  });
+  if (!links.length) return;
+  var queued = false;
+  function current() {
+    var view = window.innerHeight;
+    var doc = document.documentElement;
+    var atEnd = window.scrollY > 0 && view + window.scrollY >= doc.scrollHeight - 2;
+    var line = atEnd ? view - 1 : Math.min(view * 0.3, 200);
+    var best = null, bestTop = -Infinity;
+    targets.forEach(function (el) {
+      var top = el.getBoundingClientRect().top;
+      if (top <= line && top > bestTop) { best = el; bestTop = top; }
+    });
+    return best;
+  }
+  function update() {
+    queued = false;
+    var el = current();
+    links.forEach(function (a, i) {
+      var on = targets[i] === el;
+      a.classList.toggle('active', on);
+      if (on) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  function schedule() {
+    if (!queued) { queued = true; window.requestAnimationFrame(update); }
+  }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  window.addEventListener('load', schedule);
+  if (window.ResizeObserver) new ResizeObserver(schedule).observe(document.body);
+  update();
+})();
+
+/* aii-lightbox v1 */
+(function () {
+  var lb = document.getElementById('lightbox');
+  var lbClose = document.getElementById('lb-close');
+  var lbImg = document.getElementById('lb-img');
+  var lbTitle = document.getElementById('lb-title');
+  if (!lb || !lbClose || !lbImg || !lbTitle) return;
+
+  var isOpen = false;
+  var lastFocus = null;
+  var prevOverflow = '';
+
+  function getFocusable() {
+    var nodes = lb.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+    return Array.prototype.slice.call(nodes).filter(function (el) {
+      return el !== lbImg && el.getAttribute('tabindex') !== '-1';
+    });
+  }
+
+  function onKeyDown(e) {
+    if (!isOpen) return;
+    var key = e.key || '';
+    if (key === 'Escape' || key === 'Esc' || e.keyCode === 27) {
+      e.preventDefault();
+      closeLightbox();
+      return;
+    }
+    if (key === 'Tab' || e.keyCode === 9) {
+      var items = getFocusable();
+      if (!items.length) { e.preventDefault(); return; }
+      var first = items[0];
+      var last = items[items.length - 1];
+      var active = document.activeElement;
+      if (e.shiftKey) {
+        if (active === first || !lb.contains(active)) { e.preventDefault(); last.focus(); }
+      } else {
+        if (active === last || !lb.contains(active)) { e.preventDefault(); first.focus(); }
+      }
+    }
+  }
+
+  function openLightbox(btn) {
+    if (isOpen) return;
+    var thumb = btn.querySelector('img');
+    if (!thumb) return;
+    var fig = btn.closest ? btn.closest('figure') : null;
+    var cap = fig ? fig.querySelector('figcaption') : null;
+    var active = document.activeElement;
+    if (!active || active === document.body || active === document.documentElement) active = btn;
+    lastFocus = active;
+    prevOverflow = document.body.style.overflow;
+
+    lbImg.setAttribute('src', thumb.getAttribute('src') || '');
+    lbImg.setAttribute('alt', thumb.getAttribute('alt') || '');
+    lbTitle.textContent = cap ? cap.textContent.replace(/\s+/g, ' ').trim() : '';
+
+    lb.hidden = false;
+    void lb.offsetWidth;
+    lb.classList.add('show');
+    lbClose.focus();
+    document.body.style.overflow = 'hidden';
+    isOpen = true;
+    document.addEventListener('keydown', onKeyDown, true);
+  }
+
+  function closeLightbox() {
+    if (!isOpen) return;
+    isOpen = false;
+    lb.hidden = true;
+    lb.classList.remove('show');
+    document.body.style.overflow = prevOverflow;
+    document.removeEventListener('keydown', onKeyDown, true);
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    lastFocus = null;
+  }
+
+  lb.addEventListener('click', function (e) {
+    if (e.target === lb) closeLightbox();
+  });
+  lbClose.addEventListener('click', closeLightbox);
+
+  var buttons = document.querySelectorAll('.fig-btn[data-lightbox]');
+  Array.prototype.forEach.call(buttons, function (btn) {
+    btn.addEventListener('click', function () {
+      openLightbox(btn);
+    });
+  });
+})();
+</script>
+</body>
+</html>
