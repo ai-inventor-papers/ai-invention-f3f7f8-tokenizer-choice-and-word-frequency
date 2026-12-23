@@ -6,6 +6,8 @@
 **Type:** experiment  
 **ID:** `art_zeFVpPlIN4Ry`
 
+**Place in the publication:** In the paper
+
 ## Layman Summary
 
 Unigram tokenizers split words in a way that slightly better predicts how often each word appears, but the advantage over Byte-Pair Encoding is too small to meet the preset threshold.

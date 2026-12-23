@@ -7,7 +7,7 @@ Step-by-step instructions for rerunning the full pipeline and verifying the head
 Clone the public GitHub repository that contains this experiment and change into the experiment folder:
 
 ```bash
-cd gen_art_experiment_5
+cd in-paper/round-2/experiment-5/src
 ```
 
 All commands below assume this folder is the working directory.

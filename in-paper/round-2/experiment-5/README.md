@@ -6,6 +6,8 @@
 **Type:** experiment  
 **ID:** `art_F4ORJqwVs9Ey`
 
+**Place in the publication:** In the paper
+
 ## Layman Summary
 
 Switching from one common text-splitting method to another did not improve a simple letter-based model's prediction of how often English words appear, and the unigram method was slightly worse.

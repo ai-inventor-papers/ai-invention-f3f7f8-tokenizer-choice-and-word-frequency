@@ -6,6 +6,8 @@
 **Type:** experiment  
 **ID:** `art_J3CbJciWjz78`
 
+**Place in the publication:** In the paper
+
 ## Layman Summary
 
 Switching between two common text-splitting methods (BPE and unigram) made almost no reliable difference in predicting how often English words appear.

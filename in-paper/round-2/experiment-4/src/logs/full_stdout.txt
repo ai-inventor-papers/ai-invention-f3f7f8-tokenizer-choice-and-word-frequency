@@ -14,11 +14,11 @@
 2026-12-22 21:52:09.266 +00:00 | ERROR    | __main__:main:600 - half 0 10MB v32000 failed: INTERNAL: src/trainer_interface.cc(744) [(trainer_spec_.vocab_size()) == (model_proto->pieces_size())] Vocabulary size too high (32000). Please set it to a value <= 22443.
 Traceback (most recent call last):
 
-  File "/work/work/run_zN-FaQtCzg-4/round-2/experiment-4/src/method.py", line 630, in <module>
+  File "/work/work/run_zN-FaQtCzg-4/in-paper/round-2/experiment-4/src/method.py", line 630, in <module>
     main()
     └ <function main at 0x7060a3c298a0>
 
-> File "/work/work/run_zN-FaQtCzg-4/round-2/experiment-4/src/method.py", line 596, in main
+> File "/work/work/run_zN-FaQtCzg-4/in-paper/round-2/experiment-4/src/method.py", line 596, in main
     half_res.append(run_half(h, size, vocab, words, counts, half, rare,
     │        │      │        │  │     │      │      │       │     └ array([False, False, False, ...,  True,  True,  True], shape=(218224,))
     │        │      │        │  │     │      │      │       └ array([0, 1, 1, ..., 0, 1, 0], shape=(218224,))
@@ -32,23 +32,23 @@ Traceback (most recent call last):
     │        └ <method 'append' of 'list' objects>
     └ []
 
-  File "/work/work/run_zN-FaQtCzg-4/round-2/experiment-4/src/method.py", line 353, in run_half
+  File "/work/work/run_zN-FaQtCzg-4/in-paper/round-2/experiment-4/src/method.py", line 353, in run_half
     spm.SentencePieceTrainer.train(
     │   │                    └ <staticmethod(<function SentencePieceTrainer.Train at 0x7061514a58a0>)>
     │   └ <class 'sentencepiece.SentencePieceTrainer'>
-    └ <module 'sentencepiece' from '/work/work/run_zN-FaQtCzg-4/round-2/experiment-4/src/.venv/lib/pyth...
+    └ <module 'sentencepiece' from '/work/work/run_zN-FaQtCzg-4/in-paper/round-2/experiment-4/src/.venv/lib/pyth...
 
-  File "/work/work/run_zN-FaQtCzg-4/round-2/experiment-4/src/.venv/lib/python3.12/site-packages/sentencepiece/__init__.py", line 798, in Train
+  File "/work/work/run_zN-FaQtCzg-4/in-paper/round-2/experiment-4/src/.venv/lib/python3.12/site-packages/sentencepiece/__init__.py", line 798, in Train
     return SentencePieceTrainer._Train(arg=arg, **kwargs)
-           │                    │          │      └ {'input': '/work/work/run_zN-FaQtCzg-4/round-2/experiment-4/src/scratch/text/h0_10MB.txt', 'model...
+           │                    │          │      └ {'input': '/work/work/run_zN-FaQtCzg-4/in-paper/round-2/experiment-4/src/scratch/text/h0_10MB.txt', 'model...
            │                    │          └ None
            │                    └ <staticmethod(<function SentencePieceTrainer._Train at 0x7061514a5800>)>
            └ <class 'sentencepiece.SentencePieceTrainer'>
-  File "/work/work/run_zN-FaQtCzg-4/round-2/experiment-4/src/.venv/lib/python3.12/site-packages/sentencepiece/__init__.py", line 783, in _Train
+  File "/work/work/run_zN-FaQtCzg-4/in-paper/round-2/experiment-4/src/.venv/lib/python3.12/site-packages/sentencepiece/__init__.py", line 783, in _Train
     res = _sentencepiece.SentencePieceTrainer._TrainFromMap(
           │              │                    └ <staticmethod(<built-in method _TrainFromMap of pybind11_builtins.pybind11_detail_function_record_v1_system_libstdcpp_gxx_abi...
           │              └ <class 'sentencepiece._sentencepiece.SentencePieceTrainer'>
-          └ <module 'sentencepiece._sentencepiece' from '/work/work/run_zN-FaQtCzg-4/round-2/experiment-4/src...
+          └ <module 'sentencepiece._sentencepiece' from '/work/work/run_zN-FaQtCzg-4/in-paper/round-2/experiment-4/src...
 
 RuntimeError: INTERNAL: src/trainer_interface.cc(744) [(trainer_spec_.vocab_size()) == (model_proto->pieces_size())] Vocabulary size too high (32000). Please set it to a value <= 22443.
 2026-12-22 21:52:11.635 +00:00 | INFO     | __main__:run_half:357 - trained bpe h0 50MB v4000 in 2s

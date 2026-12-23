@@ -1,0 +1,1055 @@
+Preprint
+THE PRICE OF TOKEN BOUNDARIES:
+COMPRESSION CERTIFICATES AND PREDICTION
+Yuhao DU1,2, Shunian Chen1
+1The Chinese University of Hong Kong, Shenzhen
+2Shenzhen Loop Area Institute
+yuhaodu1@link.cuhk.edu.cn
+ABSTRACT
+Pre-tokenisation restricts which text fragments can become prediction units, but
+its compression cost is obscured when tokenisers are compared only under the
+same boundaries. We measure this cost by bounding the minimum token count
+from both sides, with and without a regular-expression boundary rule.
+Non-
+negative prices on token occurrences yield a lower bound through shortest paths
+and vocabulary-budget selection; maximising over all prices recovers the linear-
+programming relaxation, and an independent integer checker certifies the reported
+values. On English Wikipedia, boundaries increase the optimal token count by
+28.3–36.8%. Byte pair encoding lies 2.1% above the constrained lower bound, but
+10.9% above the unrestricted bound. Compression and prediction favour different
+dictionaries: at 85M non-embedding parameters and matched training-token bud-
+gets, unrestricted fitting yields higher mean held-out bits per byte under a common
+unrestricted decoder in all 12 languages in the paired study and 11 of 12 under
+independent tuning and evaluation. To study intermediate boundary policies, we
+introduce boundary licences, which limit the vocabulary entries permitted to cross
+cuts and admit the same form of certificate. On separate English and Chinese fit-
+ting corpora, licensing 10% of the vocabulary budget recovers 85.2% and 100.0%
+of the achieved token-count reduction from removing all cuts. These results quan-
+tify the compression cost of boundaries while separating it from the prediction
+quality of the resulting token units.
+1
+INTRODUCTION
+Tokenisers split text into the pieces a language model (LM) predicts over. A regular expression
+(regex) first divides text into pieces; vocabulary training then selects recurring substrings within
+those pieces. Preventing a token from spanning a word boundary can increase the number of pre-
+diction steps. It may also preserve useful prediction units. These two effects are usually assessed
+separately: compression methods seek shorter sequences, while language-model experiments com-
+pare the quality of the resulting token streams. We ask what the boundary constraint costs at the
+compression optimum, and what is gained by keeping it during vocabulary training (Figure 1).
+A useful puzzle motivates the first question. ConvexTok and JOLT (Tempus et al., 2026; Singh
+et al., 2026) report that byte pair encoding (BPE) is close to a compression lower bound under
+pre-tokenisation (minimum-count for ConvexTok, greedy longest-match for JOLT). SuperBPE and
+BoundlessBPE (Liu et al., 2025; Schmidt et al., 2025) nevertheless obtain substantially shorter se-
+quences by relaxing token boundaries. The observations concern different optima. A certificate
+inside the regex-constrained feasible set cannot bound the cost of the constraint itself. Measuring
+that cost requires a certificate that also covers unrestricted documents, where the number of candi-
+date occurrences grows as corpus bytes times maximum token length.
+We obtain such a certificate by assigning a non-negative price to each candidate occurrence. The
+lower bound is a shortest-path cost minus the largest K aggregate token bids, where K is the vo-
+cabulary budget. This specialises classical Lagrangian relaxation (Geoffrion, 1974; Fisher, 1981) to
+a computation that needs no general-purpose linear-programming (LP) solver. Prices may be op-
+timised approximately; validity is checked separately in integer arithmetic. A feasible vocabulary
+1
+arXiv:2609.35869v1  [cs.AI]  26 Sep 2026
+
+Preprint
+w
+e
+␣
+r
+e
+a
+d
+regex cut
+Crossing needs a licence
+4.5
+5.5
+6.5
+Bytes / token ↑
+None
+Regex
+Optimal tax
+28.3–36.8%
+English Wikipedia
+1.10
+1.25
+1.40
+Test bits / byte ↓
+Free fit
+Regex fit
+English · 3 seeds
+(a)  What a cut excludes
+(b)  Compression cost
+(c)  Test prediction
+Squares: BPE
+Both: unrestricted Viterbi
+Figure 1: A compression advantage need not improve prediction. (a) A cut removes crossing
+candidate occurrences; a licence lets a token cross it. (b) English compression optima, enclosed by
+feasible vocabularies and integer-checked lower bounds (K=32768, L=16, Wikipedia); the value
+axis is broken. Squares mark BPE’s achieved compression (4.551 and 5.697 bytes per token); the
+annotated tax interval is 28.3–36.8%. (c) English test bit rates from three paired LM seeds; the value
+axis is broken. Both arms use unrestricted Viterbi encoding, with dictionaries fitted with or without
+regex boundaries. The unrestricted fitted dictionary has higher bit rate in each seed. In panels (b) and
+(c), blue marks the regex-constrained arm and gold the unrestricted arm. Compression certificates
+and test losses refer to their respective evaluation corpora.
+supplies the other end of the interval, so the cost of pre-tokenisation can be measured independently
+of whether BPE or our vocabulary search reaches the optimum.
+In a paired 12-language study, unrestricted fitted dictionaries compress better but have higher mean
+test bits per byte in every language. A replication with independent tuning and evaluation seeds
+retains this direction in 11 of 12 languages. This extends the evidence that minimum token count is
+an incomplete objective for language modelling (Schmidt et al., 2024; Meister, 2026). Appendix E
+gives an extended discussion of related work and scope.
+Vocabulary content, token frequencies and effective byte context change together in this comparison.
+Boundary licences control a complementary quantity: the number of vocabulary entries permitted
+across regex cuts. Their endpoints reproduce the constrained and unrestricted optimisation prob-
+lems, and their certificate measures the compression available at intermediate budgets.
+Contributions.
+We certify the cost of boundaries with an exact numerical checker and two-
+sided optimal-tax intervals (§3–4); measure prediction differences using held-out test comparisons
+with an explicit vocabulary and decoder protocol (§5); and control boundary permissions with a
+boundary-licence formulation and measured compression frontiers (§6).
+2
+RELATED WORK
+Vocabulary optimisation.
+BPE and Unigram optimise merge-frequency and likelihood objec-
+tives, respectively (Gage, 1994; Sennrich et al., 2016; Kudo, 2018; Kudo & Richardson, 2018).
+BytePiece (Su, 2023) trains byte-level Unigram vocabularies with a byte n-gram model and decodes
+by maximising summed token log probabilities. ConvexTok (Tempus et al., 2026) formulates vocab-
+ulary selection and minimum-count segmentation as a linear programme; JOLT (Singh et al., 2026)
+incorporates greedy-inference consistency. We share ConvexTok’s vocabulary-selection relaxation.
+Our contribution is a price certificate that evaluates it without a general-purpose solver on unre-
+stricted document graphs. Its optimisation and numerical verification are separate computations.
+The decomposition separates shortest-path segmentation from vocabulary-budget selection.
+Boundary relaxation and prediction.
+SuperBPE and BoundlessBPE construct vocabularies that
+span conventional boundaries (Liu et al., 2025; Schmidt et al., 2025). Our tax interval instead bounds
+2
+
+Preprint
+the compression cost of the boundary rule independently of a vocabulary-construction heuristic.
+PathPiece (Schmidt et al., 2024) and TokEval (Meister, 2026) show why intrinsic compression must
+be assessed alongside language-model quality. We connect these questions by certifying compres-
+sion optima, comparing prediction under explicit decoder protocols, and formulating a budget on
+crossing permissions.
+3
+THE OCCURRENCE-PRICE CERTIFICATE
+3.1
+VOCABULARY SELECTION AND BOUNDARY CONSTRAINTS
+Let Σ be the alphabet of 256 bytes and let a corpus contain B > 0 bytes in documents D =
+{b(n)}Ndoc
+n=1 . The candidate set C consists of all distinct corpus substrings of lengths 2 through L,
+where L ≥2. A vocabulary contains all 256 bytes and at most K ≥1 additional entries. With
+seg(b; V ) denoting the minimum number of tokens from V whose concatenation is b, define
+OPT(K) =
+min
+S⊆C, |S|≤K
+X
+n
+seg(b(n); Σ ∪S).
+(1)
+Every document defines a candidate directed acyclic graph Gn on byte positions, containing byte
+edges and all candidate occurrences legal under the chosen cut regime. A vocabulary S makes usable
+the byte edges and longer edges whose strings belong to S. Minimum-count encoding is a shortest
+path in this usable subgraph. Other inference rules can produce more tokens, so a lower bound on
+(1) also bounds their achievable token counts.
+A pre-tokeniser π deletes occurrences that cross its cuts, preserving byte edges and document bound-
+aries. In a cut regime, occurrence sets contain only surviving edges; candidate types with no surviv-
+ing occurrence are omitted. Hence OPTπ(K) ≥OPT∅(K). We call
+τπ(K) = OPTπ(K)
+OPT∅(K) −1
+(2)
+the optimal pre-tokenisation tax. This compares two optima; the ratio of two trained vocabularies is
+a different measurement of achieved compression.
+3.2
+PRICES AND THE CERTIFIED BOUND
+The difficulty is that selecting one vocabulary entry enables all of its occurrences, possibly in many
+documents. Prices temporarily separate these decisions: each path pays for the occurrences it uses,
+while vocabulary selection collects their aggregate bids. Subtracting the largest admissible collection
+of bids makes the separation conservative.
+Write xe for edge use and yt for vocabulary inclusion. For edge e, let t(e) denote its byte string and
+E(t) the occurrences of string t. With An the document incidence matrix and dn a unit source-to-
+sink demand, Anx(n) = dn enforces a unit flow. The equivalent integer programme is
+min
+x,y∈{0,1}
+X
+e
+xe
+s.t.
+Anx(n) = dn,
+xe ≤yt(e),
+X
+t
+yt ≤K.
+(3)
+Vocabulary variables index multibyte strings only, and the linking constraint applies only to multi-
+byte edges; byte edges are always available. Relax it using prices λe ≥0, and define the bid for
+token t by Λt = P
+e∈E(t) λe. Write SPn(1 + λ) for the shortest-path cost in the complete candidate
+graph Gn with cost 1 + λe on multibyte edges and cost 1 on byte edges.
+Theorem 1 (Price certificate). For any non-negative occurrence prices,
+OPT(K) ≥CK(λ) :=
+X
+n
+SPn(1 + λ) −
+K
+X
+i=1
+Λ(i).
+(4)
+The bids are sorted in decreasing order and padded with zeros as necessary.
+3
+
+Preprint
+To see the bound directly, take any feasible vocabulary and segmentation. The priced shortest path
+costs no more than this segmentation’s token count plus the prices of its used occurrences. Those
+prices sum to at most the bids of the vocabulary’s K entries, and therefore to at most the top-K bid
+sum. Subtraction gives (4). The proof does not require optimised prices.
+Theorem 2 (LP tightness of the price family). The maximum of CK(λ) over all λ ≥0 equals the
+optimum of (3) relaxed to x ≥0, y ∈[0, 1].
+Thus the full price family loses nothing relative to the LP. A finite optimiser can stop short of that
+maximum, and the LP can lie below the integer optimum. Appendix A.1 gives the explicit LP dual
+and sufficient conditions for integer equality.
+Scalable price optimisation.
+Setting λe = θ/nt(e), where nt = |E(t)|, gives an inexpensive
+initialisation:
+Corollary 3 (Uniform bids). For θ ≥0, OPT(K) ≥P
+n SPn(1 + θ/nt) −Kθ.
+We optimise individual occurrence prices for a selected active set and assign every remaining can-
+didate a bid no larger than the K-th largest bid in the active set. Those candidates remain in the
+shortest-path graph. This restricts the price family while retaining a bound for the full vocabulary
+class (Proposition 9). A suffix-array index supports O(BL) evaluation. Our system, SLOTPRICE
+(Algorithm 1), combines projected price ascent with vocabulary additions, swaps and ruin-and-
+recreate proposals; complete vocabularies are rescored before acceptance. Only accepted improve-
+ments change the upper bound (Appendix B.3); Appendix B.8 separates the effects of the optimisa-
+tion components.
+3.3
+FROM A FORMULA TO CONSERVATIVE REPORTED NUMBERS
+An independent checker converts saved prices into non-negative multiples of 2−32, recomputes to-
+ken bids exactly, and evaluates every shortest path with checked integer arithmetic. Background
+prices are integer quotients whose total bid is no larger than the active threshold. The resulting ratio-
+nal number is itself a valid dual value; its validity does not depend on a floating-point error estimate
+or optimiser convergence. The checker validates candidate identities and occurrence counts, rejects
+overflow, and records input hashes (Appendices A.2 and B.4).
+Combining a positive integer lower bound Lj with a feasible token count Uj in each regime j ∈
+{π, ∅} yields
+max
+
+0, Lπ
+U∅
+−1
+
+≤τπ(K) ≤Uπ
+L∅
+−1.
+(5)
+Reported endpoints are rounded outwards. These are deterministic optimisation intervals, not sam-
+pling confidence intervals (Appendix A.3).
+4
+THE CERTIFIED COST OF PRE-TOKENISATION
+Protocol.
+How much compression does the boundary rule exclude, independently of the vocab-
+ulary learner? The main compression study uses the 20231101 Wikipedia snapshot in twelve lan-
+guages, with approximately 42 MB per language, K = 32768 non-byte entries and L = 16 bytes.
+The o200k-style regex (OpenAI, 2024) and unrestricted regime preserve the same document bound-
+aries. BPE supplies the standard merge baseline, Unigram supplies a likelihood-based objective, and
+Two-stage BPE tests boundary relaxation during merge training. Each baseline receives the same
+corpus, length cap and vocabulary budget. All reported compression scores use minimum-count
+decoding of the released byte vocabulary under the specified cuts. The Two-stage BPE baseline
+is our merge curriculum; the official released SuperBPE vocabulary is evaluated separately in the
+large-vocabulary LM study. Appendices B.1 and B.2 specify corpus preparation and baseline con-
+struction.
+A large cost hidden by a small constrained gap.
+English BPE lies 2.1% above the regex-
+constrained token-count lower bound. Removing the cuts raises this gap to 10.9% (Table 1). The
+4
+
+Preprint
+Table 1: Removing cuts changes the compression optimum. Bytes per token (higher is better),
+with token-count gap to the integer-checked lower bound in parentheses (%), rounded upwards. The
+italic row is a conservative upper ceiling on achievable bytes per token, rounded upwards. Two-stage
+BPE uses an unconstrained merge curriculum and has no regex-constrained entry (–). Unigram opti-
+mizes likelihood, a different objective from minimum token count. English and Chinese Wikipedia,
+K = 32768, L = 16, approximately 42 MB per language; all methods use minimum-count encod-
+ing under the indicated cuts.
+English
+Chinese
+Method
+Regex
+None
+Regex
+None
+Optimum: upper ceiling
+4.642
+6.314
+4.593
+5.084
+SLOTPRICE
+4.616 (0.6)
+5.958 (6.0)
+4.582 (0.3)
+5.045 (0.8)
+BPE
+4.551 (2.1)
+5.697 (10.9)
+4.545 (1.1)
+4.978 (2.2)
+Two-stage BPE
+–
+5.898 (7.1)
+–
+4.967 (2.4)
+Unigram
+2.894 (60.4)
+5.735 (10.1)
+4.006 (14.7)
+4.787 (6.3)
+boundary constraint is therefore essential to the near-optimality comparison: proximity to the con-
+strained bound says little about the unrestricted optimum. SLOTPRICE improves on unrestricted
+BPE by 4.39% in achieved token count.
+The English optimal tax lies in [28.3, 36.8]%; Chinese yields [9.8, 11.0]%. These intervals use a
+lower bound from one regime and a feasible vocabulary from the other, as in (5). They quantify the
+cost of the boundary constraint without treating an achieved vocabulary ratio as the optimum.
+Language variation.
+The achieved pre-tokenisation tax ranges from 10.1% to 56.2% across the
+panel. Figure 2 shows each language’s optimisation interval. In the unrestricted regime, SLOT-
+PRICE uses fewer tokens than both BPE and the local Two-stage baseline in all twelve languages.
+Appendix B.5 gives the complete scores (Table 3).
+Budgets, regexes and deployed tokenisers.
+We next vary the vocabulary budget and boundary
+rule to test the scope of the headline result. In the vocabulary-budget sweep, the achieved tax and
+both endpoints of its certified interval increase across the tested budgets in English and Chinese,
+reaching [53.6, 61.3]% in English (achieved 54.5%) and [14.4, 15.7]% in Chinese (achieved 14.7%)
+at the largest budget, while the English constrained BPE gap narrows from 9.8% to 1.3% (Table 5).
+Replacing the boundary regex by the other deployed pre-tokenisers of Table 6 leaves overlapping tax
+intervals within [25.3, 37.0]% on this corpus. Appendix B.7 also reports the achieved compression
+of released vocabularies under their native and minimum-count decoders (Table 7).
+What limits the interval?
+Small-instance comparisons distinguish certificate optimisation from
+relaxation error. On 14 small instances, occurrence-price optimisation reaches 99.59–99.99% of
+the LP objective. Available integer solves separate the LP–IP gap from vocabulary-search error
+(Table 4; Appendix B.6). A large primal–dual gap can reflect incomplete price optimisation, a
+suboptimal vocabulary, or a gap between the LP and integer optima. The interval remains valid; its
+width measures the compression uncertainty left by these three sources.
+5
+PREDICTION AT MATCHED TRAINING BUDGETS
+The compression certificate measures sequence length. We next ask whether the additional vocabu-
+lary freedom improves prediction. The primary comparison changes vocabulary construction while
+holding the LM-stream decoder fixed: SLOTPRICEπ is fitted with regex boundaries and SLOTPRICE
+without them, then both encode complete documents by unrestricted minimum-count Viterbi decod-
+ing. The contrast measures prediction from the resulting dictionaries under a common decoder.
+Appendix C.1 records decoder protocols and differences in vocabulary-search effort.
+A held-out test comparison in twelve languages.
+For each language, the two arms share an
+85M non-embedding-parameter Transformer, a padded vocabulary of 33,152 entries, a 2048-token
+5
+
+Preprint
+0
+20
+40
+60
+Optimal regex tax (%)
+Vietnamese
+English
+Turkish
+Hindi
+Korean
+Russian
+German
+Finnish
+Japanese
+Arabic
+Chinese
+Thai
+(a)  Compression cost
+−5
+0
+5
+10
+15
+20
+25
+Relative test-bit-rate increase (%)
+(b)  Fitted-vocabulary contrast
+Certified interval
+Achieved tax
+Holm significant
+Not significant
+Figure 2: Compression cost and test prediction cost across languages. (a) Certified intervals
+for the optimal regex tax on Wikipedia; open circles show the corresponding achieved vocabulary
+ratios. (b) Paired test-bit-rate difference between unrestricted and regex-trained SLOTPRICE dictio-
+naries after within-seed rate selection, with unadjusted 95% paired-t intervals over three seeds per
+language; filled markers are Holm-significant at 0.05. Blue marks the compression measurements
+of panel (a); gold marks the prediction contrast of panel (b). The panels use their respective corpora
+and protocols; rows align the language-specific measurements from the two studies. Languages
+share one ordering, sorted by the certified lower endpoint of the panel-(a) interval. The two costs
+rank the languages differently: Vietnamese pairs the highest certified tax with a prediction penalty
+below the panel median, while Arabic pairs the largest prediction penalty with a certified tax below
+the panel median (Tables 3 and 10).
+context, an optimiser, a schedule, and 0.629 G training tokens. Rates are selected separately for each
+arm and seed on a balanced validation grid. We evaluate the selected runs on held-out test text and
+pair them over three training seeds. Bits per byte uses the exact byte lengths of the scored target
+tokens (Appendix C.2).
+The unrestricted fitted dictionaries have higher mean test bits per byte in all 12 languages (Ap-
+pendix C, Table 10). The relative increases range from 0.93% to 17.31%, with an equal-language
+mean of 9.25% (95% language-bootstrap interval, conditional on observed language means, 6.54–
+11.92%). A one-sided sign test gives p = 0.00024 under independent language-level signs. Across
+the separate Wikipedia and language-model corpora, the achieved tax and test penalty have Spear-
+man rank correlation +0.22 (permutation p = 0.49), a descriptive comparison across the twelve
+languages.
+Effects vary across languages and seeds; Holm-corrected paired tests resolve 2 of the 12 contrasts.
+Here, rates are selected within each evaluation seed. The following comparison uses disjoint tuning
+and evaluation seeds (Appendix F.1).
+Independent tuning and evaluation.
+Does the contrast persist when learning-rate selection uses
+different seeds from evaluation? We select rates using 2 tuning seeds and compare the selected
+configurations on 3 independent evaluation seeds per language, retaining the same model geometry
+and 629,145,600 training-token budget. Both dictionaries use unrestricted Viterbi decoding. Train-
+ing windows share sampled raw-byte start positions; evaluation scores a common raw-byte interval
+under each decoder. Appendix F.1 gives the selection and context protocols.
+6
+
+Preprint
+Table 2: Independent tuning preserves the average prediction penalty. Relative test bits-per-byte
+change (%) from the regex-fitted to the unrestricted dictionary; positive values favor the regex-fitted
+dictionary. Entries are paired means ± standard deviations over three evaluation seeds, disjoint from
+the two tuning seeds. † marks a two-sided paired test passing Holm correction over twelve languages
+within the indicated evaluation mode (α = 0.05).
+Language
+Token blocks
+Byte history
+Sliding context
+English
++10.44 ± 1.69
++9.90 ± 1.19†
++10.68 ± 1.81
+German
++11.06 ± 0.84†
++9.61 ± 0.74†
++11.36 ± 0.85†
+Russian
++7.45 ± 1.77
++5.75 ± 1.62
++7.94 ± 1.83
+Finnish
++6.41 ± 1.03
++6.01 ± 0.70†
++6.57 ± 1.11
+Turkish
++8.37 ± 0.69†
++6.88 ± 0.59†
++8.84 ± 0.67†
+Vietnamese
++3.42 ± 0.58
++3.78 ± 0.48†
++3.44 ± 0.56
+Arabic
++13.69 ± 1.31†
++11.13 ± 1.46†
++14.04 ± 1.35†
+Hindi
++10.22 ± 0.38†
++14.73 ± 0.80†
++10.58 ± 0.22†
+Thai
+−0.59 ± 0.36
+−0.11 ± 0.34
+−0.39 ± 0.35
+Korean
++5.35 ± 0.74
++5.12 ± 0.76†
++5.43 ± 0.71†
+Japanese
++3.36 ± 0.65
++2.62 ± 0.61
++3.16 ± 0.38†
+Chinese
++4.62 ± 1.07
++4.95 ± 1.27
++5.36 ± 0.96
+Table 2 reports independent token blocks, byte-capped histories, and sliding token contexts. With
+2048-token blocks, unrestricted fitting increases mean test bits per byte in 11 of 12 languages, with
+an equal-language mean of 6.99%. Capping the available history at 1024 raw bytes retains the same
+direction in 11 languages and a mean of 6.70%. Thai has small negative mean contrasts in both
+modes, with Holm-adjusted p-values above 0.05. The positive cross-language mean persists under
+independent rate selection and the common byte-history cap. History capping controls evaluation
+context; training-byte exposure and vocabulary content differ between arms.
+Scale and training allocation.
+Does the prediction penalty persist when model size and training
+budget increase together? Across the measured English D=20N ladder (20 training tokens per
+non-embedding parameter), the SLOTPRICE penalty against BPE falls from +18.32% at 24M to
++2.65% at 387M (Appendix C.3). Figure 4 varies model size at a fixed token budget; Figure 5
+tracks learning against token and estimated byte exposure. Table 11 summarises scale and training-
+allocation comparisons (Appendix C.3). At 996M non-embedding parameters, K = 200k and
+D = 20N, locally trained Two-stage BPE and the released SuperBPE vocabulary have penalties
+of 2.87% and 0.72% against native BPE with regex boundaries. These broader comparisons use
+different decoder protocols; the SLOTPRICE/SLOTPRICEπ pair isolates dictionary differences under
+a common decoder.
+Byte exposure and linguistic evaluation.
+Can training-byte exposure account for the downstream
+deficit? In a separate 387M control, the mean deficit on the Benchmark of Linguistic Minimal Pairs
+(BLiMP; Warstadt et al., 2020) is larger under matched bytes than under matched tokens (−4.5
+versus −3.6 points); the difference in budget response remains unresolved with 2 seeds per cell
+(Appendix C.4). Figure 6 breaks down the 85M and 996M contrasts by linguistic field and phe-
+nomenon. At 1.88B, the English BLiMP comparisons use 2 checkpoints per arm; their descriptive
+bands do not resolve whether attenuation continues. Together, these controls establish the trade-off
+in the measured settings while leaving its scaling and linguistic mechanism open.
+6
+BOUNDARY LICENCES
+A nested family of boundary permissions.
+Boundary licences measure how compression
+changes as crossing permissions expand, with the global vocabulary budget and candidate universe
+held fixed.
+Let V contain at most K multibyte strings and let W ⊆V contain at most q crossing-licensed
+strings. An occurrence wholly within a pretoken may use any string in V ; an occurrence crossing
+one or more cuts must use a string in W. All byte tokens remain available without charge. The
+7
+
+Preprint
+licence belongs to a string, while legality is checked at each occurrence: a type can appear both
+within a pretoken and across a cut. Thus q counts licensed types, irrespective of how often they
+cross.
+Write OPTπ,q(K) for the minimum token count under this rule. The feasible sets expand with q,
+with exact endpoints
+OPTπ,0(K) = OPTπ(K),
+OPTπ,K(K) = OPT∅(K).
+(6)
+In this family, the occurrence rule is enforced when scoring fitting and held-out compression. Sec-
+tion 5 uses a separate fitted-dictionary comparison with unrestricted Viterbi decoding.
+A certificate for intermediate budgets.
+The certificate extends without assigning a string to a
+single boundary class. For non-negative occurrence prices, let At and Bt be the total prices on
+within-pretoken and crossing occurrences of string t, respectively. Replace the top-K term by
+HK,q(A, B) =
+max
+W ⊆V, |V |≤K, |W |≤q
+ X
+t∈V
+At +
+X
+t∈W
+Bt
+!
+.
+(7)
+Then P
+n SPn(1 + λ) −HK,q(A, B) is a lower bound on OPTπ,q(K).
+To evaluate the support exactly, pad with zero-bid types to obtain m ≥K candidates and sort them
+by decreasing Bt. In an optimal vocabulary, the q licences can be assigned to its first q selected
+types in this order. A split p separates them from the K −q unlicensed selections, giving
+HK,q(A, B) =
+max
+q≤p≤m−K+q
+
+TopSumq(A + B; 1:p) + TopSumK−q(A; p + 1:m)
+	
+.
+(8)
+Here TopSumr(v; I) sums the r largest entries indexed by I, with TopSum0 = 0. Prefix and suffix
+heap passes evaluate all splits in O(m log(K + 1)) time after sorting. Appendix A.4 proves the
+formula and relates the resulting certificate to the joint LP relaxation.
+Measured compression frontiers.
+How much of the endpoint gain requires only a small li-
+cence budget?
+The English and Chinese compression experiments test q = ⌊fK⌋for f ∈
+{0, 0.02, 0.05, 0.1, 0.25, 1}. Each point exports its vocabulary, licences, full candidate graph and
+dyadic certificate witness. Figure 3 distinguishes achieved endpoint recovery from certified bounds
+on optimal recovery on the fitting corpus. Disjoint held-out records provide compression and token
+diagnostics.
+For English, achieved fitting compression rises from 4.75 to 6.24 bytes per token across the end-
+points. The 10% licence budget recovers 85.2% of this achieved token-count reduction. Its certified
+share of the optimal endpoint gain lies in [50.5, 100.0]%. For Chinese, achieved fitting compres-
+sion rises from 4.84 to 5.22 bytes per token across the endpoints. The 10% licence budget recovers
+100.0% of this achieved token-count reduction. Its certified share of the optimal endpoint gain lies
+in [38.7, 100.0]%. Chinese licence use saturates: offered q = 8,192, the fit takes only 3,276 li-
+cences, with held-out compression unchanged from the 10% rung (4.828 bytes per token). At a
+2% licence budget, the achieved count is below the zero-licence certified lower bound in both lan-
+guages, proving an improvement over every zero-licence vocabulary in this model on these fitting
+corpora. Figure 3 plots both series; Tables 12 and 13 report the per-budget diagnostics and the
+certified recovery intervals.
+A cut-placement control.
+Does preserving piece lengths also preserve the compression cost of
+a boundary rule? A separate K = 8,192 cut-placement control preserves each document’s cut
+count and Unicode-character piece-length multiset while permuting their order. At zero licences,
+the relative change in optimal token count from regex to random cuts is enclosed by independent
+certificates. For English, the optimal token-count change is [47.1, 53.5]%. For Chinese, the optimal
+token-count change is [3.9, 6.5]%. Thus cut placement affects optimal compression even when the
+cut count and Unicode-character piece-length multiset are fixed. Table 14 gives the complete budget
+grid. At full licences both cut sets define the same true optimum.
+The full protocols, held-out compression and token diagnostics appear in Appendix D.
+8
+
+Preprint
+0
+2
+5
+10
+25
+100
+Licence budget q (% of K)
+0
+25
+50
+75
+100
+Recovery of endpoint
+token-count reduction (%)
+85.2%
+(a)  English
+0
+2
+5
+10
+25
+100
+Licence budget q (% of K)
+100.0%
+Achieved gain fully
+recovered at q ≥10%
+(b)  Chinese
+Achieved recovery
+Lower bound on optimal recovery
+Figure 3: Small licence budgets recover most of the achieved endpoint gain. Compression re-
+covery as the boundary-licence budget grows, at K = 32,768 multibyte slots and L = 16; the fitting
+corpora contain 8,434,722 English and 8,415,699 Chinese bytes. (a) English. (b) Chinese. Solid
+curves: achieved share of the endpoint token-count reduction, comparing exported occurrence-aware
+vocabularies. Dashed curves and shaded wedge: certified lower bound on the recovered share of the
+optimal endpoint gain (Equation 13); at every interior budget the certified upper bound is 100%.
+Recovery is exactly 0% at q = 0 and 100% at q = K by definition. These are optimisation bounds,
+not sampling uncertainty. The highlighted column marks the 10% licence budget. Tested budgets
+are equally spaced for display; connecting lines do not interpolate certificates.
+7
+DISCUSSION
+The certificate and the language-model comparisons answer complementary questions. The first
+establishes how much compression a boundary rule excludes at fixed corpus, length cap and vo-
+cabulary budget. The second compares prediction from the resulting fitted dictionaries. A small
+optimisation gap inside a constrained problem cannot settle either the cost of that constraint or its
+value for prediction. This distinction explains why near-optimal constrained BPE and substantial
+gains from boundary relaxation can coexist.
+Boundary licences expose a further design choice: permissions can be allocated to selected string
+types while legality remains occurrence-specific. The measured frontier places much of the achieved
+compression gain at small licence budgets, making intermediate policies concrete candidates for
+future language-model evaluation. Compression certificates quantify the available sequence-length
+reduction; prediction measurements determine which reductions are useful.
+8
+CONCLUSION
+Occurrence pricing certifies the compression cost of pre-tokenisation without requiring an exact
+vocabulary search. The resulting intervals expose a substantial boundary cost that constrained opti-
+mality comparisons conceal. The multilingual comparisons favour regex-constrained fitting in most
+languages, including under independent tuning and evaluation, showing why sequence length alone
+is insufficient to choose prediction units. Boundary licences extend the certificate to intermediate
+policies and quantify how much compression they recover.
+LIMITATIONS
+The certificates apply to specified finite corpora, vocabulary budgets and maximum token lengths.
+Certification on other text domains requires their corresponding corpora. The cut-placement control
+preserves character-length multisets while allowing byte-length variation. Language-model results
+9
+
+Preprint
+concern the measured architectures, training budgets and decoder protocols, with three seeds per
+language limiting precision within each language. Token matching fixes training-token allocation
+while byte exposure and context span vary jointly; the measured contrast combines these changes
+with vocabulary content. Vocabulary-search effort also differs between regimes; matching this effort
+would further separate the fitting constraint from the quality of its optimisation. The largest reported
+model has 1.88B non-embedding parameters. Extending the prediction analysis to larger models
+and to intermediate licence budgets remains future work.
+REPRODUCIBILITY STATEMENT
+The supplementary package provides per-seed test measurements, compression endpoints and a self-
+contained script that reconstructs their reported summary statistics. Appendices A, B, C and D give
+proofs and protocols. Appendix F gives the reconstruction commands and Appendix F.1 documents
+the independent tuning/evaluation replication.
+AI STATEMENT
+Generative AI assisted code development, manuscript writing, mathematical and reference checks,
+the authors reviewed and verified all AI-assisted work.
+REFERENCES
+Kaj Bostrom and Greg Durrett. Byte pair encoding is suboptimal for language model pretraining. In
+Findings of the Association for Computational Linguistics: EMNLP 2020, pp. 4617–4624, 2020.
+doi: 10.18653/v1/2020.findings-emnlp.414. URL https://aclanthology.org/2020.
+findings-emnlp.414/.
+Marco Cognetta, Vilém Zouhar, Sangwhan Moon, and Naoaki Okazaki. Two counterexamples to
+tokenization and the noiseless channel. In Proceedings of the 2024 Joint International Conference
+on Computational Linguistics, Language Resources and Evaluation (LREC-COLING 2024), pp.
+16897–16906, 2024. URL https://aclanthology.org/2024.lrec-main.1469/.
+Gérard Cornuéjols, Marshall L. Fisher, and George L. Nemhauser. Location of bank accounts to
+optimize float: an analytic study of exact and approximate algorithms. Management Science, 23
+(8):789–810, 1977. doi: 10.1287/mnsc.23.8.789.
+Mete Erdogan, Abhiram Gorle, Shubham Chandak, Mert Pilanci, and Tsachy Weissman.
+An
+information-theoretic perspective on LLM tokenizers. arXiv preprint arXiv:2601.09039, 2026.
+URL https://arxiv.org/abs/2601.09039.
+Donald Erlenkotter. A dual-based procedure for uncapacitated facility location. Operations Re-
+search, 26(6):992–1009, 1978. doi: 10.1287/opre.26.6.992.
+Marshall L. Fisher. The lagrangian relaxation method for solving integer programming problems.
+Management Science, 27(1):1–18, 1981. doi: 10.1287/mnsc.27.1.1.
+Philip Gage. A new algorithm for data compression. C Users Journal, 12(2), 1994. URL https:
+//jacobfilipp.com/DrDobbs/articles/CUJ/1994/9402/gage/gage.htm.
+Matthias Gallé. Investigating the effectiveness of BPE: The power of shorter sequences. In Pro-
+ceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and
+the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP), pp.
+1375–1381, 2019.
+doi: 10.18653/v1/D19-1141.
+URL https://aclanthology.org/
+D19-1141/.
+Arthur M. Geoffrion. Lagrangean relaxation for integer programming. In M. L. Balinski (ed.),
+Approaches to Integer Programming, volume 2 of Mathematical Programming Studies, pp. 82–
+114. Springer, 1974. doi: 10.1007/BFb0120690.
+10
+
+Preprint
+Michael Held and Richard M. Karp. The traveling-salesman problem and minimum spanning trees.
+Operations Research, 18(6):1138–1162, 1970. doi: 10.1287/opre.18.6.1138.
+Yifan Hu, Frank Liang, Dachuan Zhao, Jonathan Geuter, Varshini Reddy, Craig W. Schmidt, and
+Chris Tanner. Entropy-driven pre-tokenization for byte-pair encoding. In Tokenization Workshop
+at ICML (TokShop), 2025. URL https://openreview.net/forum?id=1hcu9Vq4Or.
+Qi Huangfu and J. A. J. Hall. Parallelizing the dual revised simplex method. Mathematical Pro-
+gramming Computation, 10(1):119–142, 2018. doi: 10.1007/s12532-017-0130-5.
+Taku Kudo. Subword regularization: Improving neural network translation models with multiple
+subword candidates. In Proceedings of the 56th Annual Meeting of the Association for Computa-
+tional Linguistics (Volume 1: Long Papers), pp. 66–75, 2018. doi: 10.18653/v1/P18-1007. URL
+https://aclanthology.org/P18-1007/.
+Taku Kudo and John Richardson. SentencePiece: A simple and language independent subword
+tokenizer and detokenizer for neural text processing. In Proceedings of the 2018 Conference on
+Empirical Methods in Natural Language Processing: System Demonstrations, pp. 66–71, 2018.
+doi: 10.18653/v1/D18-2012. URL https://aclanthology.org/D18-2012/.
+Alisa Liu, Jonathan Hayase, Valentin Hofmann, Sewoong Oh, Noah A. Smith, and Yejin Choi.
+SuperBPE: Space travel for language models. In Second Conference on Language Modeling
+(COLM), 2025. URL https://openreview.net/forum?id=lcDRvffeNP.
+Clara Meister. TokEval: A tokenizer analysis suite. In Third Conference on Language Modeling
+(COLM), 2026. URL https://arxiv.org/abs/2608.18062.
+OpenAI. tiktoken: o200k_base encoding, 2024. URL https://github.com/openai/
+tiktoken. Accessed 2026-09-19.
+Artidoro Pagnoni, Ram Pasunuru, Pedro Rodriguez, John Nguyen, Benjamin Muller, Margaret
+Li, Chunting Zhou, Lili Yu, Jason Weston, Luke Zettlemoyer, Gargi Ghosh, Mike Lewis, Ari
+Holtzman, and Srinivasan Iyer.
+Byte latent transformer: Patches scale better than tokens.
+In Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics
+(Volume 1: Long Papers), pp. 9238–9258, 2025. doi: 10.18653/v1/2025.acl-long.453. URL
+https://aclanthology.org/2025.acl-long.453/.
+Guilherme
+Penedo,
+Hynek
+Kydlíˇcek,
+Loubna
+Ben
+Allal,
+Anton
+Lozhkov,
+Margaret
+Mitchell,
+Colin
+Raffel,
+Leandro
+Von
+Werra,
+and
+Thomas
+Wolf.
+The
+FineWeb
+datasets:
+Decanting the web for the finest text data at scale.
+In Advances in Neu-
+ral Information Processing Systems, volume 37, 2024.
+doi:
+10.52202/079017-0970.
+URL
+https://proceedings.neurips.cc/paper_files/paper/2024/
+hash/370df50ccfdf8bde18f8f9c2d9151bda-Abstract-Datasets_and_
+Benchmarks_Track.html.
+Guilherme Penedo, Hynek Kydlíˇcek, Vinko Sabolˇcec, Bettina Messmer, Negar Foroutan, Amir Hos-
+sein Kargaran, Colin Raffel, Martin Jaggi, Leandro Von Werra, and Thomas Wolf. FineWeb2:
+One pipeline to scale them all — adapting pre-training data processing to every language. arXiv
+preprint arXiv:2506.20920, 2025. URL https://arxiv.org/abs/2506.20920.
+Craig W. Schmidt, Varshini Reddy, Haoran Zhang, Alec Alameddine, Omri Uzan, Yuval Pinter, and
+Chris Tanner. Tokenization is more than compression. In Proceedings of the 2024 Conference on
+Empirical Methods in Natural Language Processing, pp. 678–702, 2024. doi: 10.18653/v1/2024.
+emnlp-main.40. URL https://aclanthology.org/2024.emnlp-main.40/.
+Craig W. Schmidt, Varshini Reddy, Chris Tanner, and Yuval Pinter. Boundless byte pair encoding:
+Breaking the pre-tokenization barrier. In Second Conference on Language Modeling (COLM),
+2025. URL https://openreview.net/forum?id=oPAjXGV8qQ.
+Craig W. Schmidt, Chris Tanner, and Yuval Pinter. Faster superword tokenization. In Third Con-
+ference on Language Modeling (COLM), 2026. URL https://arxiv.org/abs/2604.
+05192.
+11
+
+Preprint
+Rico Sennrich, Barry Haddow, and Alexandra Birch. Neural machine translation of rare words with
+subword units. In Proceedings of the 54th Annual Meeting of the Association for Computational
+Linguistics (Volume 1: Long Papers), pp. 1715–1725, 2016. doi: 10.18653/v1/P16-1162. URL
+https://aclanthology.org/P16-1162/.
+Adhiraj Singh, Deepanshu Mody, Ghina Al Shdaifat, Hamza Alshamy, Adam Wiemerslage, Varshini
+Reddy, and Craig W. Schmidt. Joint optimization for greedy longest-match tokenization. arXiv
+preprint arXiv:2607.23362, 2026. URL https://arxiv.org/abs/2607.23362.
+Jianlin Su. BytePiece: A more pure and effective tokenizer. https://github.com/bojone/
+bytepiece, 2023.
+Jan Tempus, Philip Whittington, Craig W. Schmidt, Dennis Komm, and Tiago Pimentel.
+To-
+kenisation via convex relaxations.
+arXiv preprint arXiv:2605.22821, 2026.
+URL https:
+//arxiv.org/abs/2605.22821.
+Junxiong Wang, Tushaar Gangavarapu, Jing Nathan Yan, and Alexander M. Rush. MambaByte:
+Token-free selective state space model. In First Conference on Language Modeling (COLM),
+2024. URL https://openreview.net/forum?id=X1xNsuKssb.
+Alex Warstadt, Alicia Parrish, Haokun Liu, Anhad Mohananey, Wei Peng, Sheng-Fu Wang, and
+Samuel R. Bowman. BLiMP: The benchmark of linguistic minimal pairs for English. Transac-
+tions of the Association for Computational Linguistics, 8:377–392, 2020. doi: 10.1162/tacl_a_
+00321. URL https://aclanthology.org/2020.tacl-1.25/.
+Lili Yu, Dániel Simig, Colin Flaherty, Armen Aghajanyan, Luke Zettlemoyer, and Mike
+Lewis.
+MEGABYTE: Predicting million-byte sequences with multiscale transformers.
+In
+Advances in Neural Information Processing Systems, volume 36, 2023.
+doi:
+10.52202/
+075280-3447.
+URL https://papers.neurips.cc/paper_files/paper/2023/
+hash/f8f78f8043f35890181a824e53a57134-Abstract-Conference.html.
+Yijiong Yu, Ziyun Dai, Zekun Wang, Wei Wang, Ran Chen, and Ji Pei. OpenCSG Chinese corpus:
+A series of high-quality Chinese datasets for LLM training. arXiv preprint arXiv:2501.08197,
+2025. URL https://arxiv.org/abs/2501.08197.
+Vilém Zouhar, Clara Meister, Juan Luis Gastaldi, Li Du, Mrinmaya Sachan, and Ryan Cot-
+terell.
+Tokenization and the noiseless channel.
+In Proceedings of the 61st Annual Meeting
+of the Association for Computational Linguistics (Volume 1: Long Papers), pp. 5184–5207,
+2023. doi: 10.18653/v1/2023.acl-long.284. URL https://aclanthology.org/2023.
+acl-long.284/.
+12
+
+Preprint
+A
+PROOFS AND NUMERICAL CERTIFICATION
+Throughout, the corpus is nonempty, C and Gn are defined in §3, and K ≥1 is an integer. In a cut
+regime, E(t) contains only surviving occurrences. For the cardinality-constrained problem, types
+with no surviving occurrence are omitted without changing the optimum, so nt = |E(t)| > 0. Write
+Λt = P
+e∈E(t) λe and order the bids as Λ(1) ≥Λ(2) ≥· · · , padding with zeros beyond |C|. Set
+λe = 0 on byte edges. For a chosen shortest-path segmentation, mt counts the used occurrences of
+t and ρt = mt/nt.
+A.1
+VOCABULARY SELECTION AND PRICE DUALITY
+Integer formulation.
+Proposition 4. val(IP) = OPT(K) for the program (3).
+Proof. (≤) Let S⋆attain (1). Set y = 1S⋆and let x(n) be the indicator of a shortest 0→|b(n)| path
+in Gn restricted to edges usable under S⋆; byte edges ensure that such a path exists. The pair (x, y)
+is feasible and has objective P
+n seg(b(n); Σ ∪S⋆) = OPT(K).
+(≥) Let (x, y) be feasible and integral and put S = {t : yt = 1}, so |S| ≤K. The support of a 0/1
+unit flow is a single directed path plus circulations, and a DAG has no directed cycles, so the flow is
+a single directed path; the linking constraints force every token edge on that path to have t(e) ∈S.
+Hence the path is a valid segmentation of b(n) over Σ ∪S, its length is at least seg(b(n); Σ ∪S), and
+summing over n gives a value at least that of (1) at S, hence at least OPT(K).
+The LP and its dual.
+Let (LP) be (3) with x ≥0 and y ∈[0, 1] (the constraint x ≤1 is implied
+by unit flow on a DAG and may be dropped). Assigning free potentials ϕn
+i to the flow equalities,
+λe ≥0 to xe ≤yt(e), θ ≥0 to P
+t yt ≤K and wt ≥0 to yt ≤1, the dual of (LP) is
+(D)
+max
+λ,θ,w ≥0, ϕ free
+X
+n
+
+ϕn
+|b(n)| −ϕn
+0
+
+−Kθ −
+X
+t∈C
+wt
+s.t.
+ϕn
+j −ϕn
+i ≤1 + λe
+for every token edge e = (i, j) ∈Gn,
+ϕn
+i+1 −ϕn
+i ≤1
+for every byte edge,
+Λt ≤θ + wt
+for every t ∈C.
+(9)
+For an (LP)-feasible (x, y) and a (D)-feasible (ϕ, λ, θ, w), the first two constraints of (9) read ϕj(e)−
+ϕi(e) −λe ≤1 for every edge, and x ≥0, so
+X
+e
+xe ≥
+X
+e
+ ϕj(e) −ϕi(e)
+
+xe −
+X
+e
+λexe =
+X
+n
+
+ϕn
+|b(n)| −ϕn
+0
+
+−
+X
+e
+λexe,
+(10)
+the last step by flow conservation: x(n) carries one unit from node 0 to node |b(n)|, so the telescoping
+sum of potential differences is ϕn
+|b(n)| −ϕn
+0. For the remaining term,
+X
+e
+λexe =
+X
+t∈C
+X
+e∈E(t)
+λexe ≤
+X
+t
+Λtyt ≤
+X
+t
+(θ + wt)yt ≤Kθ +
+X
+t
+wt,
+(11)
+using xe ≤yt(e) with λ ≥0, then Λt ≤θ + wt with y ≥0, then P
+t yt ≤K with θ ≥0 and yt ≤1
+with w ≥0. Combining (10) and (11) gives val(D) ≤val(LP).
+Price certificate (Theorem 1).
+Proof. Fix λ ≥0 and construct a (D)-feasible point explicitly. Let ϕn
+i be the length of a shortest
+0 →i path in Gn under costs 1 on byte edges and 1 + λe on token edges (all token edges present),
+so ϕn
+0 = 0, ϕn
+|b(n)| = SPn(1 + λ), and the two potential constraints of (9) hold by definition of a
+shortest-path distance. Put θ := Λ(K) and wt := max(0, Λt −θ); then λ, θ, w ≥0 and Λt ≤θ + wt
+for every t, so the point is feasible. Its objective is
+X
+n
+SPn(1 + λ) −KΛ(K) −
+X
+t
+max(0, Λt −Λ(K)) =
+X
+n
+SPn(1 + λ) −
+K
+X
+i=1
+Λ(i),
+13
+
+Preprint
+because with r := |{t : Λt > Λ(K)}| ≤K −1 we have KΛ(K) + P
+i≤r(Λ(i) −Λ(K)) =
+P
+i≤r Λ(i) + (K −r)Λ(K) = P
+i≤K Λ(i), the last equality because ranks r+1, . . . , K all carry the
+value Λ(K). Weak duality for (9) and val(LP) ≤val(IP) = OPT(K) (Proposition 4) give (4).
+For later use, eliminating the potentials and w at fixed (λ, θ) gives
+L(λ, θ) =
+X
+n
+SPn(1 + λ) −Kθ −
+X
+t∈C
+max(0, Λt −θ).
+(12)
+Remark 5 (Optimal budget multipliers). At fixed λ, the maximisers of L(λ, θ) over θ ≥0 form
+[Λ(K+1), Λ(K)]. On each open interval between bid values, the slope is −K + |{t : Λt > θ}|; it
+is positive below the maximising interval and negative above it. Every point in the interval gives
+P
+n SPn(1 + λ) −P
+i≤K Λ(i), including the selected endpoint θ = Λ(K). Zero padding covers
+K ≥|C|.
+LP tightness of the price family (Theorem 2).
+Proof. At fixed (λ, θ), maximising the dual objective (9) over the potentials gives the shortest-path
+value P
+n SPn(1 + λ). The optimal upper-bound multipliers are wt = max(0, Λt −θ). Conse-
+quently,
+max
+ϕ,w: (D) feasible obj(ϕ, λ, θ, w) = L(λ, θ).
+The primal LP is feasible by the byte-only segmentation and has non-negative objective. LP strong
+duality therefore gives maxλ,θ≥0 L(λ, θ) = val(LP), with the maximum attained. Maximising over
+θ as in Remark 5 gives the equivalent occurrence-price formulation maxλ≥0 CK(λ) = val(LP),
+where CK is the right-hand side of (4).
+Remark 6 (Optimisation and integrality gaps). Theorem 2 characterises the maximum over all
+occurrence prices. Before integer rounding, a finite run, a restricted price family, and a feasible
+vocabulary can each leave a gap:
+LB ≤val(LP) ≤OPT(K) ≤UB.
+The first difference is dual optimisation error, the second is the integrality gap, and the third is pri-
+mal suboptimality. Table 4 compares these quantities using numerical HiGHS reference solves on
+tractable instances. For a positive lower bound, the reported UB/LB −1 bounds a vocabulary’s rel-
+ative suboptimality from above without assuming that any of these differences vanishes. The integer
+rounding in Proposition 12 strengthens the bound on OPT(K) and is not used when comparing a
+dual objective with the LP optimum.
+Integer equality.
+Corollary 7 (Self-certifying exactness). Assume K ≤|C|. Suppose a shortest-path segmentation at
+λ ≥0 and a set S⋆of K largest bids satisfy mt = nt on S⋆and mt = 0 outside it. Then S⋆is an
+optimal vocabulary and
+CK(λ) = val(LP) = OPT(K) = UB,
+where UB is the token count of that segmentation.
+Proof. The segmentation is feasible for Σ ∪S⋆, so OPT(K) ≤UB. It uses every occurrence of
+each selected candidate and no other token edges; hence
+X
+n
+SPn(1 + λ) = UB +
+X
+t∈S⋆
+Λt = UB +
+X
+i≤K
+Λ(i).
+Thus CK(λ) = UB, and CK(λ) ≤val(LP) ≤OPT(K) ≤UB forces equality throughout.
+Occurrence prices need not be constant within a candidate.
+14
+
+Preprint
+A.2
+RESTRICTED PRICING AND EXACT VERIFICATION
+Restricted price families.
+Lemma 8 (Restriction). (4) holds for every λ ≥0 with no further conditions. In particular it holds
+when coordinates of λ are tied to one another, fixed to constants, or optimised over any subset —
+restricting the price family can only weaken the bound, never invalidate it. Likewise P
+i≤K Λ(i)
+must be the sum of the K largest bids of the multiset over C: if several distinct candidates share a
+price they contribute one term each.
+Uniform prices (Corollary 3).
+Proof. Set λe = θ/nt(e). Every candidate has bid θ, so for K ≤|C| the top-K sum is Kθ. Each
+path has cost |P|+θ P
+e∈P ∩tok 1/nt(e), affine in θ. Its minimum over paths, minus Kθ, is therefore
+concave and piecewise linear. When K > |C|, subtracting Kθ gives a weaker but still valid bound.
+At a differentiability point, the derivative of this one-dimensional bound is P
+t ρt −K. An interior
+differentiable maximiser therefore satisfies P
+t ρt = K; at an interior kink, the left and right deriva-
+tives bracket zero. A maximiser at θ = 0 instead requires only a nonpositive right derivative. Thus
+usage fractions express the marginal response to a common slot price; they need not sum to K for
+an individual segmentation selected at a kink.
+Background pricing.
+Proposition 9 (Background pricing). Let A ⊆C with |A| ≥K be any active set, choose Λt ≥0
+freely for t ∈A, put θ := the K-th largest bid over A, and set Λt := θ for every t ∈C \ A (ties
+resolved in favour of A). Then a set of K largest bids of the full multiset lies in A, and (4) holds
+with the sum taken over A only.
+Proof. Every t /∈A has Λt = θ and, by the choice of θ as the K-th largest bid over A, at least K
+members of A have Λt ≥θ. A set of K largest bids of the multiset over C may therefore be chosen
+inside A, so P
+i≤K Λ(i) = P
+t∈T Λt for some T ⊆A with |T | = K, and Theorem 1 applies
+verbatim. Setting Λt = θ for t /∈A is realised in the shortest-path pass by pricing each occurrence
+of such a t at θ/nt, which is legal for any λ ≥0 by Lemma 8.
+Remark 10 (Choosing the active set). For any A with |A| ≥K, the bound applies to vocabularies
+over the full candidate set C. Choosing A affects tightness and computational cost. We select
+the M candidates with largest nt(|t| −1), an upper bound on their savings relative to byte-only
+segmentation. Inactive hapaxes can share a stored representation because each distinct candidate
+retains its own bid θ and remains present in the shortest-path problem.
+Exact verification.
+Lemma 11 (Certificate checking). Given (λ, K) and the corpus, the right-hand side of (4) is com-
+putable by one shortest-path pass per document plus a top-K

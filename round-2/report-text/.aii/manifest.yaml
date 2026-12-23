@@ -1,0 +1,2 @@
+# No heavy paths in this workspace: every output is text well under the 10 MB auto-keep floor.
+entries: []
