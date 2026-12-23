@@ -56,7 +56,7 @@ The run uses seed 0 everywhere. It trains 8 SentencePiece models in a spawned ch
 `method_out.json` is then in the exp_gen_sol_out layout: one dataset group with 99,359 examples, one per held-out test word type. Each example has the word as `input`, its log10 count as `output`, and `predict_*` fields with each method's prediction (baseline, and for each of the 8 cells the boundary `_bnd`, tokens-per-word `_tpw` and random-control `_ctl` predictions, rounded to 3 decimals). The complete result object, with cells and statistics, is under `metadata.result`. The predictions are read from `results/raw/`, the saved outputs of the full run; no value is estimated. Mini and preview variants come from the aii-json formatter:
 
 ```
-python3 /ai-inventor/.claude/skills/aii-json/scripts/aii_json_format_mini_preview.py --format exp_gen_sol_out --input method_out.json
+python3 ../../../tools/aii-json/scripts/aii_json_format_mini_preview.py --format exp_gen_sol_out --input method_out.json
 ```
 
 Validation: `aii_json_validate_schema.py --format exp_gen_sol_out --file method_out.json` passes for the full, mini and preview files. The formatter writes the full copy indented (157 MB), which exceeds the limit, so `full_method_out.json` is copied from the compact `method_out.json` afterwards.
