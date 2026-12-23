@@ -1,0 +1,9 @@
+entries:
+  - path: results/
+    keep: 16-cell results, decision file and per-word predictions; about 30 min of CPU to regenerate and needed by the write-up
+  - path: scratch/
+    delete: regenerable
+    source: "bash restore.sh"
+  - path: .venv/
+    delete: regenerable
+    source: "uv venv .venv && VIRTUAL_ENV=.venv uv pip install sentencepiece numpy scipy scikit-learn pyarrow loguru jsonschema"
