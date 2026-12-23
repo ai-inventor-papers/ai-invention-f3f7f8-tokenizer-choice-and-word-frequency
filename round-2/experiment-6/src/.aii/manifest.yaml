@@ -1,0 +1,7 @@
+entries:
+  - path: scratch/
+    delete: regenerable
+    source: "uv venv --python 3.12 scratch/.venv && uv pip install sentencepiece numpy scipy scikit-learn pandas loguru pyarrow huggingface_hub && scratch/.venv/bin/python method.py  (method.py downloads Salesforce/wikitext wikitext-103-raw-v1 into scratch/wikitext)"
+  - path: __pycache__/
+    delete: regenerable
+    source: "python3 -m py_compile method.py  (recreates the bytecode cache; Python also writes it on any import)"
