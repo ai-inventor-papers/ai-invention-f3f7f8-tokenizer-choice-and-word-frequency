@@ -1,0 +1,54 @@
+{
+ "folds_disjoint_and_cover": true,
+ "fold_sizes": {
+  "0": 109112,
+  "1": 109112
+ },
+ "fold_common_sizes": {
+  "0": 500,
+  "1": 500
+ },
+ "text_test_type_occurrences": {
+  "fold0_10mb": 0,
+  "fold0_50mb": 0,
+  "fold1_10mb": 0,
+  "fold1_50mb": 0
+ },
+ "random_cut_boundary_count_ok": {
+  "fold0_10mb_8000_bpe": true,
+  "fold0_10mb_8000_unigram": true,
+  "fold0_10mb_16000_bpe": true,
+  "fold0_10mb_16000_unigram": true,
+  "fold0_50mb_8000_bpe": true,
+  "fold0_50mb_8000_unigram": true,
+  "fold0_50mb_16000_bpe": true,
+  "fold0_50mb_16000_unigram": true,
+  "fold1_10mb_8000_bpe": true,
+  "fold1_10mb_8000_unigram": true,
+  "fold1_10mb_16000_bpe": true,
+  "fold1_10mb_16000_unigram": true,
+  "fold1_50mb_8000_bpe": true,
+  "fold1_50mb_8000_unigram": true,
+  "fold1_50mb_16000_bpe": true,
+  "fold1_50mb_16000_unigram": true
+ },
+ "boundary_vector_matches_piece_count": {
+  "fold0_10mb_8000_bpe": true,
+  "fold0_10mb_8000_unigram": true,
+  "fold0_10mb_16000_bpe": true,
+  "fold0_10mb_16000_unigram": true,
+  "fold0_50mb_8000_bpe": true,
+  "fold0_50mb_8000_unigram": true,
+  "fold0_50mb_16000_bpe": true,
+  "fold0_50mb_16000_unigram": true,
+  "fold1_10mb_8000_bpe": true,
+  "fold1_10mb_8000_unigram": true,
+  "fold1_10mb_16000_bpe": true,
+  "fold1_10mb_16000_unigram": true,
+  "fold1_50mb_8000_bpe": true,
+  "fold1_50mb_8000_unigram": true,
+  "fold1_50mb_16000_bpe": true,
+  "fold1_50mb_16000_unigram": true
+ },
+ "kn_oof_halves_disjoint": true
+}

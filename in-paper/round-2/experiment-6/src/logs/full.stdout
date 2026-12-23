@@ -1,0 +1,44 @@
+2026-12-22 21:31:15.587 +00:00 | INFO     | __main__:main:456 - sizes=[10, 50] vocabs=[8000, 16000] learners=['ridge', 'hgb'] boot=2000 subset=0
+2026-12-22 21:31:44.965 +00:00 | INFO     | __main__:count_types:266 - counted 470,773 distinct runs, 80,359,978 tokens in 29s
+2026-12-22 21:31:46.008 +00:00 | INFO     | __main__:main:466 - types N=218,224 common=1000 rare=217224 folds=[109112, 109112]
+2026-12-22 21:32:17.180 +00:00 | INFO     | __main__:build_texts:348 - fold 0: text built in 31s; removed 0.452 of tokens
+2026-12-22 21:32:19.073 +00:00 | INFO     | __main__:main:487 - fold 0: text checks done
+2026-12-22 21:32:34.494 +00:00 | INFO     | __main__:main:490 - fold 0: KN scores done
+2026-12-22 21:33:10.793 +00:00 | INFO     | __main__:main:545 - fold 0 10MB v8000 ridge: arms fitted
+2026-12-22 21:33:20.480 +00:00 | INFO     | __main__:main:545 - fold 0 10MB v8000 hgb: arms fitted
+2026-12-22 21:33:54.250 +00:00 | INFO     | __main__:main:545 - fold 0 10MB v16000 ridge: arms fitted
+2026-12-22 21:34:02.914 +00:00 | INFO     | __main__:main:545 - fold 0 10MB v16000 hgb: arms fitted
+2026-12-22 21:34:54.760 +00:00 | INFO     | __main__:main:545 - fold 0 50MB v8000 ridge: arms fitted
+2026-12-22 21:35:05.787 +00:00 | INFO     | __main__:main:545 - fold 0 50MB v8000 hgb: arms fitted
+2026-12-22 21:35:55.355 +00:00 | INFO     | __main__:main:545 - fold 0 50MB v16000 ridge: arms fitted
+2026-12-22 21:36:03.909 +00:00 | INFO     | __main__:main:545 - fold 0 50MB v16000 hgb: arms fitted
+2026-12-22 21:36:03.948 +00:00 | INFO     | __main__:main:548 - fold 0 done in 258s
+2026-12-22 21:36:33.595 +00:00 | INFO     | __main__:build_texts:348 - fold 1: text built in 30s; removed 0.544 of tokens
+2026-12-22 21:36:35.275 +00:00 | INFO     | __main__:main:487 - fold 1: text checks done
+2026-12-22 21:36:47.901 +00:00 | INFO     | __main__:main:490 - fold 1: KN scores done
+2026-12-22 21:37:21.965 +00:00 | INFO     | __main__:main:545 - fold 1 10MB v8000 ridge: arms fitted
+2026-12-22 21:37:30.990 +00:00 | INFO     | __main__:main:545 - fold 1 10MB v8000 hgb: arms fitted
+2026-12-22 21:38:04.397 +00:00 | INFO     | __main__:main:545 - fold 1 10MB v16000 ridge: arms fitted
+2026-12-22 21:38:13.931 +00:00 | INFO     | __main__:main:545 - fold 1 10MB v16000 hgb: arms fitted
+2026-12-22 21:39:07.041 +00:00 | INFO     | __main__:main:545 - fold 1 50MB v8000 ridge: arms fitted
+2026-12-22 21:39:15.935 +00:00 | INFO     | __main__:main:545 - fold 1 50MB v8000 hgb: arms fitted
+2026-12-22 21:40:05.179 +00:00 | INFO     | __main__:main:545 - fold 1 50MB v16000 ridge: arms fitted
+2026-12-22 21:40:14.317 +00:00 | INFO     | __main__:main:545 - fold 1 50MB v16000 hgb: arms fitted
+2026-12-22 21:40:14.368 +00:00 | INFO     | __main__:main:548 - fold 1 done in 250s
+2026-12-22 21:40:14.939 +00:00 | INFO     | __main__:main:563 - 10MB_v8000_ridge: bootstrap 2000 resamples
+2026-12-22 21:59:46.824 +00:00 | INFO     | __main__:main:580 - 10MB_v8000_ridge: D overall = {'point': 0.0035340236383228363, 'ci95_lo': 0.002372746362963976, 'ci95_hi': 0.0047737570858684885}
+2026-12-22 21:59:47.312 +00:00 | INFO     | __main__:main:563 - 10MB_v8000_hgb: bootstrap 2000 resamples
+2026-12-22 22:15:47.286 +00:00 | INFO     | __main__:main:580 - 10MB_v8000_hgb: D overall = {'point': 0.0032784719483627822, 'ci95_lo': 0.002575037725852926, 'ci95_hi': 0.003940105271402631}
+2026-12-22 22:15:47.812 +00:00 | INFO     | __main__:main:563 - 10MB_v16000_ridge: bootstrap 2000 resamples
+2026-12-22 22:34:26.408 +00:00 | INFO     | __main__:main:580 - 10MB_v16000_ridge: D overall = {'point': 0.002121052200029616, 'ci95_lo': 0.0006974187875326832, 'ci95_hi': 0.0035338536111557566}
+2026-12-22 22:34:26.872 +00:00 | INFO     | __main__:main:563 - 10MB_v16000_hgb: bootstrap 2000 resamples
+2026-12-22 22:50:07.217 +00:00 | INFO     | __main__:main:580 - 10MB_v16000_hgb: D overall = {'point': 0.003876144919004343, 'ci95_lo': 0.0030734002773345924, 'ci95_hi': 0.004768449162751481}
+2026-12-22 22:50:07.758 +00:00 | INFO     | __main__:main:563 - 50MB_v8000_ridge: bootstrap 2000 resamples
+2026-12-22 23:08:35.378 +00:00 | INFO     | __main__:main:580 - 50MB_v8000_ridge: D overall = {'point': 0.0051579260401384275, 'ci95_lo': 0.00406334370302885, 'ci95_hi': 0.00635112684843082}
+2026-12-22 23:08:35.836 +00:00 | INFO     | __main__:main:563 - 50MB_v8000_hgb: bootstrap 2000 resamples
+2026-12-22 23:24:23.429 +00:00 | INFO     | __main__:main:580 - 50MB_v8000_hgb: D overall = {'point': 0.003409938838346671, 'ci95_lo': 0.002771723786728633, 'ci95_hi': 0.004062655718827136}
+2026-12-22 23:24:23.949 +00:00 | INFO     | __main__:main:563 - 50MB_v16000_ridge: bootstrap 2000 resamples
+2026-12-22 23:43:07.860 +00:00 | INFO     | __main__:main:580 - 50MB_v16000_ridge: D overall = {'point': 0.003090708230445327, 'ci95_lo': 0.001743061622996965, 'ci95_hi': 0.00447454008903062}
+2026-12-22 23:43:08.362 +00:00 | INFO     | __main__:main:563 - 50MB_v16000_hgb: bootstrap 2000 resamples
+2026-12-22 23:59:49.229 +00:00 | INFO     | __main__:main:580 - 50MB_v16000_hgb: D overall = {'point': 0.005574172099455543, 'ci95_lo': 0.004749808215173986, 'ci95_hi': 0.006398360658771949}
+2026-12-22 23:59:49.233 +00:00 | INFO     | __main__:main:627 - wrote results/method_out.json; verdict 1: finding: same sign and 95% interval excludes zero in every cell (unigram higher)

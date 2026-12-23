@@ -1,0 +1,3 @@
+band A test: rho(char_lp_per_char, log count) = -0.2678; rho(-word length, log count) = 0.3604
+band B test: rho(char_lp_per_char, log count) = 0.2334; rho(-word length, log count) = 0.0564
+band A all: rho(char_lp_per_char, log count) = -0.2693; rho(-word length, log count) = 0.3453

@@ -1,0 +1,59 @@
+19:39:43|INFO   |Run: smoke=True results=/work/work/run_zN-FaQtCzg-4/round-1/experiment-1/src/scratch/smoke/results scratch=/work/work/run_zN-FaQtCzg-4/round-1/experiment-1/src/scratch/smoke/scratch n_boot=50 vocabs=(8000,)
+19:39:43|INFO   |Loaded 218770 types from /work/work/run_zN-FaQtCzg-4/round-1/experiment-1/src/results/types.tsv
+19:39:44|INFO   |SMOKE: restricted to top 2000 types
+19:39:44|INFO   |Split: {'A': {'train': 500, 'test': 500}, 'B': {'train': 500, 'test': 500}}
+19:39:44|INFO   |Words: total=2000 train=1000 test=1000
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+19:40:06|INFO   |Restored raw train text at /work/work/run_zN-FaQtCzg-4/round-1/experiment-1/src/scratch/wikitext103_raw_train.txt
+19:40:07|INFO   |Tokenizer corpus: {'bytes': 5242880, 'approx_tokens': 973972, 'tokens_removed_in_scanned_text': 446178, 'input_lines_scanned': 25876, 'cap_bytes': 5242880}
+19:40:08|INFO   |Unit check [rmTEST]: removed-split type runs in corpus = 0
+19:40:09|INFO   |Tokenizer corpus: {'bytes': 5242880, 'approx_tokens': 979267, 'tokens_removed_in_scanned_text': 405475, 'input_lines_scanned': 25260, 'cap_bytes': 5242880}
+19:40:09|INFO   |Unit check [rmTRAIN]: removed-split type runs in corpus = 0
+19:40:09|INFO   |Training sentencepiece model=bpe vocab=8000 corpus=rmTEST
+19:40:09|INFO   |Trained bpe_8000_rmTEST in 0s
+19:40:09|INFO   |bpe_8000_rmTEST: actual vocab size 8000
+19:40:09|INFO   |Training sentencepiece model=bpe vocab=8000 corpus=rmTRAIN
+19:40:10|INFO   |Trained bpe_8000_rmTRAIN in 0s
+19:40:10|INFO   |bpe_8000_rmTRAIN: actual vocab size 8000
+19:40:10|INFO   |Training sentencepiece model=unigram vocab=8000 corpus=rmTEST
+19:40:14|INFO   |Trained unigram_8000_rmTEST in 4s
+19:40:14|INFO   |unigram_8000_rmTEST: actual vocab size 8000
+19:40:14|INFO   |Training sentencepiece model=unigram vocab=8000 corpus=rmTRAIN
+19:40:19|INFO   |Trained unigram_8000_rmTRAIN in 5s
+19:40:19|INFO   |unigram_8000_rmTRAIN: actual vocab size 8000
+19:40:19|INFO   |Segmented 2000 words with bpe_8000; mean tokens/word=2.102
+19:40:19|INFO   |Segmented 2000 words with unigram_8000; mean tokens/word=2.010
+19:40:19|INFO   |char KN unit checks: 15/20 common words beat nonword per char; max |sum-1| = 0.00e+00
+19:40:19|INFO   |char KN unit checks: mean per-char lp common=-4.515 nonword=-7.570
+19:40:19|INFO   |char KN fold 0: trained on 800 types, scored 200
+19:40:19|INFO   |char KN fold 1: trained on 800 types, scored 200
+19:40:19|INFO   |char KN fold 2: trained on 800 types, scored 200
+19:40:19|INFO   |char KN fold 3: trained on 800 types, scored 200
+19:40:20|INFO   |char KN fold 4: trained on 800 types, scored 200
+19:40:20|INFO   |Char feature computed (D=0.75)
+19:40:20|INFO   |=== Vocabulary size 8000 ===
+19:40:22|INFO   |[V=8000] rho band B: C0=0.0131, C1=0.0357, C2=0.0386, C3=0.0227, C4=0.0213, C5=0.0473, C5B=0.0498, N0=-0.0124
+19:40:22|INFO   |[V=8000] rho band A: C0=0.3408, C1=0.3351, C2=0.3333, C3=0.3172, C4=0.3324, C5=0.3500, C5B=0.3473, N0=-0.0787
+19:40:22|INFO   |Vocabulary 8000 done in 3s
+19:40:22|INFO   |Sanity: {'C0_rho_bandA_positive': True, 'C0_rho_bandA': 0.34076497195168687, 'N0_rho_overall_near_zero': True, 'N0_rho_overall': -0.04705838087010987}
+19:40:23|INFO   |char KN fold 0: trained on 800 types, scored 200
+19:40:23|INFO   |char KN fold 1: trained on 800 types, scored 200
+19:40:23|INFO   |char KN fold 2: trained on 800 types, scored 200
+19:40:23|INFO   |char KN fold 3: trained on 800 types, scored 200
+19:40:23|INFO   |char KN fold 4: trained on 800 types, scored 200
+19:40:25|INFO   |[V=8000] rho band B: C0=0.0131, C1=0.0364, C2=0.0394, C3=0.0232, C4=0.0180, C5=0.0473, C5B=0.0498, N0=-0.0124
+19:40:25|INFO   |[V=8000] rho band A: C0=0.3415, C1=0.3351, C2=0.3330, C3=0.3169, C4=0.3336, C5=0.3500, C5B=0.3473, N0=-0.0787
+19:40:25|INFO   |Sensitivity D=0.5: {'rho_bandB_C0': 0.013099547314752068, 'rho_bandB_C1': 0.03641848490290472, 'rho_bandB_C2': 0.03938835435047399, 'primary_delta_bandB_point': 0.0029698694475692733}
+19:40:25|INFO   |char KN fold 0: trained on 800 types, scored 200
+19:40:25|INFO   |char KN fold 1: trained on 800 types, scored 200
+19:40:25|INFO   |char KN fold 2: trained on 800 types, scored 200
+19:40:25|INFO   |char KN fold 3: trained on 800 types, scored 200
+19:40:26|INFO   |char KN fold 4: trained on 800 types, scored 200
+19:40:27|INFO   |[V=8000] rho band B: C0=0.0124, C1=0.0353, C2=0.0384, C3=0.0222, C4=0.0210, C5=0.0473, C5B=0.0498, N0=-0.0124
+19:40:27|INFO   |[V=8000] rho band A: C0=0.3399, C1=0.3352, C2=0.3329, C3=0.3170, C4=0.3323, C5=0.3500, C5B=0.3473, N0=-0.0787
+19:40:27|INFO   |Sensitivity D=0.9: {'rho_bandB_C0': 0.012413240207153389, 'rho_bandB_C1': 0.03529148779986168, 'rho_bandB_C2': 0.038428926006182314, 'primary_delta_bandB_point': 0.0031374382063206335}
+19:40:27|INFO   |NULL: the rule was not met at all sizes. Sizes not meeting the rule: ['8000']. Effects: 8000: delta_B=+0.0029 CI[-0.0279,+0.0463]
+19:40:27|INFO   |Wrote /work/work/run_zN-FaQtCzg-4/round-1/experiment-1/src/scratch/smoke/results/full_method_out.json: examples=1000
+19:40:27|INFO   |Wrote /work/work/run_zN-FaQtCzg-4/round-1/experiment-1/src/scratch/smoke/results/mini_method_out.json: examples=3
+19:40:27|INFO   |Wrote /work/work/run_zN-FaQtCzg-4/round-1/experiment-1/src/scratch/smoke/results/preview_method_out.json: examples=3
+19:40:27|INFO   |Wrote /work/work/run_zN-FaQtCzg-4/round-1/experiment-1/src/scratch/smoke/results/method_out.json in 44s

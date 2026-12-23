@@ -1,0 +1,70 @@
+{
+ "config": {
+  "corpus": "WikiText-103-raw v1, train split (Salesforce/wikitext on HF, CC BY-SA 4.0)",
+  "min_len": 2,
+  "min_count": 3,
+  "common_rank_max": 1000,
+  "split": "stratified by band, RandomState(0), alternate assignment",
+  "sizes": [
+   "10MB",
+   "50MB"
+  ],
+  "vocabs": [
+   4000,
+   8000,
+   16000,
+   32000
+  ],
+  "tokenizers": [
+   "bpe",
+   "unigram"
+  ],
+  "learners": [
+   "ridge",
+   "hgb"
+  ],
+  "ridge_grid": [
+   0.1,
+   1.0,
+   10.0,
+   100.0
+  ],
+  "hgb_grid": [
+   [
+    100,
+    0.1,
+    31
+   ],
+   [
+    300,
+    0.05,
+    31
+   ],
+   [
+    200,
+    0.1,
+    15
+   ],
+   [
+    300,
+    0.05,
+    63
+   ]
+  ],
+  "bootstrap_resamples": 2000,
+  "random_cut_seeds": 5,
+  "halves": [
+   0,
+   1
+  ],
+  "kn": {
+   "order": 5,
+   "discount": 0.75,
+   "alphabet_size_for_base": 30.0
+  },
+  "mini_run": false
+ },
+ "decision_rule": "CONFIRMED only if every one of the 16 cells (sizes x vocabs x learners) has mean unigram minus BPE >= 0.02 over the two halves, its paired bootstrap 95% lower bound > 0, and the same sign in all cells. Otherwise NULL.",
+ "margin": 0.02,
+ "note": "Written before scoring; not changed after seeing results."
+}
