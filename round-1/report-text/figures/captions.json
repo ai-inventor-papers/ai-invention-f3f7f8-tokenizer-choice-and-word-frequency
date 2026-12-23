@@ -1,0 +1,14 @@
+{
+  "fig1": {
+    "title": "Boundary gain and random control by vocabulary size",
+    "caption": "Experiment 2. Spearman gain over the character baseline (0.3479) on rare test types, rank above 1000, for BPE and unigram boundaries (G) and for random cuts matched to the same piece counts (C, mean of 5 seeds), at four vocabulary sizes. Values shown are point estimates. The bootstrap intervals in Table 4 are not drawn."
+  },
+  "fig2": {
+    "title": "Rare-word rank correlation by condition",
+    "caption": "Experiment 1. Spearman rank correlation with log count on rare test types (108,885 types) for each feature condition, at vocabulary sizes 8,000 and 16,000. Values shown are point estimates. Bootstrap intervals are in Table 1 and are not drawn. The character model alone and the length plus token count condition are the reference rows."
+  },
+  "fig3": {
+    "title": "Paired contrasts on rare words",
+    "caption": "Experiment 3. Pooled paired differences in rare-band Spearman rank correlation, averaged over five random splits of the types. The pre-specified threshold of +0.02 for unigram-BPE is not drawn; every value lies below it. Values shown are point estimates. Split-level intervals are in Table 6 and Table 7 and are not drawn."
+  }
+}

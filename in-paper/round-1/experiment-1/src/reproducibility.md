@@ -3,7 +3,7 @@
 This folder is one folder of a public GitHub repository. Clone the repository, then change into this folder.
 
 ```bash
-cd gen_art_experiment_1
+cd in-paper/round-1/experiment-1/src
 ```
 
 All commands below are run from inside this folder. All paths are relative to it.

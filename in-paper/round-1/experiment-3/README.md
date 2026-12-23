@@ -6,6 +6,8 @@
 **Type:** experiment  
 **ID:** `art_W6i_c3XsbtmX`
 
+**Place in the publication:** In the paper
+
 ## Layman Summary
 
 We tested whether the way computers cut words into pieces (BPE or unigram) changes how well a simple letter model guesses how often English words appear. The change is real but small, and counting pieces alone does much worse.

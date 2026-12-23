@@ -3,9 +3,9 @@
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
 I0000 00:00:1797959371.595738   13042 sentencepiece_trainer.cc:149] Starts training with : 
 trainer_spec {
-  input: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+  input: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/scratch/tok_train.txt
   input_format: 
-  model_prefix: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/bpe_4000
+  model_prefix: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/tokenizers/bpe_4000
   model_type: BPE
   vocab_size: 4000
   character_coverage: 1
@@ -50,7 +50,7 @@ normalizer_spec {
 }
 denormalizer_spec {}
 I0000 00:00:1797959371.595783   13042 trainer_interface.cc:389] SentenceIterator is not specified. Using MultiFileSentenceIterator.
-I0000 00:00:1797959371.595808   13042 trainer_interface.cc:232] Loading corpus: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+I0000 00:00:1797959371.595808   13042 trainer_interface.cc:232] Loading corpus: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/scratch/tok_train.txt
 I0000 00:00:1797959371.674175   13042 trainer_interface.cc:446] Loaded all 138805 sentences
 I0000 00:00:1797959371.674211   13042 trainer_interface.cc:461] Adding meta_piece: <unk>
 I0000 00:00:1797959371.674215   13042 trainer_interface.cc:461] Adding meta_piece: <s>
@@ -102,14 +102,14 @@ I0000 00:00:1797959374.488846   13042 bpe_model_trainer.cc:421] Merged: freq=824
 I0000 00:00:1797959374.490151   13042 bpe_model_trainer.cc:421] Merged: freq=798 merges=3800 piece=▁surre
 I0000 00:00:1797959374.491513   13042 bpe_model_trainer.cc:421] Merged: freq=771 merges=3900 piece=urb
 I0000 00:00:1797959374.493613   13042 bpe_model_trainer.cc:438] Completed 3970 merge steps.
-I0000 00:00:1797959374.508744   13042 trainer_interface.cc:755] Saving model: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/bpe_4000.model
-I0000 00:00:1797959374.509945   13042 trainer_interface.cc:767] Saving vocabs: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/bpe_4000.vocab
+I0000 00:00:1797959374.508744   13042 trainer_interface.cc:755] Saving model: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/tokenizers/bpe_4000.model
+I0000 00:00:1797959374.509945   13042 trainer_interface.cc:767] Saving vocabs: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/tokenizers/bpe_4000.vocab
 2026-12-22 17:09:34,520 INFO trained bpe_4000 in 2.9s
 I0000 00:00:1797959374.521031   13042 sentencepiece_trainer.cc:149] Starts training with : 
 trainer_spec {
-  input: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+  input: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/scratch/tok_train.txt
   input_format: 
-  model_prefix: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/bpe_8000
+  model_prefix: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/tokenizers/bpe_8000
   model_type: BPE
   vocab_size: 8000
   character_coverage: 1
@@ -154,7 +154,7 @@ normalizer_spec {
 }
 denormalizer_spec {}
 I0000 00:00:1797959374.521046   13042 trainer_interface.cc:389] SentenceIterator is not specified. Using MultiFileSentenceIterator.
-I0000 00:00:1797959374.521069   13042 trainer_interface.cc:232] Loading corpus: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+I0000 00:00:1797959374.521069   13042 trainer_interface.cc:232] Loading corpus: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/scratch/tok_train.txt
 I0000 00:00:1797959374.569341   13042 trainer_interface.cc:446] Loaded all 138805 sentences
 I0000 00:00:1797959374.569365   13042 trainer_interface.cc:461] Adding meta_piece: <unk>
 I0000 00:00:1797959374.569369   13042 trainer_interface.cc:461] Adding meta_piece: <s>
@@ -246,14 +246,14 @@ I0000 00:00:1797959377.332966   13042 bpe_model_trainer.cc:421] Merged: freq=281
 I0000 00:00:1797959377.333812   13042 bpe_model_trainer.cc:421] Merged: freq=275 merges=7800 piece=▁preparations
 I0000 00:00:1797959377.334746   13042 bpe_model_trainer.cc:421] Merged: freq=269 merges=7900 piece=▁seed
 I0000 00:00:1797959377.335227   13042 bpe_model_trainer.cc:438] Completed 7970 merge steps.
-I0000 00:00:1797959377.355389   13042 trainer_interface.cc:755] Saving model: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/bpe_8000.model
-I0000 00:00:1797959377.357959   13042 trainer_interface.cc:767] Saving vocabs: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/bpe_8000.vocab
+I0000 00:00:1797959377.355389   13042 trainer_interface.cc:755] Saving model: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/tokenizers/bpe_8000.model
+I0000 00:00:1797959377.357959   13042 trainer_interface.cc:767] Saving vocabs: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/tokenizers/bpe_8000.vocab
 2026-12-22 17:09:37,371 INFO trained bpe_8000 in 2.9s
 I0000 00:00:1797959377.372305   13042 sentencepiece_trainer.cc:149] Starts training with : 
 trainer_spec {
-  input: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+  input: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/scratch/tok_train.txt
   input_format: 
-  model_prefix: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/bpe_16000
+  model_prefix: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/tokenizers/bpe_16000
   model_type: BPE
   vocab_size: 16000
   character_coverage: 1
@@ -298,7 +298,7 @@ normalizer_spec {
 }
 denormalizer_spec {}
 I0000 00:00:1797959377.372323   13042 trainer_interface.cc:389] SentenceIterator is not specified. Using MultiFileSentenceIterator.
-I0000 00:00:1797959377.372345   13042 trainer_interface.cc:232] Loading corpus: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+I0000 00:00:1797959377.372345   13042 trainer_interface.cc:232] Loading corpus: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/scratch/tok_train.txt
 I0000 00:00:1797959377.428196   13042 trainer_interface.cc:446] Loaded all 138805 sentences
 I0000 00:00:1797959377.428222   13042 trainer_interface.cc:461] Adding meta_piece: <unk>
 I0000 00:00:1797959377.428226   13042 trainer_interface.cc:461] Adding meta_piece: <s>
@@ -470,14 +470,14 @@ I0000 00:00:1797959380.078536   13042 bpe_model_trainer.cc:421] Merged: freq=88 
 I0000 00:00:1797959380.079511   13042 bpe_model_trainer.cc:421] Merged: freq=87 merges=15800 piece=▁lasts
 I0000 00:00:1797959380.079964   13042 bpe_model_trainer.cc:421] Merged: freq=86 merges=15900 piece=▁fence
 I0000 00:00:1797959380.080148   13042 bpe_model_trainer.cc:438] Completed 15970 merge steps.
-I0000 00:00:1797959380.106747   13042 trainer_interface.cc:755] Saving model: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/bpe_16000.model
-I0000 00:00:1797959380.165470   13042 trainer_interface.cc:767] Saving vocabs: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/bpe_16000.vocab
+I0000 00:00:1797959380.106747   13042 trainer_interface.cc:755] Saving model: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/tokenizers/bpe_16000.model
+I0000 00:00:1797959380.165470   13042 trainer_interface.cc:767] Saving vocabs: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/tokenizers/bpe_16000.vocab
 2026-12-22 17:09:40,182 INFO trained bpe_16000 in 2.8s
 I0000 00:00:1797959380.182709   13042 sentencepiece_trainer.cc:149] Starts training with : 
 trainer_spec {
-  input: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+  input: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/scratch/tok_train.txt
   input_format: 
-  model_prefix: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/bpe_32000
+  model_prefix: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/tokenizers/bpe_32000
   model_type: BPE
   vocab_size: 32000
   character_coverage: 1
@@ -522,7 +522,7 @@ normalizer_spec {
 }
 denormalizer_spec {}
 I0000 00:00:1797959380.182725   13042 trainer_interface.cc:389] SentenceIterator is not specified. Using MultiFileSentenceIterator.
-I0000 00:00:1797959380.182758   13042 trainer_interface.cc:232] Loading corpus: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+I0000 00:00:1797959380.182758   13042 trainer_interface.cc:232] Loading corpus: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/scratch/tok_train.txt
 I0000 00:00:1797959380.233247   13042 trainer_interface.cc:446] Loaded all 138805 sentences
 I0000 00:00:1797959380.233272   13042 trainer_interface.cc:461] Adding meta_piece: <unk>
 I0000 00:00:1797959380.233276   13042 trainer_interface.cc:461] Adding meta_piece: <s>
@@ -854,14 +854,14 @@ I0000 00:00:1797959383.067651   13042 bpe_model_trainer.cc:421] Merged: freq=26 
 I0000 00:00:1797959383.067859   13042 bpe_model_trainer.cc:421] Merged: freq=26 merges=31800 piece=▁murasaki
 I0000 00:00:1797959383.067996   13042 bpe_model_trainer.cc:421] Merged: freq=26 merges=31900 piece=▁enormously
 I0000 00:00:1797959383.068087   13042 bpe_model_trainer.cc:438] Completed 31970 merge steps.
-I0000 00:00:1797959383.103041   13042 trainer_interface.cc:755] Saving model: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/bpe_32000.model
-I0000 00:00:1797959383.111999   13042 trainer_interface.cc:767] Saving vocabs: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/bpe_32000.vocab
+I0000 00:00:1797959383.103041   13042 trainer_interface.cc:755] Saving model: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/tokenizers/bpe_32000.model
+I0000 00:00:1797959383.111999   13042 trainer_interface.cc:767] Saving vocabs: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/tokenizers/bpe_32000.vocab
 2026-12-22 17:09:43,134 INFO trained bpe_32000 in 3.0s
 I0000 00:00:1797959383.134868   13042 sentencepiece_trainer.cc:149] Starts training with : 
 trainer_spec {
-  input: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+  input: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/scratch/tok_train.txt
   input_format: 
-  model_prefix: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/unigram_4000
+  model_prefix: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/tokenizers/unigram_4000
   model_type: UNIGRAM
   vocab_size: 4000
   character_coverage: 1
@@ -906,7 +906,7 @@ normalizer_spec {
 }
 denormalizer_spec {}
 I0000 00:00:1797959383.134890   13042 trainer_interface.cc:389] SentenceIterator is not specified. Using MultiFileSentenceIterator.
-I0000 00:00:1797959383.134916   13042 trainer_interface.cc:232] Loading corpus: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+I0000 00:00:1797959383.134916   13042 trainer_interface.cc:232] Loading corpus: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/scratch/tok_train.txt
 I0000 00:00:1797959383.184670   13042 trainer_interface.cc:446] Loaded all 138805 sentences
 I0000 00:00:1797959383.184691   13042 trainer_interface.cc:461] Adding meta_piece: <unk>
 I0000 00:00:1797959383.184698   13042 trainer_interface.cc:461] Adding meta_piece: <s>
@@ -948,14 +948,14 @@ I0000 00:00:1797959423.006635   13042 unigram_model_trainer.cc:903] EM sub_iter=
 I0000 00:00:1797959423.786043   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=5460 obj=9.21851 num_tokens=13468512 bytes/tok=5.83902
 I0000 00:00:1797959424.220249   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=5460 obj=9.15478 num_tokens=13469340 bytes/tok=5.83866
 I0000 00:00:1797959424.612661   13042 unigram_model_trainer.cc:775] PruneUnreachableSentencePieces pruned 0 unreachable pieces out of 4400
-I0000 00:00:1797959424.626268   13042 trainer_interface.cc:755] Saving model: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/unigram_4000.model
-I0000 00:00:1797959424.629062   13042 trainer_interface.cc:767] Saving vocabs: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/unigram_4000.vocab
+I0000 00:00:1797959424.626268   13042 trainer_interface.cc:755] Saving model: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/tokenizers/unigram_4000.model
+I0000 00:00:1797959424.629062   13042 trainer_interface.cc:767] Saving vocabs: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/tokenizers/unigram_4000.vocab
 2026-12-22 17:10:24,700 INFO trained unigram_4000 in 41.6s
 I0000 00:00:1797959424.701341   13042 sentencepiece_trainer.cc:149] Starts training with : 
 trainer_spec {
-  input: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+  input: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/scratch/tok_train.txt
   input_format: 
-  model_prefix: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/unigram_8000
+  model_prefix: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/tokenizers/unigram_8000
   model_type: UNIGRAM
   vocab_size: 8000
   character_coverage: 1
@@ -1000,7 +1000,7 @@ normalizer_spec {
 }
 denormalizer_spec {}
 I0000 00:00:1797959424.701358   13042 trainer_interface.cc:389] SentenceIterator is not specified. Using MultiFileSentenceIterator.
-I0000 00:00:1797959424.701392   13042 trainer_interface.cc:232] Loading corpus: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+I0000 00:00:1797959424.701392   13042 trainer_interface.cc:232] Loading corpus: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/scratch/tok_train.txt
 I0000 00:00:1797959424.756298   13042 trainer_interface.cc:446] Loaded all 138805 sentences
 I0000 00:00:1797959424.756324   13042 trainer_interface.cc:461] Adding meta_piece: <unk>
 I0000 00:00:1797959424.756328   13042 trainer_interface.cc:461] Adding meta_piece: <s>
@@ -1038,14 +1038,14 @@ I0000 00:00:1797959460.533895   13042 unigram_model_trainer.cc:903] EM sub_iter=
 I0000 00:00:1797959461.416394   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=9708 obj=8.75505 num_tokens=12294138 bytes/tok=6.39678
 I0000 00:00:1797959461.952303   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=9708 obj=8.70718 num_tokens=12294710 bytes/tok=6.39648
 I0000 00:00:1797959462.348147   13042 unigram_model_trainer.cc:775] PruneUnreachableSentencePieces pruned 0 unreachable pieces out of 8800
-I0000 00:00:1797959462.362907   13042 trainer_interface.cc:755] Saving model: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/unigram_8000.model
-I0000 00:00:1797959462.366421   13042 trainer_interface.cc:767] Saving vocabs: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/unigram_8000.vocab
+I0000 00:00:1797959462.362907   13042 trainer_interface.cc:755] Saving model: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/tokenizers/unigram_8000.model
+I0000 00:00:1797959462.366421   13042 trainer_interface.cc:767] Saving vocabs: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/tokenizers/unigram_8000.vocab
 2026-12-22 17:11:02,414 INFO trained unigram_8000 in 37.7s
 I0000 00:00:1797959462.414714   13042 sentencepiece_trainer.cc:149] Starts training with : 
 trainer_spec {
-  input: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+  input: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/scratch/tok_train.txt
   input_format: 
-  model_prefix: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/unigram_16000
+  model_prefix: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/tokenizers/unigram_16000
   model_type: UNIGRAM
   vocab_size: 16000
   character_coverage: 1
@@ -1090,7 +1090,7 @@ normalizer_spec {
 }
 denormalizer_spec {}
 I0000 00:00:1797959462.414733   13042 trainer_interface.cc:389] SentenceIterator is not specified. Using MultiFileSentenceIterator.
-I0000 00:00:1797959462.414763   13042 trainer_interface.cc:232] Loading corpus: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+I0000 00:00:1797959462.414763   13042 trainer_interface.cc:232] Loading corpus: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/scratch/tok_train.txt
 I0000 00:00:1797959462.467586   13042 trainer_interface.cc:446] Loaded all 138805 sentences
 I0000 00:00:1797959462.467613   13042 trainer_interface.cc:461] Adding meta_piece: <unk>
 I0000 00:00:1797959462.467617   13042 trainer_interface.cc:461] Adding meta_piece: <s>
@@ -1122,14 +1122,14 @@ I0000 00:00:1797959494.390829   13042 unigram_model_trainer.cc:903] EM sub_iter=
 I0000 00:00:1797959495.534529   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=23012 obj=8.29384 num_tokens=11234037 bytes/tok=7.00041
 I0000 00:00:1797959496.114757   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=23012 obj=8.26969 num_tokens=11234057 bytes/tok=7.0004
 I0000 00:00:1797959496.671620   13042 unigram_model_trainer.cc:775] PruneUnreachableSentencePieces pruned 0 unreachable pieces out of 17600
-I0000 00:00:1797959496.696466   13042 trainer_interface.cc:755] Saving model: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/unigram_16000.model
-I0000 00:00:1797959496.702402   13042 trainer_interface.cc:767] Saving vocabs: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/unigram_16000.vocab
+I0000 00:00:1797959496.696466   13042 trainer_interface.cc:755] Saving model: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/tokenizers/unigram_16000.model
+I0000 00:00:1797959496.702402   13042 trainer_interface.cc:767] Saving vocabs: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/tokenizers/unigram_16000.vocab
 2026-12-22 17:11:36,752 INFO trained unigram_16000 in 34.3s
 I0000 00:00:1797959496.753261   13042 sentencepiece_trainer.cc:149] Starts training with : 
 trainer_spec {
-  input: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+  input: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/scratch/tok_train.txt
   input_format: 
-  model_prefix: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/unigram_32000
+  model_prefix: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/tokenizers/unigram_32000
   model_type: UNIGRAM
   vocab_size: 32000
   character_coverage: 1
@@ -1174,7 +1174,7 @@ normalizer_spec {
 }
 denormalizer_spec {}
 I0000 00:00:1797959496.753287   13042 trainer_interface.cc:389] SentenceIterator is not specified. Using MultiFileSentenceIterator.
-I0000 00:00:1797959496.753315   13042 trainer_interface.cc:232] Loading corpus: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/scratch/tok_train.txt
+I0000 00:00:1797959496.753315   13042 trainer_interface.cc:232] Loading corpus: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/scratch/tok_train.txt
 I0000 00:00:1797959496.803781   13042 trainer_interface.cc:446] Loaded all 138805 sentences
 I0000 00:00:1797959496.803809   13042 trainer_interface.cc:461] Adding meta_piece: <unk>
 I0000 00:00:1797959496.803813   13042 trainer_interface.cc:461] Adding meta_piece: <s>
@@ -1202,8 +1202,8 @@ I0000 00:00:1797959524.342723   13042 unigram_model_trainer.cc:903] EM sub_iter=
 I0000 00:00:1797959525.624987   13042 unigram_model_trainer.cc:903] EM sub_iter=0 size=40911 obj=8.13346 num_tokens=10896445 bytes/tok=7.2173
 I0000 00:00:1797959526.227149   13042 unigram_model_trainer.cc:903] EM sub_iter=1 size=40911 obj=8.12096 num_tokens=10896434 bytes/tok=7.2173
 I0000 00:00:1797959526.922158   13042 unigram_model_trainer.cc:775] PruneUnreachableSentencePieces pruned 0 unreachable pieces out of 35200
-I0000 00:00:1797959526.971967   13042 trainer_interface.cc:755] Saving model: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/unigram_32000.model
-I0000 00:00:1797959526.982361   13042 trainer_interface.cc:767] Saving vocabs: /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/tokenizers/unigram_32000.vocab
+I0000 00:00:1797959526.971967   13042 trainer_interface.cc:755] Saving model: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/tokenizers/unigram_32000.model
+I0000 00:00:1797959526.982361   13042 trainer_interface.cc:767] Saving vocabs: /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/tokenizers/unigram_32000.vocab
 2026-12-22 17:12:07,039 INFO trained unigram_32000 in 30.3s
 2026-12-22 17:12:08,812 INFO KN tune order=3 D=0.50 dev ppl=11.725
 2026-12-22 17:12:09,824 INFO KN tune order=3 D=0.75 dev ppl=11.721
@@ -1245,4 +1245,4 @@ I0000 00:00:1797959526.982361   13042 trainer_interface.cc:767] Saving vocabs: /
 2026-12-22 17:59:12,423 INFO worker boot unigram_16000 finished
 2026-12-22 17:59:12,426 INFO bootstrap done in 1866s
 2026-12-22 17:59:14,372 INFO primary rho=-0.7143 p1=0.9771 p2=0.0576 ci=[-0.7142857142857143, -0.7142857142857143]
-2026-12-22 17:59:14,372 INFO total runtime 3018s; wrote /work/work/run_zN-FaQtCzg-4/round-1/experiment-2/src/method_out.json
+2026-12-22 17:59:14,372 INFO total runtime 3018s; wrote /work/work/run_zN-FaQtCzg-4/appendix/round-1/experiment-2/src/method_out.json

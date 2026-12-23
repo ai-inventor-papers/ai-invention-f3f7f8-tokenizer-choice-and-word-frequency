@@ -6,6 +6,8 @@
 **Type:** experiment  
 **ID:** `art_Z0mnFASLt1PZ`
 
+**Place in the publication:** In the appendix
+
 ## Layman Summary
 
 We checked whether cutting words into pieces with two common tokenizers helps a simple letter-based model guess how often English words appear. The gain came from the number of pieces, not from where the cuts fell.

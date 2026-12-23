@@ -6,6 +6,8 @@
 **Type:** experiment  
 **ID:** `art_MKGQb1BjF9-W`
 
+**Place in the publication:** In the paper
+
 ## Layman Summary
 
 Two ways of splitting words into smaller pieces gave nearly the same accuracy when predicting how often rare English words appear in text.
