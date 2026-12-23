@@ -1,7 +1,0 @@
-entries:
-  - path: .venv/
-    delete: regenerable
-    source: "./restore.sh  (creates .venv and installs sentencepiece, scikit-learn, numpy, scipy, datasets, pyarrow)"
-  - path: data/wikitext103/
-    delete: redownloadable
-    source: "./restore.sh  (snapshot_download of Salesforce/wikitext, allow_patterns wikitext-103-raw-v1/*)"

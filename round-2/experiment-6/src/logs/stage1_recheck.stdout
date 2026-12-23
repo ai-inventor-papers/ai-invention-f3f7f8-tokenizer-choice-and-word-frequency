@@ -1,19 +1,0 @@
-2026-12-23 00:13:01.067 +00:00 | INFO     | __main__:main:530 - sizes=[1] vocabs=[8000] learners=['ridge'] boot=100 subset=50000
-2026-12-23 00:13:01.263 +00:00 | INFO     | __main__:ensure_data:259 - downloading Salesforce/wikitext (wikitext-103-raw-v1, train split) to scratch/wikitext
-Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:03<00:03,  3.67s/it]Fetching 2 files: 100%|██████████| 2/2 [00:05<00:00,  2.61s/it]Fetching 2 files: 100%|██████████| 2/2 [00:05<00:00,  2.77s/it]
-2026-12-23 00:13:34.569 +00:00 | INFO     | __main__:count_types:280 - counted 470,773 distinct runs, 80,359,978 tokens in 28s
-2026-12-23 00:13:34.945 +00:00 | INFO     | __main__:count_types:296 - type subset: 50,000 types (all common, 49,000 rare)
-2026-12-23 00:13:35.079 +00:00 | INFO     | __main__:main:540 - types N=50,000 common=1000 rare=49000 folds=[25000, 25000]
-2026-12-23 00:13:57.368 +00:00 | INFO     | __main__:build_texts:362 - fold 0: text built in 22s; removed 0.316 of tokens
-2026-12-23 00:13:57.398 +00:00 | INFO     | __main__:main:561 - fold 0: text checks done
-2026-12-23 00:14:00.535 +00:00 | INFO     | __main__:main:564 - fold 0: KN scores done
-2026-12-23 00:14:07.879 +00:00 | INFO     | __main__:main:619 - fold 0 1MB v8000 ridge: arms fitted
-2026-12-23 00:14:07.915 +00:00 | INFO     | __main__:main:622 - fold 0 done in 33s
-2026-12-23 00:14:31.210 +00:00 | INFO     | __main__:build_texts:362 - fold 1: text built in 23s; removed 0.409 of tokens
-2026-12-23 00:14:31.240 +00:00 | INFO     | __main__:main:561 - fold 1: text checks done
-2026-12-23 00:14:34.490 +00:00 | INFO     | __main__:main:564 - fold 1: KN scores done
-2026-12-23 00:14:42.144 +00:00 | INFO     | __main__:main:619 - fold 1 1MB v8000 ridge: arms fitted
-2026-12-23 00:14:42.183 +00:00 | INFO     | __main__:main:622 - fold 1 done in 34s
-2026-12-23 00:14:42.309 +00:00 | INFO     | __main__:main:637 - 1MB_v8000_ridge: bootstrap 100 resamples
-2026-12-23 00:14:53.520 +00:00 | INFO     | __main__:main:654 - 1MB_v8000_ridge: D overall = {'point': 0.0024172844751499944, 'ci95_lo': 0.00011007285021626818, 'ci95_hi': 0.004575726494570592}
-2026-12-23 00:14:53.521 +00:00 | INFO     | __main__:main:701 - wrote scratch/stage1/method_out.json; verdict 1: finding: same sign and 95% interval excludes zero in every cell (unigram higher)

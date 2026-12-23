@@ -1,7 +1,0 @@
-entries:
-  - path: scratch/
-    delete: regenerable
-    source: "uv run method.py && uv run gutenberg_reserve.py"
-  - path: .venv/
-    delete: redownloadable
-    source: "uv venv .venv && uv pip install -p .venv/bin/python numpy scipy pandas sentencepiece datasets pyarrow requests scikit-learn loguru"
